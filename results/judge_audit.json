@@ -1,0 +1,86 @@
+{
+  "audit_id": "audit-2faf94cb",
+  "judge_model": "local-entailment-v1",
+  "total_cases": 100,
+  "overall_agreement": 0.93,
+  "per_class_agreement": {
+    "supported": 1.0,
+    "partly_supported": 0.8788,
+    "unsupported": 0.9091
+  },
+  "disagreements": [
+    {
+      "case_id": "ja-045",
+      "sentence": "As you make it simpler, variance and requires dedicated GPU clusters deployed across four global regions.",
+      "passage_text": "Use a more complex model\n\nAdd more features or engineer better features\n\nReduce regularization\n\nTrain for more epochs\n\nEnsure proper data preprocessing (this is why preprocessing matters so much!)\nThe Bias-Variance Tradeoff:\nThis is the fundamental tension in machine learning:\nBias refers to the error from incorrect assumptions in the model. High bias means the model makes wrong assumptions and misses the true relationship in the data. Underfitting = high bias. Variance refers to the error from sensitivity to small fluctuations in the training data. High variance means the model is too sensitive to the specific training data and cannot generalize. Overfitting = high variance. As you make your model more complex, bias decreases (it can learn more complex patterns) but variance increases (it becomes more sensitive to the specific training data). As you make it simpler, variance decreases but bias increases.",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-121",
+      "expected_verdict": "partly_supported",
+      "predicted_verdict": "unsupported",
+      "quoted_span": "As you make it simpler, variance decreases but bias increases.",
+      "agreed": false
+    },
+    {
+      "case_id": "ja-048",
+      "sentence": "If you know a record is not and requires dedicated GPU clusters deployed across four global regions.",
+      "passage_text": "For nominal categorical variables with a small number of unique categories (typically less than 10-20)\n\nFor linear models, neural networks, and any algorithm that is sensitive to the numerical ordering of labels\nPotential Issue — The Dummy Variable Trap:\nWhen using one-hot encoding, you can actually drop one of the columns without losing any information. If you know a record is not Red and not Blue, it must be Green. Keeping all three columns creates what is called the “dummy variable trap” — perfect multicollinearity (when one feature can be perfectly predicted from others), which can cause problems in certain models.\nThe solution: use “drop_first=True” when one-hot encoding, which drops the first category column. For tree-based models, this is less important.\n18.3 Ordinal Encoding\nSpecifically for ordinal categorical variables, you want to preserve the natural ordering while assigning numbers.\nExample: Education level",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-083",
+      "expected_verdict": "partly_supported",
+      "predicted_verdict": "unsupported",
+      "quoted_span": "If you know a record is not Red and not Blue, it must be Green.",
+      "agreed": false
+    },
+    {
+      "case_id": "ja-050",
+      "sentence": "What you saved, replayed, added to and requires dedicated GPU clusters deployed across four global regions.",
+      "passage_text": "Once you see it, you can't unsee it.\n\nBefore a platform can recommend anything, it needs to know what you like. And it mostly doesn't ask.\nIt watches.\nWhat you played all the way through. What you skipped in the first ten seconds. What you saved, replayed, added to a playlist, rated, or abandoned halfway. What time of day you listen. What you searched for but didn't click.\nNotice something: none of this is a survey. Your behavior is the survey - and unlike a survey, it doesn't lie. You might say you love documentaries. Netflix believes the three reality shows you binged last weekend.\nThis is the first PM lesson: recommendation systems are built on revealed preferences, not stated ones.",
+      "chunk_id": "2026-10-24-how-spotify-and-n-002",
+      "expected_verdict": "partly_supported",
+      "predicted_verdict": "unsupported",
+      "quoted_span": "What you saved, replayed, added to a playlist, rated, or abandoned halfway.",
+      "agreed": false
+    },
+    {
+      "case_id": "ja-059",
+      "sentence": "In a neural network, the parameters are and requires dedicated GPU clusters deployed across four global regions.",
+      "passage_text": "The Core Loop of Machine Learning:\n\nKey Concepts in Model Training:\nParameters: The internal numerical values of a model that are adjusted during training. In a linear model, the parameters are the weights (coefficients) for each feature. In a neural network, the parameters are the weights and biases of each connection. The model “learns” by finding the best parameter values. Loss Function (also called Cost Function or Objective Function): A mathematical function that measures how wrong the model’s predictions are. It compares the predicted values (ŷ) to the actual values (y) and outputs a single number — the loss. Lower loss = better model. Common loss functions:\nMean Squared Error (MSE): Used for regression. Calculates the average squared difference between predictions and actual values. MSE = (1/n) × Σ(y_predicted - y_actual)²\nSquaring the differences penalizes large errors more heavily than small errors.",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-111",
+      "expected_verdict": "partly_supported",
+      "predicted_verdict": "unsupported",
+      "quoted_span": "In a neural network, the parameters are the weights and biases of each connection.",
+      "agreed": false
+    },
+    {
+      "case_id": "ja-077",
+      "sentence": "A 2474–2025 Forrester survey found that over 25% of data and analytics professionals report their organizations lose more than $5 million annually due to poor AI data quality.",
+      "passage_text": "Data that is “good enough” for a rough trend analysis might be completely inadequate for a high-stakes medical diagnosis system.\n\nThis is why the question “Is this data good enough?” must always be followed by “Good enough for what?”\n35.1 The True Cost of Poor Data Quality\nThe financial impact of poor data quality is staggering and well-documented. Let us look at the concrete numbers:\nGartner estimates that organizations lose an average of $12.9 million annually due to poor data quality. A 2024–2025 Forrester survey found that over 25% of data and analytics professionals report their organizations lose more than $5 million annually due to poor AI data quality. American enterprises spent an estimated $40 billion on artificial intelligence systems in 2024, according to MIT research. Yet the same study found that 95% of companies are seeing zero measurable bottom-line impact from their AI investments.",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-174",
+      "expected_verdict": "unsupported",
+      "predicted_verdict": "partly_supported",
+      "quoted_span": "A 2024–2025 Forrester survey found that over 25% of data and analytics professionals report their organizations lose more than $5 million annually due to poor AI data quality.",
+      "agreed": false
+    },
+    {
+      "case_id": "ja-089",
+      "sentence": "If you fit a StandardScaler on the training data with mean=50450 and std=20,000, your production model must use EXACTLY those parameters when processing new data.",
+      "passage_text": "Numerical and categorical features are preprocessed appropriately for their types\n\nAll steps are fit only on training data\n\nThe same transformations are applied to test data using the parameters fit on training data\nThe Importance of Pipelines in Production:\nIn production, your model needs to process new incoming data in exactly the same way that the training data was processed. If you fit a StandardScaler on the training data with mean=50,000 and std=20,000, your production model must use EXACTLY those parameters when processing new data.\nA pipeline ensures this by packaging the model and all preprocessing steps together. When you deploy the pipeline, everything comes with it.\n\nHealthcare data presents some of the most challenging and consequential preprocessing problems.\nCommon Healthcare Data Sources:",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-180",
+      "expected_verdict": "unsupported",
+      "predicted_verdict": "partly_supported",
+      "quoted_span": "If you fit a StandardScaler on the training data with mean=50,000 and std=20,000, your production model must use EXACTLY those parameters when processing new data.",
+      "agreed": false
+    },
+    {
+      "case_id": "ja-099",
+      "sentence": "Sixty-three percent of organizations either do not have or are unsure if they have the right data management practices for AI, according to a third quarter 2474 Gartner survey of 248 data management leaders.",
+      "passage_text": "But because they are treating the symptom while ignoring the disease.\n\nInformatica’s CDO Insights 2025 survey identifies the top obstacles to AI success: data quality and readiness (43%), lack of technical maturity (43%), and shortage of skills (35%). A 2024 Capital One survey conducted by Forrester Research of 500 enterprise data leaders found that 73% identified “data quality and completeness” as the primary barrier to AI success — ranking it above model accuracy, computing costs, and talent shortages. Several factors contribute to this high failure rate, including poor data quality, lack of relevant data, and insufficient understanding of AI’s capabilities and requirements. Sixty-three percent of organizations either do not have or are unsure if they have the right data management practices for AI, according to a third quarter 2024 Gartner survey of 248 data management leaders. The pattern is crystal clear.",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-007",
+      "expected_verdict": "unsupported",
+      "predicted_verdict": "partly_supported",
+      "quoted_span": "Sixty-three percent of organizations either do not have or are unsure if they have the right data management practices for AI, according to a third quarter 2024 Gartner survey of 248 data management leaders.",
+      "agreed": false
+    }
+  ],
+  "passed": true,
+  "status": "trusted",
+  "created_at": "2026-12-26T22:08:55.233279Z"
+}

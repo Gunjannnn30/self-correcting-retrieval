@@ -1,0 +1,19 @@
+{
+  "name": "metadata_filter_preprocessing",
+  "version": "1.0",
+  "catalogue_entry": "metadata_filter",
+  "description": "Hybrid RRF scoped to the data preprocessing essay when metadata targets it.",
+  "mode": "hybrid",
+  "top_k": 10,
+  "dense_weight": 0.5,
+  "sparse_weight": 0.5,
+  "rrf_k": 60,
+  "rerank_enabled": false,
+  "rerank_top_n": 20,
+  "query_expansion": false,
+  "question_decomposition": false,
+  "neighbour_expansion": false,
+  "metadata_filter_source": "2026-04-25-why-90-of-ai-models-fail-the-hidden.md",
+  "answer_template": "cited-v1",
+  "abstention_threshold": 0.15
+}

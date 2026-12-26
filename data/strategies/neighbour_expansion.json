@@ -1,0 +1,18 @@
+{
+  "name": "neighbour_expansion",
+  "version": "1.0",
+  "catalogue_entry": "neighbour_expansion",
+  "description": "Hybrid RRF returning previous and next chunk around each hit for chunk-boundary facts.",
+  "mode": "hybrid",
+  "top_k": 10,
+  "dense_weight": 0.5,
+  "sparse_weight": 0.5,
+  "rrf_k": 60,
+  "rerank_enabled": false,
+  "rerank_top_n": 20,
+  "query_expansion": false,
+  "question_decomposition": false,
+  "neighbour_expansion": true,
+  "answer_template": "cited-v1",
+  "abstention_threshold": 0.15
+}

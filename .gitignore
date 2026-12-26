@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+
+# Node / Next.js
+node_modules/
+frontend/.next/
+frontend/out/
+frontend/next-env.d.ts
+
+# Secrets & local overrides
+.env
+.env.local
+*.pem
+*.key
+
+# Runtime caches (keep committed manifest & release results!)
+data/runtime/qdrant/
+data/runtime/*.sqlite3
+data/runtime/*.sqlite3-shm
+data/runtime/*.sqlite3-wal
+*.log

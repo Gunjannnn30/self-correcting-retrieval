@@ -1,0 +1,19 @@
+{
+  "index_id": "idx-4edc8d44cc55",
+  "chunker_version": "deterministic-para-v1",
+  "chunk_size_chars": 900,
+  "chunk_overlap_chars": 120,
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "embedding_dim": 384,
+  "document_count": 6,
+  "chunk_count": 269,
+  "doc_hashes": {
+    "2026-04-17-ai-vs-agi-and-what-it-means-for-your.md": "e957231a31d6764a",
+    "2026-04-21-ai-can-find-20-year-old-bugs-but.md": "bc5706b0bfb612c0",
+    "2026-04-25-why-90-of-ai-models-fail-the-hidden.md": "dffa4af6bf4c2595",
+    "2026-09-01-from-ai-that-responds-to-ai-that.md": "b142329a419c5dd4",
+    "2026-09-23-how-spotify-knows-which-songs-sound.md": "6d53e0032ea46718",
+    "2026-10-24-how-spotify-and-netflix-actually.md": "43df0577e927585f"
+  },
+  "built_at": "2026-12-26T21:59:05.282522Z"
+}

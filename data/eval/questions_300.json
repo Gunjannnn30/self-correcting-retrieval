@@ -1,0 +1,4227 @@
+{
+  "about": "300 labelled loop evaluation questions grounded in the 6 essays.",
+  "questions": [
+    {
+      "question_id": "q032",
+      "question": "What key fact is mentioned about examples include country origin india usa uk?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-025"
+      ],
+      "ideal_facts": [
+        "Examples include country of origin (India, USA, UK), colour (Red, Blue, Green), or gender (Male, Female, Non-binary)."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q045",
+      "question": "How do ideas in chapter 27: famous failures \u2014 what happens when compare regarding tay designed proper content filtering understanding malicious?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-138",
+        "2026-04-25-why-90-of-ai-mode-139"
+      ],
+      "ideal_facts": [
+        "Tay was not designed with proper content filtering or understanding of malicious behavior."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q277",
+      "question": "According to 'chapter 39: healthcare \u2014 where data preprocessing can save lives', what happens with lab test result might missing because?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-182"
+      ],
+      "ideal_facts": [
+        "A lab test result might be missing because the test was not ordered (the doctor did not think it was necessary), or because the patient declined the test, or because they had the test done elsewhere."
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q310",
+      "question": "What key fact is mentioned about days since last login current date?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-092"
+      ],
+      "ideal_facts": [
+        "Days_since_last_login = Current date - Last login date \u2192 Have they recently become inactive?"
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "double_labelled",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q024",
+      "question": "How does chapter 39: healthcare \u2014 where data preprocessing can save lives address icd codes diagnosis diseases encoded standardized?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-183"
+      ],
+      "ideal_facts": [
+        "ICD Codes (Diagnosis Codes): Diseases are encoded in standardized systems like ICD-10 (International Classification of Diseases, 10th revision)."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q039",
+      "question": "Why does chapter 12: duplicate data \u2014 the clone problem matter for data occurs when same record?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-060"
+      ],
+      "ideal_facts": [
+        "Duplicate data occurs when the same record appears multiple times in your dataset."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q334",
+      "question": "How does chapter 17: feature scaling \u2014 why apples and address one most important data transformation steps feature?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-072"
+      ],
+      "ideal_facts": [
+        "One of the most important data transformation steps is feature scaling."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q119",
+      "question": "What explains individual characters merges most frequent in the notes?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-165"
+      ],
+      "ideal_facts": [
+        "Starts with individual characters and merges the most frequent pairs."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q219",
+      "question": "What explains seaborn visualization libraries creating charts in the notes?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-160"
+      ],
+      "ideal_facts": [
+        "Matplotlib and Seaborn: Visualization libraries for creating charts, plots, and statistical graphics."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q234",
+      "question": "How does chapter 6: what is data, exactly? address image data visual stored grids pixels?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-025",
+        "2026-04-25-why-90-of-ai-mode-026"
+      ],
+      "ideal_facts": [
+        "Image Data: Visual data stored as grids of pixels, where each pixel has numerical values representing colour."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q320",
+      "question": "What key fact is mentioned about works well variables like income population often?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-055"
+      ],
+      "ideal_facts": [
+        "This works well for variables like income or population that often have skewed distributions."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "double_labelled",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q137",
+      "question": "According to 'chapter 18: encoding categorical variables \u2014 making text', what happens with keeping all three columns creates called dummy?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-083"
+      ],
+      "ideal_facts": [
+        "Keeping all three columns creates what is called the \u201cdummy variable trap\u201d \u2014 perfect multicollinearity (when one feature can be perfectly predicted from others), which can cause problems in certain models."
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q271",
+      "question": "What key fact is mentioned about skill matters now knowing how design system?",
+      "gold_chunk_ids": [
+        "2026-09-01-from-ai-that-resp-005"
+      ],
+      "ideal_facts": [
+        "The skill that matters now is knowing how to design a system - What should the agent be trusted to decide on its own?"
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q302",
+      "question": "What key fact is mentioned about frequency encoding replacing categorical values occurrence?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-222"
+      ],
+      "ideal_facts": [
+        "Frequency Encoding: Replacing categorical values with their frequency of occurrence."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q135",
+      "question": "How do ideas in chapter 33: preprocessing for deep learning \u2014 unique challenges compare regarding tensorflow defaults channels-last channels last height width?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-164",
+        "2026-04-25-why-90-of-ai-mode-165"
+      ],
+      "ideal_facts": [
+        "TensorFlow defaults to channels-last (height \u00d7 width \u00d7 channels)."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q164",
+      "question": "How does chapter 46: the 10 laws of data preprocessing address sometimes most important data points entire dataset?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-210"
+      ],
+      "ideal_facts": [
+        "Sometimes they are the most important data points in your entire dataset."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q279",
+      "question": "Why does chapter 34: preprocessing for time-series data \u2014 unique matter for learned scale gamma shift beta?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-168",
+        "2026-04-25-why-90-of-ai-mode-169"
+      ],
+      "ideal_facts": [
+        "Applying learned scale (gamma) and shift (beta) parameters to allow the model to undo normalization if needed Time-series data has special properties that require dedicated preprocessing techniques."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q182",
+      "question": "What key fact is mentioned about standardized protocols like mcp model context protocol?",
+      "gold_chunk_ids": [
+        "2026-09-01-from-ai-that-resp-003"
+      ],
+      "ideal_facts": [
+        "Standardized protocols (like MCP - Model Context Protocol) are starting to change that, giving agents a common way to plug into external tools and data instead of everyone rebuilding the same wiring."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q043",
+      "question": "How does chapter 46: the 10 laws of data preprocessing address law 7 preprocessing pipeline procedure must?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-211"
+      ],
+      "ideal_facts": [
+        "Law 7: Preprocessing Is a Pipeline, Not a Procedure Preprocessing must be reproducible, automated, and version-controlled."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q267",
+      "question": "According to 'chapter 23: how models actually learn \u2014 the', what happens with penalizes predictions wrong side decision boundary?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-112"
+      ],
+      "ideal_facts": [
+        "Penalizes predictions that are on the wrong side of the decision boundary."
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q152",
+      "question": "What key fact is mentioned about outliers data points significantly different other?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-049"
+      ],
+      "ideal_facts": [
+        "Outliers are data points that are significantly different from other data points in the dataset."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q073",
+      "question": "How does step 2: let machine learning find the patterns address think embedding kind mathematical fingerprint?",
+      "gold_chunk_ids": [
+        "2026-09-23-how-spotify-knows-004"
+      ],
+      "ideal_facts": [
+        "You can think of an embedding as a kind of mathematical fingerprint."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q063",
+      "question": "How does chapter 18: encoding categorical variables \u2014 making text address customer review like product absolutely terrible do?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-087",
+        "2026-04-25-why-90-of-ai-mode-088"
+      ],
+      "ideal_facts": [
+        "A customer review like \u201cThis product is absolutely terrible, do not waste your money\u201d needs to be transformed into numbers before a machine learning algorithm can process it."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q276",
+      "question": "How do ideas in chapter 3: the core idea \u2014 explained simply compare regarding 4 1 supervised learning definition?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-014"
+      ],
+      "ideal_facts": [
+        "4.1 Supervised Learning Definition: Supervised learning is when your training data includes both the inputs (X) and the correct outputs (Y)."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q003",
+      "question": "What was the buffer overflow example with a 400 byte input?",
+      "gold_chunk_ids": [
+        "2026-04-21-ai-can-find-20-ye-004",
+        "2026-04-25-why-90-of-ai-mode-142"
+      ],
+      "ideal_facts": [],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "double_labelled",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q029",
+      "question": "Why does appendix: glossary of all terms used in this guide matter for encoding assigning unique integer each?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-224"
+      ],
+      "ideal_facts": [
+        "Label Encoding: Assigning a unique integer to each category."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q236",
+      "question": "How do ideas in chapter 28: the mcdonald\u2019s ai drive-through: when ai compare regarding went wrong data perspective speech recognition systems?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-146"
+      ],
+      "ideal_facts": [
+        "What went wrong from a data perspective: Speech recognition systems need to be trained on data that matches the real-world environment they will operate in."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q076",
+      "question": "How do ideas in appendix: glossary of all terms used in this guide compare regarding data lineage ability trace origin through?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-219"
+      ],
+      "ideal_facts": [
+        "Data Lineage: The ability to trace data from its origin through all transformations."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q096",
+      "question": "How do ideas in step 2: turn everything into numbers compare regarding i covered spotify post embedding list numbers?",
+      "gold_chunk_ids": [
+        "2026-10-24-how-spotify-and-n-003"
+      ],
+      "ideal_facts": [
+        "I covered this in the Spotify post - an embedding is a list of numbers that captures what something is like."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q109",
+      "question": "What explains ml problems characterized extremely high in the notes?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-188"
+      ],
+      "ideal_facts": [
+        "Retail ML problems are characterized by extremely high volumes of data, cold start problems, and rapidly changing consumer behaviour."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q091",
+      "question": "What key fact is mentioned about precision all predicted positives fraction actually positive?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-227"
+      ],
+      "ideal_facts": [
+        "Precision: Of all predicted positives, the fraction that are actually positive."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q322",
+      "question": "What key fact is mentioned about behavior survey unlike doesn't lie?",
+      "gold_chunk_ids": [
+        "2026-10-24-how-spotify-and-n-002"
+      ],
+      "ideal_facts": [
+        "Your behavior is the survey - and unlike a survey, it doesn't lie."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q326",
+      "question": "How do ideas in chapter 11: inconsistent data \u2014 when the same compare regarding date parsing using library recognize?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-059"
+      ],
+      "ideal_facts": [
+        "Date Parsing: Using a date parsing library that can recognize many different date formats and convert them all to a standard format (ISO 8601: YYYY-MM-DD is the international standard)."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q297",
+      "question": "According to 'the difference no one explains properly', what happens with even simpler ai pass exam trained?",
+      "gold_chunk_ids": [
+        "2026-04-17-ai-vs-agi-and-wha-002",
+        "2026-04-17-ai-vs-agi-and-wha-003"
+      ],
+      "ideal_facts": [
+        "Or even simpler: AI can pass an exam you trained it for."
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q104",
+      "question": "How does chapter 27: famous failures \u2014 what happens when address simulated synthetic data useful must carefully validated?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-144"
+      ],
+      "ideal_facts": [
+        "Simulated or synthetic data can be useful, but it must be carefully validated against real-world data before being used in high-stakes applications."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q287",
+      "question": "According to 'chapter 19: handling text data \u2014 the natural', what happens with examples include?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-088"
+      ],
+      "ideal_facts": [
+        "Examples include \u201cthe\u201d, \u201ca\u201d, \u201can\u201d, \u201cis\u201d, \u201care\u201d, \u201cwas\u201d, \u201cwere\u201d, \u201cin\u201d, \u201con\u201d, \u201cat\u201d, \u201cto\u201d, \u201cfor\u201d."
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q254",
+      "question": "How does chapter 18: encoding categorical variables \u2014 making text address 18 4 target encoding mean more?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-084"
+      ],
+      "ideal_facts": [
+        "18.4 Target Encoding (Mean Encoding) A more advanced technique where each category is replaced with the mean of the target variable for that category."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q253",
+      "question": "How does chapter 25: beyond accuracy \u2014 the complete guide address medical diagnosis missing disease fraud detection?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-124"
+      ],
+      "ideal_facts": [
+        "Medical diagnosis (missing a disease), fraud detection (missing fraudulent transactions)."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q325",
+      "question": "How do ideas in chapter 24: overfitting and underfitting \u2014 the goldilocks compare regarding too many features relative number samples enough?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-117"
+      ],
+      "ideal_facts": [
+        "Too many features relative to the number of samples Not enough regularization Example of Overfitting: Imagine you have 10 data points showing the relationship between study hours and exam score."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q131",
+      "question": "What key fact is mentioned about high variance means model too sensitive specific?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-121"
+      ],
+      "ideal_facts": [
+        "High variance means the model is too sensitive to the specific training data and cannot generalize."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q044",
+      "question": "How does chapter 32: the data scientist\u2019s toolkit \u2014 tools address dask python library extends pandas numpy handle?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-161"
+      ],
+      "ideal_facts": [
+        "Dask: A Python library that extends Pandas and NumPy to handle datasets larger than memory, by distributing computations across multiple cores or machines."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q108",
+      "question": "According to 'appendix: glossary of all terms used in this guide', what happens with distribution shift when statistical properties data deployment?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-220",
+        "2026-04-25-why-90-of-ai-mode-221"
+      ],
+      "ideal_facts": [
+        "Distribution Shift: When the statistical properties of data at deployment time differ from training time."
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q304",
+      "question": "How does chapter 27: famous failures \u2014 what happens when address lesson here profound algorithm did exactly supposed?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-136"
+      ],
+      "ideal_facts": [
+        "The lesson here is profound: The algorithm did exactly what it was supposed to do."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q168",
+      "question": "According to 'chapter 25: beyond accuracy \u2014 the complete guide', what happens with plotting gives roc receiver operating characteristic curve?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-127"
+      ],
+      "ideal_facts": [
+        "Plotting these gives the ROC (Receiver Operating Characteristic) curve."
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q105",
+      "question": "How do ideas in chapter 32: the data scientist\u2019s toolkit \u2014 tools compare regarding pandas go-to go library data manipulation analysis?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-159"
+      ],
+      "ideal_facts": [
+        "Pandas: The go-to library for data manipulation and analysis."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q233",
+      "question": "How does chapter 2: the culprit is not the algorithm address machine learning ml branch artificial intelligence where?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-010"
+      ],
+      "ideal_facts": [
+        "Machine Learning (ML) is a branch of artificial intelligence where a computer system learns patterns from data to make predictions or decisions, without being explicitly programmed with every rule."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q184",
+      "question": "How does chapter 18: encoding categorical variables \u2014 making text address know record red blue must green?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-083"
+      ],
+      "ideal_facts": [
+        "If you know a record is not Red and not Blue, it must be Green."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q053",
+      "question": "How does appendix: glossary of all terms used in this guide address differential privacy mathematical framework adding noise data?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-220"
+      ],
+      "ideal_facts": [
+        "Differential Privacy: A mathematical framework for adding noise to data to prevent identification of individuals."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q194",
+      "question": "How does chapter 27: famous failures \u2014 what happens when address system trained largely hypothetical case scenarios created?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-142"
+      ],
+      "ideal_facts": [
+        "The system was trained largely on hypothetical case scenarios created by a small group of doctors at Memorial Sloan Kettering Cancer Centre, rather than on real clinical data from actual patient outcomes."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q346",
+      "question": "How do ideas in chapter 4: types of machine learning \u2014 a complete overview compare regarding semi-supervised semi supervised learning allows get good?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-020"
+      ],
+      "ideal_facts": [
+        "Semi-supervised learning allows you to get good results even when only a small fraction of your data is labelled."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q248",
+      "question": "According to 'chapter 9: noise \u2014 when data lies to your model', what happens with data science noise means something very similar?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-044"
+      ],
+      "ideal_facts": [
+        "In data science, noise means something very similar: unwanted variability in your data that does not reflect the true underlying signal."
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q066",
+      "question": "How do ideas in chapter 1: the uncomfortable truth about ai in 2025 compare regarding why companies spending billions getting almost nothing?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-005"
+      ],
+      "ideal_facts": [
+        "Why are companies spending billions and getting almost nothing back?"
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q360",
+      "question": "What key fact is mentioned about normalization scaling data common range distribution?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-226",
+        "2026-04-25-why-90-of-ai-mode-227"
+      ],
+      "ideal_facts": [
+        "Normalization: Scaling data to a common range or distribution."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "double_labelled",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q225",
+      "question": "How do ideas in chapter 6: what is data, exactly? compare regarding real projects data comes many different places?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-026",
+        "2026-04-25-why-90-of-ai-mode-027"
+      ],
+      "ideal_facts": [
+        "In real projects, data comes from many different places, and this diversity itself creates preprocessing challenges: Databases and Data Warehouses: Structured data in SQL or NoSQL databases."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q087",
+      "question": "According to 'chapter 29: handling imbalanced datasets in depth \u2014', what happens with smote-tomek smote tomek combines oversampling?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-150"
+      ],
+      "ideal_facts": [
+        "SMOTE-Tomek: Combines SMOTE oversampling with Tomek Links undersampling to clean up the decision boundary after oversampling."
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q157",
+      "question": "According to 'what i'm doing with this', what happens with one should i tear down swiggy's food?",
+      "gold_chunk_ids": [
+        "2026-10-24-how-spotify-and-n-010"
+      ],
+      "ideal_facts": [
+        "Which one should I tear down - Swiggy's food recommendations or YouTube's home feed?"
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q286",
+      "question": "How do ideas in chapter 46: the 10 laws of data preprocessing compare regarding law 9 testing optional write automated tests?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-211"
+      ],
+      "ideal_facts": [
+        "Law 9: Testing Is Not Optional Write automated tests for your data and your preprocessing pipeline."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q199",
+      "question": "What explains features could impute value far in the notes?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-039"
+      ],
+      "ideal_facts": [
+        "For numerical features, you could impute with a value far outside the normal range, like -1, to let the model know it was originally missing."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q204",
+      "question": "How does what i\u2019m focusing on now address instead worrying about when happen i think?",
+      "gold_chunk_ids": [
+        "2026-04-17-ai-vs-agi-and-wha-005"
+      ],
+      "ideal_facts": [
+        "But instead of worrying about when it will happen, I think a better question is: \u201cAm I building skills that will still matter if it does?\u201d I\u2019m not an expert."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q331",
+      "question": "What key fact is mentioned about widely considered single most impactful skill machine?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-091"
+      ],
+      "ideal_facts": [
+        "This is widely considered the single most impactful skill in machine learning \u2014 more important than knowing which algorithm to use, and often more important than hyperparameter tuning or model architecture choices."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q049",
+      "question": "Why does chapter 24: overfitting and underfitting \u2014 the goldilocks matter for bias means model makes wrong?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-121"
+      ],
+      "ideal_facts": [
+        "High bias means the model makes wrong assumptions and misses the true relationship in the data."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q180",
+      "question": "What key fact is mentioned about went wrong data perspective training simulated?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-143",
+        "2026-04-25-why-90-of-ai-mode-144"
+      ],
+      "ideal_facts": [
+        "What went wrong from a data perspective: The training data (simulated cases) was not representative of real clinical reality Small sample of trainers means the model learned the biases and preferences of a small group"
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "double_labelled",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q256",
+      "question": "How do ideas in chapter 21: feature selection \u2014 keeping what matters, compare regarding chi-square chi square test categorical features?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-102"
+      ],
+      "ideal_facts": [
+        "Chi-Square Test: For categorical features and a categorical target, the chi-square test measures the statistical independence between them."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q193",
+      "question": "How does step 2: let machine learning find the patterns address example guitar piano play same note sound?",
+      "gold_chunk_ids": [
+        "2026-09-23-how-spotify-knows-003"
+      ],
+      "ideal_facts": [
+        "For example, a guitar and a piano can play the same note, but they sound different."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q153",
+      "question": "How does chapter 8: missing values \u2014 the silent killer address second piece information itself predictive example people?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-042",
+        "2026-04-25-why-90-of-ai-mode-043"
+      ],
+      "ideal_facts": [
+        "The second piece of information can itself be predictive \u2014 for example, if people who do not report their age tend to be in a specific group."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q052",
+      "question": "What does the essay say about 80 and so companies adopting ai everywhere 80 them?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-004"
+      ],
+      "ideal_facts": [
+        "So companies are adopting AI everywhere, but 80% of them are not making a single rupee \u2014 or dollar, or pound \u2014 more because of it."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q255",
+      "question": "How do ideas in chapter 32: the data scientist\u2019s toolkit \u2014 tools compare regarding used when data arriving continuously needs processed?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-161"
+      ],
+      "ideal_facts": [
+        "Used when data is arriving continuously and needs to be processed in real-time."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q117",
+      "question": "According to 'chapter 23: how models actually learn \u2014 the', what happens with mini-batch mini batch gradient descent updates parameters?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-114",
+        "2026-04-25-why-90-of-ai-mode-115"
+      ],
+      "ideal_facts": [
+        "Mini-batch Gradient Descent: Updates parameters after each batch (typical batch size: 32, 64, 128, 256)."
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q315",
+      "question": "How do ideas in appendix: glossary of all terms used in this guide compare regarding federated learning training ml models across multiple?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-222",
+        "2026-04-25-why-90-of-ai-mode-223"
+      ],
+      "ideal_facts": [
+        "Federated Learning: Training ML models across multiple devices without sharing raw data."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q090",
+      "question": "What key fact is mentioned about data augmentation creating modified versions existing?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-219",
+        "2026-04-25-why-90-of-ai-mode-220"
+      ],
+      "ideal_facts": [
+        "Data Augmentation: Creating modified versions of existing data to artificially increase training set size."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "double_labelled",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q181",
+      "question": "What key fact is mentioned about systematic data cleaning process cross-field cross field?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-071"
+      ],
+      "ideal_facts": [
+        "The systematic data cleaning process: Cross-Field Validation: This is a check that deserves special mention."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q004",
+      "question": "How many vulnerabilities did AI find and how many were reviewed?",
+      "gold_chunk_ids": [
+        "2026-04-21-ai-can-find-20-ye-001",
+        "2026-04-21-ai-can-find-20-ye-003"
+      ],
+      "ideal_facts": [],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "double_labelled",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q051",
+      "question": "What key fact is mentioned about text length number characters words sentences?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-097"
+      ],
+      "ideal_facts": [
+        "Text length (number of characters or words) Number of sentences Average word length Number of punctuation marks Presence of specific keywords Sentiment score (positive/negative tone) Reading grade level"
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q190",
+      "question": "What key fact is mentioned about downstream model plan use importance feature domain?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-043"
+      ],
+      "ideal_facts": [
+        "What downstream model you plan to use The importance of the feature Domain knowledge about what the missing values likely represent Always analyze the pattern of missingness before choosing a method."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "double_labelled",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q154",
+      "question": "How does chapter 6: what is data, exactly? address when combine data multiple sources very common?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-028"
+      ],
+      "ideal_facts": [
+        "And when you combine data from multiple sources (which is very common in real projects), the problems multiply."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q057",
+      "question": "According to 'chapter 34: preprocessing for time-series data \u2014 unique', what happens with kpss test tests null hypothesis series stationary?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-171"
+      ],
+      "ideal_facts": [
+        "KPSS Test: Tests the null hypothesis that the series is stationary Handling Seasonality: Adding seasonal indicator variables (is it December?"
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q349",
+      "question": "Why does chapter 17: feature scaling \u2014 why apples and matter for 1 min-max min max normalization?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-074"
+      ],
+      "ideal_facts": [
+        "17.1 Min-Max Normalization (Min-Max Scaling) Formula: X_scaled = (X - X_min) / (X_max - X_min) This transformation maps all values to the range [0, 1]."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q069",
+      "question": "Why does chapter 14: data leakage \u2014 the deceptively good matter for carefully review every feature would?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-068"
+      ],
+      "ideal_facts": [
+        "Prevention: Carefully review every feature: Would you have this information at the time you need to make a prediction?"
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q070",
+      "question": "What key fact is mentioned about before start cleaning transforming data need understand?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-028"
+      ],
+      "ideal_facts": [
+        "Before you start cleaning or transforming data, you need to understand it."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "double_labelled",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q343",
+      "question": "How does chapter 25: beyond accuracy \u2014 the complete guide address rmse same units target variable making easier?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-130"
+      ],
+      "ideal_facts": [
+        "RMSE is in the same units as the target variable, making it easier to interpret."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q232",
+      "question": "What key fact is mentioned about data lineage lets answer where did?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-177"
+      ],
+      "ideal_facts": [
+        "Data lineage lets you answer: \u201cWhere did this data come from?"
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q166",
+      "question": "How do ideas in a concrete example compare regarding steps between aren t scripted advance?",
+      "gold_chunk_ids": [
+        "2026-09-01-from-ai-that-resp-004"
+      ],
+      "ideal_facts": [
+        "The steps in between aren\u2019t scripted by you in advance."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q307",
+      "question": "According to 'chapter 6: what is data, exactly?', what happens with further divided nominal categorical data categories natural?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-024"
+      ],
+      "ideal_facts": [
+        "This is further divided into: Nominal Categorical Data: Categories with no natural order."
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q130",
+      "question": "What key fact is mentioned about why duplicates harmful inflated data model thinks?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-060"
+      ],
+      "ideal_facts": [
+        "Why Duplicates Are Harmful: Inflated data: The model \u201cthinks\u201d it has more data than it does, so it has less diversity to learn from."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "double_labelled",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q318",
+      "question": "According to 'appendix: glossary of all terms used in this guide', what happens with unsupervised learning patterns data without labelled?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-230"
+      ],
+      "ideal_facts": [
+        "Unsupervised Learning: Learning patterns from data without labelled examples."
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q191",
+      "question": "What does the essay say about 30,000 and most employees earn between 30 000 80?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-049"
+      ],
+      "ideal_facts": [
+        "Most employees earn between \u20b930,000 and \u20b980,000 per month."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q035",
+      "question": "How do ideas in appendix: glossary of all terms used in this guide compare regarding polynomial features created raising existing?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-227"
+      ],
+      "ideal_facts": [
+        "Polynomial Features: Features created by raising existing features to higher powers."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q113",
+      "question": "How does chapter 27: famous failures \u2014 what happens when address any demographic underrepresentation training data translate poor?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-145"
+      ],
+      "ideal_facts": [
+        "Any demographic underrepresentation in training data will translate to poor performance on those groups in production."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q132",
+      "question": "What key fact is mentioned about initially looks like simple feature spotify actually?",
+      "gold_chunk_ids": [
+        "2026-09-23-how-spotify-knows-008"
+      ],
+      "ideal_facts": [
+        "What initially looks like a simple feature of Spotify is actually a combination of several interesting ideas in machine learning."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q006",
+      "question": "How do Spotify and Netflix build recommendation systems?",
+      "gold_chunk_ids": [
+        "2026-10-24-how-spotify-and-n-001",
+        "2026-10-24-how-spotify-and-n-002"
+      ],
+      "ideal_facts": [],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "double_labelled",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q007",
+      "question": "What did the RAND Corporation report find about AI project failure rates?",
+      "gold_chunk_ids": [
+        "2026-04-17-ai-vs-agi-and-wha-005",
+        "2026-04-21-ai-can-find-20-ye-003"
+      ],
+      "ideal_facts": [],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "double_labelled",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q284",
+      "question": "How does chapter 10: outliers \u2014 the extreme values that distort everything address inconsistent data one most common frustrating?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-055"
+      ],
+      "ideal_facts": [
+        "Inconsistent data is one of the most common and most frustrating problems in real-world datasets."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q017",
+      "question": "According to 'appendix: glossary of all terms used in this guide', what happens with mice multiple imputation chained equations robust method?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-225"
+      ],
+      "ideal_facts": [
+        "MICE: Multiple Imputation by Chained Equations; a robust method for imputing missing values."
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q151",
+      "question": "What key fact is mentioned about easyensemble ensemble adaboost classifiers each trained different?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-150"
+      ],
+      "ideal_facts": [
+        "EasyEnsemble: An ensemble of AdaBoost classifiers, each trained on a different random subset of the majority class balanced with all minority examples."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q245",
+      "question": "How do ideas in chapter 10: outliers \u2014 the extreme values that distort everything compare regarding other approaches log transformation taking logarithm values?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-054"
+      ],
+      "ideal_facts": [
+        "Other approaches: Log transformation: Taking the logarithm of values compresses the range and reduces the influence of extreme values."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q220",
+      "question": "What key fact is mentioned about means less manual feature engineering needed many?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-195"
+      ],
+      "ideal_facts": [
+        "This means less manual feature engineering is needed for many tasks."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "double_labelled",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q203",
+      "question": "How does chapter 28: the mcdonald\u2019s ai drive-through: when ai address let us go much deeper because one?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-147"
+      ],
+      "ideal_facts": [
+        "Let us go much deeper, because this is one of the most challenging and practically important data preprocessing problems."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q223",
+      "question": "How does chapter 25: beyond accuracy \u2014 the complete guide address try catch more positive cases increase recall?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-125"
+      ],
+      "ideal_facts": [
+        "As you try to catch more positive cases (increase recall), you will inevitably flag more negative cases as positive (decrease precision)."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q211",
+      "question": "What key fact is mentioned about ctgan tvae popular implementations tabular data?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-155"
+      ],
+      "ideal_facts": [
+        "CTGAN and TVAE are popular implementations for tabular data."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q084",
+      "question": "How does chapter 1: the uncomfortable truth about ai in 2025 address numbers backed research companies know trust?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-003"
+      ],
+      "ideal_facts": [
+        "Numbers backed by research from companies you know and trust."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q059",
+      "question": "What explains sixty three percent organizations either in the notes?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-007"
+      ],
+      "ideal_facts": [
+        "Sixty-three percent of organizations either do not have or are unsure if they have the right data management practices for AI, according to a third quarter 2024 Gartner survey of 248 data management leaders."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q212",
+      "question": "What key fact is mentioned about now let us understand actually happens during?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-110"
+      ],
+      "ideal_facts": [
+        "Now let us understand what actually happens during model training."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q160",
+      "question": "What key fact is mentioned about every concept connected actually happens real world?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-001"
+      ],
+      "ideal_facts": [
+        "Every concept will be connected to what actually happens in the real world."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "double_labelled",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q186",
+      "question": "How do ideas in chapter 18: encoding categorical variables \u2014 making text compare regarding process called encoding critically important choose right?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-080"
+      ],
+      "ideal_facts": [
+        "This process is called encoding, and it is critically important that you choose the right encoding method for each type of categorical variable."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q298",
+      "question": "According to 'chapter 26: cross-validation \u2014 the gold standard of evaluation', what happens with stratified k-fold k fold cross-validation cross validation?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-132"
+      ],
+      "ideal_facts": [
+        "Stratified K-Fold Cross-Validation: Same as K-Fold, but ensures each fold has the same proportion of each class."
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q068",
+      "question": "According to 'chapter 47: why this changes everything you thought', what happens with failures ambition talent investment?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-212"
+      ],
+      "ideal_facts": [
+        "These are not failures of ambition, talent, or investment."
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q040",
+      "question": "What key fact is mentioned about things like boilerplate code basic crud apps?",
+      "gold_chunk_ids": [
+        "2026-04-17-ai-vs-agi-and-wha-004"
+      ],
+      "ideal_facts": [
+        "Things like: Boilerplate code Basic CRUD apps Repetitive debugging AI is already handling a big chunk of this."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "double_labelled",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q338",
+      "question": "According to 'chapter 29: handling imbalanced datasets in depth \u2014', what happens with create new synthetic sample xi random delta?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-149"
+      ],
+      "ideal_facts": [
+        "Create a new synthetic sample: Xi + random \u00d7 delta This creates new examples that lie along the line segments between real minority class examples, rather than simply copying existing examples."
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q333",
+      "question": "How does what actually makes this possible right now address s whole shift really ai responds?",
+      "gold_chunk_ids": [
+        "2026-09-01-from-ai-that-resp-002",
+        "2026-09-01-from-ai-that-resp-003"
+      ],
+      "ideal_facts": [
+        "That\u2019s the whole shift, really: from AI that responds to AI that acts."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q010",
+      "question": "What is the shift from AI that responds to AI that acts?",
+      "gold_chunk_ids": [
+        "2026-09-01-from-ai-that-resp-001",
+        "2026-09-01-from-ai-that-resp-002"
+      ],
+      "ideal_facts": [],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "double_labelled",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q188",
+      "question": "According to 'chapter 4: types of machine learning \u2014 a complete overview', what happens with critical insight article steps 3 4 5?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-021"
+      ],
+      "ideal_facts": [
+        "The critical insight for this article: Steps 3, 4, 5, and 6 \u2014 the data-related steps \u2014 are where 80% of the work happens and where 80% of the failures originate."
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q221",
+      "question": "What key fact is mentioned about without stratification might accidentally end up all?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-110"
+      ],
+      "ideal_facts": [
+        "Without stratification, you might accidentally end up with all instances of a rare class in only one split."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q185",
+      "question": "How do ideas in chapter 3: the core idea \u2014 explained simply compare regarding here catch model s ability learn correct?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-013"
+      ],
+      "ideal_facts": [
+        "But here is the catch: the model\u2019s ability to learn the correct patterns depends entirely on the quality of the data you give it."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q303",
+      "question": "How does chapter 19: handling text data \u2014 the natural address lemmatization more precise slower because uses linguistic?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-089"
+      ],
+      "ideal_facts": [
+        "Lemmatization is more precise but slower because it uses linguistic dictionaries."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q013",
+      "question": "How does chapter 27: famous failures \u2014 what happens when address google s short-term short term fix embarrassingly?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-145"
+      ],
+      "ideal_facts": [
+        "Google\u2019s short-term fix was embarrassingly simple: they removed \u201cgorilla\u201d from the classifier entirely."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q141",
+      "question": "What key fact is mentioned about mice multiple imputation chained equations noted research?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-040"
+      ],
+      "ideal_facts": [
+        "MICE: Multiple Imputation by Chained Equations: As noted in research, Multiple Imputation by Chained Equations (MICE) is a more robust method that creates multiple imputed datasets and pools the results."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q001",
+      "question": "What is the difference between narrow AI and AGI?",
+      "gold_chunk_ids": [
+        "2026-04-17-ai-vs-agi-and-wha-001",
+        "2026-04-17-ai-vs-agi-and-wha-002"
+      ],
+      "ideal_facts": [],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "double_labelled",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q337",
+      "question": "According to 'chapter 34: preprocessing for time-series data \u2014 unique', what happens with removes trends helps make series stationary?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-169"
+      ],
+      "ideal_facts": [
+        "This removes trends and helps make the series stationary."
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q210",
+      "question": "What key fact is mentioned about occurs when classes trying predict represented equally?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-062"
+      ],
+      "ideal_facts": [
+        "It occurs when the classes you are trying to predict are not represented equally in your training data."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "double_labelled",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q116",
+      "question": "How do ideas in chapter 27: famous failures \u2014 what happens when compare regarding found patterns training data predicted hiring success?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-136"
+      ],
+      "ideal_facts": [
+        "It found patterns in the training data that predicted hiring success."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q008",
+      "question": "What did Gartner estimate organizations lose annually due to poor data quality?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-005",
+        "2026-04-25-why-90-of-ai-mode-174"
+      ],
+      "ideal_facts": [],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "double_labelled",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q107",
+      "question": "According to 'chapter 9: noise \u2014 when data lies to your model', what happens with domain expertise understanding range values physically possible?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-048"
+      ],
+      "ideal_facts": [
+        "Domain Expertise: Understanding what range of values is physically possible can help identify and remove noise."
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q080",
+      "question": "What key fact is mentioned about like able trace product through every step?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-177"
+      ],
+      "ideal_facts": [
+        "Like being able to trace a product through every step of its supply chain."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "double_labelled",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q121",
+      "question": "What key fact is mentioned about i ve realized something thousands people learning?",
+      "gold_chunk_ids": [
+        "2026-04-17-ai-vs-agi-and-wha-006"
+      ],
+      "ideal_facts": [
+        "But I\u2019ve realized something: There are thousands of people learning AI\u2026 but very few are actually documenting the journey honestly."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q358",
+      "question": "According to 'chapter 42: where is data preprocessing headed? emerging trends', what happens with 42 1 automated machine learning automl?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-191"
+      ],
+      "ideal_facts": [
+        "42.1 Automated Machine Learning (AutoML) and Automated Preprocessing AutoML tools aim to automate the entire machine learning pipeline, including preprocessing."
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q336",
+      "question": "How do ideas in chapter 20: what is feature engineering, and why compare regarding 20 2 time-based time based feature engineering?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-095"
+      ],
+      "ideal_facts": [
+        "20.2 Time-Based Feature Engineering If your data has timestamps, there is a gold mine of features waiting to be extracted."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q189",
+      "question": "Why does chapter 45: ethical dimensions of data preprocessing matter for selection bias choosing include exclude?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-206",
+        "2026-04-25-why-90-of-ai-mode-207"
+      ],
+      "ideal_facts": [
+        "Feature Selection Bias: Choosing to include or exclude certain features can have profound effects on fairness."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q078",
+      "question": "According to 'appendix: glossary of all terms used in this guide', what happens with variance ml term sensitivity model specific training?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-231"
+      ],
+      "ideal_facts": [
+        "Variance (ML term): The sensitivity of a model to the specific training data."
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q288",
+      "question": "According to 'chapter 29: handling imbalanced datasets in depth \u2014', what happens with easyensemble ensemble adaboost classifiers each trained different?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-151",
+        "2026-04-25-why-90-of-ai-mode-152"
+      ],
+      "ideal_facts": [
+        "EasyEnsemble: An ensemble of AdaBoost classifiers, each trained on a different random subset of the majority class balanced with all minority examples."
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q218",
+      "question": "According to 'the bigger idea', what happens with suddenly playlist becomes little more interesting?",
+      "gold_chunk_ids": [
+        "2026-09-23-how-spotify-knows-009"
+      ],
+      "ideal_facts": [
+        "And suddenly, your playlist becomes a little more interesting."
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q319",
+      "question": "Why does chapter 27: famous failures \u2014 what happens when matter for trained decade resumes submitted amazon?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-135"
+      ],
+      "ideal_facts": [
+        "The system was trained on a decade of resumes submitted to Amazon, combined with data about which candidates were actually hired and succeeded."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q359",
+      "question": "What explains data categorical data natural order in the notes?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-226"
+      ],
+      "ideal_facts": [
+        "Nominal Data: Categorical data with no natural order (e.g., colour, country)."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q311",
+      "question": "What key fact is mentioned about functional duplicates records represent same real-world real?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-061"
+      ],
+      "ideal_facts": [
+        "Functional duplicates: Records that represent the same real-world entity but look very different on the surface."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q214",
+      "question": "How does chapter 10: outliers \u2014 the extreme values that distort everything address winsorization named after statistician charles winsor technique?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-054"
+      ],
+      "ideal_facts": [
+        "Winsorization (named after statistician Charles Winsor) is the technique of replacing extreme values with less extreme values \u2014 setting a floor and a ceiling on the data."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q285",
+      "question": "How do ideas in how spotify and netflix actually decide what you see next compare regarding netflix doesn't just know movies similar decides?",
+      "gold_chunk_ids": [
+        "2026-10-24-how-spotify-and-n-001"
+      ],
+      "ideal_facts": [
+        "And Netflix doesn't just know which movies are similar - it decides, out of thousands of titles, which dozen make it onto your home screen."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q101",
+      "question": "What does the essay say about 99 and feature where 99 values 0 very little?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-102"
+      ],
+      "ideal_facts": [
+        "A feature where 99% of values are 0 has very little information."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q264",
+      "question": "How does chapter 41: retail and e-commerce \u2014 personalization at scale address how do make good recommendations predictions cases?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-188"
+      ],
+      "ideal_facts": [
+        "How do you make good recommendations or predictions in these cases?"
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q114",
+      "question": "How does chapter 38: building a preprocessing pipeline \u2014 the address healthcare data presents some most challenging consequential?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-180"
+      ],
+      "ideal_facts": [
+        "Healthcare data presents some of the most challenging and consequential preprocessing problems."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q339",
+      "question": "What explains working multi-step multi step task in the notes?",
+      "gold_chunk_ids": [
+        "2026-09-01-from-ai-that-resp-002"
+      ],
+      "ideal_facts": [
+        "An agent working on a multi-step task needs to remember what it already tried, what worked, and what the current state is."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q215",
+      "question": "How do ideas in chapter 42: where is data preprocessing headed? emerging trends compare regarding requires feature stores serve precomputed features extremely?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-196"
+      ],
+      "ideal_facts": [
+        "This requires: Feature stores that can serve precomputed features with extremely low latency Real-time computation of streaming features (using tools like Apache Kafka and Apache Flink)"
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q257",
+      "question": "According to 'chapter 25: beyond accuracy \u2014 the complete guide', what happens with 25 3 precision formula tp?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-123"
+      ],
+      "ideal_facts": [
+        "25.3 Precision Formula: Precision = TP / (TP + FP) What it means: Of all the cases the model predicted as positive, what fraction were actually positive?"
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q097",
+      "question": "According to 'chapter 47: why this changes everything you thought', what happens with companies succeed ones understand now invisible?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-212"
+      ],
+      "ideal_facts": [
+        "The companies that succeed are the ones that understand what you now understand: that the invisible work \u2014 the work of cleaning, transforming, enriching, and preparing data \u2014 is the work that determines everything."
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q301",
+      "question": "What key fact is mentioned about mediocre algorithm trained excellent data outperform?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-209"
+      ],
+      "ideal_facts": [
+        "A mediocre algorithm trained on excellent data will outperform an excellent algorithm trained on mediocre data."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q246",
+      "question": "How do ideas in chapter 4: types of machine learning \u2014 a complete overview compare regarding examples include spam disease cat?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-016"
+      ],
+      "ideal_facts": [
+        "Examples include spam/not spam, disease/no disease, cat/dog/bird."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q290",
+      "question": "What key fact is mentioned about so we transform something called spectrogram?",
+      "gold_chunk_ids": [
+        "2026-09-23-how-spotify-knows-002"
+      ],
+      "ideal_facts": [
+        "So we can transform it into something called a spectrogram."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "double_labelled",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q144",
+      "question": "How does chapter 17: feature scaling \u2014 why apples and address algorithm automatically finds best makes data most?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-079",
+        "2026-04-25-why-90-of-ai-mode-080"
+      ],
+      "ideal_facts": [
+        "The algorithm automatically finds the best \u03bb that makes the data most normal."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q162",
+      "question": "What key fact is mentioned about think washing preparing vegetables before cooking skip?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-070",
+        "2026-04-25-why-90-of-ai-mode-071"
+      ],
+      "ideal_facts": [
+        "Think of it as washing and preparing vegetables before cooking \u2014 skip this step, and the meal will be ruined."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q202",
+      "question": "What key fact is mentioned about always use cross-validation cross validation leave-one-out leave?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-085"
+      ],
+      "ideal_facts": [
+        "Always use cross-validation or leave-one-out encoding to prevent this."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q235",
+      "question": "How do ideas in chapter 47: why this changes everything you thought compare regarding true when first statistical models built?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-214"
+      ],
+      "ideal_facts": [
+        "This was true when the first statistical models were built."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q036",
+      "question": "How do ideas in chapter 7: exploratory data analysis \u2014 understanding your compare regarding scatter plots visual charts showing relationship between?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-031",
+        "2026-04-25-why-90-of-ai-mode-032"
+      ],
+      "ideal_facts": [
+        "Scatter Plots: Visual charts showing the relationship between two numerical features."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q205",
+      "question": "How do ideas in step 2: let machine learning find the patterns compare regarding machine learning way training computers recognize patterns?",
+      "gold_chunk_ids": [
+        "2026-09-23-how-spotify-knows-003"
+      ],
+      "ideal_facts": [
+        "Machine learning is a way of training computers to recognize patterns from data instead of explicitly programming every rule."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q020",
+      "question": "What key fact is mentioned about standard deviation measure how spread out values?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-051"
+      ],
+      "ideal_facts": [
+        "Standard Deviation is a measure of how spread out the values are."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "double_labelled",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q126",
+      "question": "How do ideas in chapter 23: how models actually learn \u2014 the compare regarding mse 1 n y predicted actual?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-112",
+        "2026-04-25-why-90-of-ai-mode-113"
+      ],
+      "ideal_facts": [
+        "MSE = (1/n) \u00d7 \u03a3(y_predicted - y_actual)\u00b2 Squaring the differences penalizes large errors more heavily than small errors."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q027",
+      "question": "According to 'appendix: glossary of all terms used in this guide', what happens with false positive rate across all classification thresholds?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-228",
+        "2026-04-25-why-90-of-ai-mode-229"
+      ],
+      "ideal_facts": [
+        "False Positive Rate across all classification thresholds."
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q072",
+      "question": "What does the essay say about 30.1 and 30 1 image data augmentation?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-152",
+        "2026-04-25-why-90-of-ai-mode-153"
+      ],
+      "ideal_facts": [
+        "30.1 Image Data Augmentation For image data, augmentation is extremely powerful and widely used."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q197",
+      "question": "According to 'but there is a catch', what happens with because recommendation systems use more than just?",
+      "gold_chunk_ids": [
+        "2026-09-23-how-spotify-knows-006"
+      ],
+      "ideal_facts": [
+        "Because recommendation systems can use more than just the sound of a song."
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q306",
+      "question": "How do ideas in chapter 24: overfitting and underfitting \u2014 the goldilocks compare regarding l1 regularization lasso adds penalty proportional absolute?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-118",
+        "2026-04-25-why-90-of-ai-mode-119"
+      ],
+      "ideal_facts": [
+        "L1 Regularization (Lasso): Adds a penalty proportional to the absolute values of the weights, encouraging sparsity (many weights become exactly zero)."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q019",
+      "question": "Why does chapter 21: feature selection \u2014 keeping what matters, matter for principal component captures most variance?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-104"
+      ],
+      "ideal_facts": [
+        "The first principal component captures the most variance in the data, the second captures the next most (while being uncorrelated with the first), and so on."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q123",
+      "question": "How does chapter 43: the mindset of a great data scientist address should read about domain working talk extensively?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-199"
+      ],
+      "ideal_facts": [
+        "But you should: Read about the domain you are working in Talk extensively to domain experts Ask \u201cwhy\u201d repeatedly \u2014 why is this variable important?"
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q099",
+      "question": "Why does appendix: glossary of all terms used in this guide matter for dense vector representation categorical entity?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-221",
+        "2026-04-25-why-90-of-ai-mode-222"
+      ],
+      "ideal_facts": [
+        "Embedding: A dense vector representation of a categorical entity that captures semantic relationships."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q165",
+      "question": "How do ideas in how spotify knows which songs sound similar compare regarding maybe singer s voice reminds another artist?",
+      "gold_chunk_ids": [
+        "2026-09-23-how-spotify-knows-001"
+      ],
+      "ideal_facts": [
+        "Maybe the singer\u2019s voice reminds you of another artist."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q155",
+      "question": "How do ideas in chapter 33: preprocessing for deep learning \u2014 unique challenges compare regarding vocabulary typically 30 000-50 000 50?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-164"
+      ],
+      "ideal_facts": [
+        "The vocabulary is typically 30,000-50,000 subword tokens."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q048",
+      "question": "According to 'chapter 40: finance \u2014 where data quality means money', what happens with preprocessing volume data efficiently requires specialized tools?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-186"
+      ],
+      "ideal_facts": [
+        "Preprocessing this volume of data efficiently requires specialized tools and techniques."
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q274",
+      "question": "How does chapter 19: handling text data \u2014 the natural address word embeddings word2vec glove fasttext advanced methods?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-089"
+      ],
+      "ideal_facts": [
+        "Word Embeddings (Word2Vec, GloVe, FastText): Advanced methods that represent each word as a dense vector of floating-point numbers (typically 50-300 dimensions)."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q138",
+      "question": "According to 'appendix: glossary of all terms used in this guide', what happens with icd codes international classification diseases standardized?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-223"
+      ],
+      "ideal_facts": [
+        "ICD Codes: International Classification of Diseases codes; a standardized system for encoding diagnoses."
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q243",
+      "question": "How does chapter 8: missing values \u2014 the silent killer address mean imputation replace missing values average value?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-037",
+        "2026-04-25-why-90-of-ai-mode-038"
+      ],
+      "ideal_facts": [
+        "Mean Imputation: Replace missing values with the average value of that column."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q262",
+      "question": "What key fact is mentioned about train-test train test split solves holding out?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-107"
+      ],
+      "ideal_facts": [
+        "The train-test split solves this by holding out a portion of your data that the model never sees during training."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q312",
+      "question": "What key fact is mentioned about correlation statistical measure linear relationship between two?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-218"
+      ],
+      "ideal_facts": [
+        "Correlation: A statistical measure of the linear relationship between two variables."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q249",
+      "question": "Why does but there is a catch matter for song song b sound quite?",
+      "gold_chunk_ids": [
+        "2026-09-23-how-spotify-knows-007"
+      ],
+      "ideal_facts": [
+        "Even if Song A and Song B sound quite different, the system may discover a relationship between them."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q324",
+      "question": "How does chapter 20: what is feature engineering, and why address spend trend last 30 days?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-093",
+        "2026-04-25-why-90-of-ai-mode-094"
+      ],
+      "ideal_facts": [
+        "Spend_trend = Spend in last 30 days / Spend in previous 30 days \u2192 Is their spending increasing or decreasing?"
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q110",
+      "question": "What key fact is mentioned about because relationships between variables real world incredibly?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-013"
+      ],
+      "ideal_facts": [
+        "Because the relationships between variables in the real world are incredibly complex."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "double_labelled",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q149",
+      "question": "Why does chapter 26: cross-validation \u2014 the gold standard of evaluation matter for first n months test month?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-133"
+      ],
+      "ideal_facts": [
+        "Train on the first N months Test on month N+1 Then train on the first N+1 months Test on month N+2 And so on..."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q323",
+      "question": "How does chapter 9: noise \u2014 when data lies to your model address model harder time finding real relationship between?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-046"
+      ],
+      "ideal_facts": [
+        "The model has a harder time finding the real relationship between inputs and outputs when that relationship is buried under random variation."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q086",
+      "question": "How do ideas in the bigger idea compare regarding only needs find useful patterns enormous amounts?",
+      "gold_chunk_ids": [
+        "2026-09-23-how-spotify-knows-008"
+      ],
+      "ideal_facts": [
+        "It only needs to find useful patterns in enormous amounts of data."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q317",
+      "question": "According to 'chapter 25: beyond accuracy \u2014 the complete guide', what happens with auc area under curve summarizes single?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-127"
+      ],
+      "ideal_facts": [
+        "The AUC (Area Under the Curve) summarizes this curve as a single number between 0 and 1: AUC = 1.0: Perfect classifier (perfect separation between classes) AUC = 0.5: Random classifier (no better than guessing)"
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q015",
+      "question": "How do ideas in appendix: glossary of all terms used in this guide compare regarding mutual information measure amount two variables?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-225"
+      ],
+      "ideal_facts": [
+        "Mutual Information: A measure of the amount of information two variables share."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q345",
+      "question": "How do ideas in chapter 4: types of machine learning \u2014 a complete overview compare regarding customer segmentation grouping customers behaviour without pre-defined?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-017"
+      ],
+      "ideal_facts": [
+        "Customer segmentation (grouping customers by behaviour without pre-defined groups) Anomaly detection (finding unusual patterns in data) Dimensionality reduction (simplifying data while keeping its essence)"
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q023",
+      "question": "How does chapter 25: beyond accuracy \u2014 the complete guide address lower than arithmetic average means penalizes extreme?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-126"
+      ],
+      "ideal_facts": [
+        "It is lower than the arithmetic average, which means it penalizes extreme imbalances between precision and recall."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q022",
+      "question": "What key fact is mentioned about engineered features far more informative churn prediction?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-094"
+      ],
+      "ideal_facts": [
+        "These engineered features are far more informative for churn prediction than the raw data."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q156",
+      "question": "How do ideas in chapter 24: overfitting and underfitting \u2014 the goldilocks compare regarding underfitted model like student only knows addition?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-120"
+      ],
+      "ideal_facts": [
+        "An underfitted model is like a student who only knows addition and is given a calculus problem."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q082",
+      "question": "What key fact is mentioned about because does use mean standard deviation few?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-077"
+      ],
+      "ideal_facts": [
+        "Because it does not use the mean or standard deviation, a few extreme values cannot distort the scaling for all other values."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q247",
+      "question": "According to 'why this matters for pms', what happens with it's really five signal collection embeddings candidate?",
+      "gold_chunk_ids": [
+        "2026-10-24-how-spotify-and-n-009"
+      ],
+      "ideal_facts": [
+        "It's really five: signal collection, embeddings, candidate generation, ranking, and a feedback loop - each with its own product trade-offs."
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q278",
+      "question": "According to 'step 4: finding songs that are close together', what happens with cosine similarity essentially mathematical way asking two?",
+      "gold_chunk_ids": [
+        "2026-09-23-how-spotify-knows-005"
+      ],
+      "ideal_facts": [
+        "Cosine similarity is essentially a mathematical way of asking: \u201cAre these two vectors pointing in a similar direction?\u201d If the vectors are very similar, the similarity score is high."
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q094",
+      "question": "How does chapter 15: irrelevant features \u2014 when more is less address especially careful rolling features aggregated any?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-069"
+      ],
+      "ideal_facts": [
+        "Be especially careful with rolling features, aggregated features, or any feature that involves calculations across rows Having too many features can actually hurt your model\u2019s performance."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q342",
+      "question": "What does the essay say about 0.5 and default classify sample positive class probability 0?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-065",
+        "2026-04-25-why-90-of-ai-mode-066"
+      ],
+      "ideal_facts": [
+        "By default, you classify a sample as the positive class if the probability is > 0.5."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q139",
+      "question": "Why does step 2: let machine learning find the patterns matter for represented position mathematical space?",
+      "gold_chunk_ids": [
+        "2026-09-23-how-spotify-knows-004"
+      ],
+      "ideal_facts": [
+        "It is represented as a position in a mathematical space."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q148",
+      "question": "According to 'chapter 12: duplicate data \u2014 the clone problem', what happens with near-duplicates near duplicates records represent same entity?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-061"
+      ],
+      "ideal_facts": [
+        "Near-duplicates: Records that represent the same entity but have minor differences \u2014 perhaps a spelling difference in the name, or a slightly different timestamp."
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q355",
+      "question": "How do ideas in the difference no one explains properly compare regarding agi just better ai s learn?",
+      "gold_chunk_ids": [
+        "2026-04-17-ai-vs-agi-and-wha-002"
+      ],
+      "ideal_facts": [
+        "AGI is not just \u201cbetter AI.\u201d It\u2019s AI that can: Learn anything a human can learn Adapt across different domains Think, reason, and solve new problems without being retrained Think of it like this: AI is a specialist."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q327",
+      "question": "According to 'appendix: glossary of all terms used in this guide', what happens with adasyn adaptive synthetic sampling oversampling method generates?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-216"
+      ],
+      "ideal_facts": [
+        "ADASYN (Adaptive Synthetic Sampling): An oversampling method that generates more synthetic minority samples in regions where classification is most difficult."
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q226",
+      "question": "How do ideas in a real-life way to understand this compare regarding agi walk completely new exam still figure?",
+      "gold_chunk_ids": [
+        "2026-04-17-ai-vs-agi-and-wha-003"
+      ],
+      "ideal_facts": [
+        "AGI can walk into a completely new exam and still figure things out."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q102",
+      "question": "What key fact is mentioned about spotify optimizing discovery makes different product than?",
+      "gold_chunk_ids": [
+        "2026-10-24-how-spotify-and-n-008"
+      ],
+      "ideal_facts": [
+        "Spotify optimizing for discovery makes a different product than one optimizing for plays."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q207",
+      "question": "According to 'ai vs agi \u2014 and what it means for your future as a developer', what happens with i didn t think about how works?",
+      "gold_chunk_ids": [
+        "2026-04-17-ai-vs-agi-and-wha-001",
+        "2026-04-17-ai-vs-agi-and-wha-002"
+      ],
+      "ideal_facts": [
+        "I didn\u2019t think about how it works, where it\u2019s going, or what it means for someone like me trying to build a career in tech."
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q280",
+      "question": "What key fact is mentioned about feature importance tree-based tree based models random?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-104"
+      ],
+      "ideal_facts": [
+        "Feature Importance from Tree-Based Models: Random Forests and Gradient Boosting Trees naturally calculate the importance of each feature based on how much it contributes to reducing error across all decision trees."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "double_labelled",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q314",
+      "question": "How does chapter 21: feature selection \u2014 keeping what matters, address keeping only top n principal components where?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-105"
+      ],
+      "ideal_facts": [
+        "By keeping only the top N principal components (where N is much smaller than the original number of features), you can often retain most of the information in your data while dramatically reducing dimensionality."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q244",
+      "question": "How does chapter 41: retail and e-commerce \u2014 personalization at scale address failure account patterns leads poor demand forecasts?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-189"
+      ],
+      "ideal_facts": [
+        "Failure to account for these patterns leads to poor demand forecasts."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q011",
+      "question": "What does McKinsey State of AI survey say about EBIT impact?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-003",
+        "2026-04-25-why-90-of-ai-mode-004"
+      ],
+      "ideal_facts": [],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "double_labelled",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q263",
+      "question": "How does chapter 3: the core idea \u2014 explained simply address word supervised comes fact training process?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-014"
+      ],
+      "ideal_facts": [
+        "The word \u201csupervised\u201d comes from the fact that the training process is supervised \u2014 you are guiding the model by providing correct answers."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q178",
+      "question": "According to 'chapter 34: preprocessing for time-series data \u2014 unique', what happens with seasonal decomposition separating time series three components?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-170"
+      ],
+      "ideal_facts": [
+        "Seasonal Decomposition: Separating the time series into three components: trend, seasonality, and residuals (everything else)."
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q229",
+      "question": "Why does chapter 7: exploratory data analysis \u2014 understanding your matter for features redundant carrying same information?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-030"
+      ],
+      "ideal_facts": [
+        "Are any features redundant (carrying the same information)?"
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q200",
+      "question": "What key fact is mentioned about elt etl extract transform load data?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-157"
+      ],
+      "ideal_facts": [
+        "ELT: ETL (Extract, Transform, Load): Extract data from sources, Transform it (clean and preprocess), Load it into storage."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "double_labelled",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q092",
+      "question": "What key fact is mentioned about trolls exploited vulnerability teaching racist offensive phrases?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-138"
+      ],
+      "ideal_facts": [
+        "Trolls exploited this vulnerability, teaching it racist and offensive phrases."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q183",
+      "question": "How does chapter 36: data governance \u2014 the framework that address why data governance matters ai without?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-176"
+      ],
+      "ideal_facts": [
+        "Why Data Governance Matters for AI: Without governance, every team collects, stores, and processes data differently."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q050",
+      "question": "What key fact is mentioned about historically wanted ai work say calendar email?",
+      "gold_chunk_ids": [
+        "2026-09-01-from-ai-that-resp-003"
+      ],
+      "ideal_facts": [
+        "Historically, if you wanted an AI to work with, say, your calendar and your email and your project tracker, someone had to build a custom integration for each one."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "double_labelled",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q356",
+      "question": "How do ideas in chapter 38: building a preprocessing pipeline \u2014 the compare regarding fit standardscaler training data mean 50 000?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-180"
+      ],
+      "ideal_facts": [
+        "If you fit a StandardScaler on the training data with mean=50,000 and std=20,000, your production model must use EXACTLY those parameters when processing new data."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q146",
+      "question": "How do ideas in chapter 43: the mindset of a great data scientist compare regarding could two columns capturing same information?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-198"
+      ],
+      "ideal_facts": [
+        "Could these two columns be capturing the same information?"
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q330",
+      "question": "What key fact is mentioned about example does recorded temperature match actual?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-172"
+      ],
+      "ideal_facts": [
+        "Example: Does the recorded temperature match the actual temperature at that location and time?"
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "double_labelled",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q175",
+      "question": "How do ideas in why this matters for pms compare regarding alignment between metric rewards user actually wants?",
+      "gold_chunk_ids": [
+        "2026-10-24-how-spotify-and-n-009"
+      ],
+      "ideal_facts": [
+        "Alignment between \"what the metric rewards\" and \"what the user actually wants\" is a PM problem."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q142",
+      "question": "What key fact is mentioned about transformation pipeline part natural language processing nlp?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-087"
+      ],
+      "ideal_facts": [
+        "This transformation pipeline is part of Natural Language Processing (NLP) \u2014 the branch of machine learning concerned with enabling computers to understand and generate human language."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q222",
+      "question": "What key fact is mentioned about instead simply duplicating minority class examples smote?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-064"
+      ],
+      "ideal_facts": [
+        "Instead of simply duplicating minority class examples, SMOTE creates new synthetic examples by interpolating between existing minority examples."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q042",
+      "question": "What key fact is mentioned about regression supervised learning task where target variable?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-228"
+      ],
+      "ideal_facts": [
+        "Regression: A supervised learning task where the target variable is continuous."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q239",
+      "question": "Why does chapter 45: ethical dimensions of data preprocessing matter for preprocessing decisions merely technical profoundly?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-206"
+      ],
+      "ideal_facts": [
+        "Data preprocessing decisions are not merely technical \u2014 they are profoundly ethical."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q213",
+      "question": "How does chapter 8: missing values \u2014 the silent killer address three types missingness critical understanding why data?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-033"
+      ],
+      "ideal_facts": [
+        "Three Types of Missingness (This Is Critical): Understanding WHY data is missing dramatically affects how you should handle it."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q031",
+      "question": "What key fact is mentioned about audio data sound recorded waves converted numerical?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-026"
+      ],
+      "ideal_facts": [
+        "Audio Data: Sound recorded as waves and converted to numerical representations."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q128",
+      "question": "According to 'chapter 28: the mcdonald\u2019s ai drive-through: when ai', what happens with mcdonald s piloted ai drive-through drive through?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-146"
+      ],
+      "ideal_facts": [
+        "McDonald\u2019s piloted AI drive-through ordering in over 100 US restaurants, but the AI frequently misheard customers and placed ridiculous orders."
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q176",
+      "question": "How do ideas in chapter 2: the culprit is not the algorithm compare regarding several factors contribute high failure rate including?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-007"
+      ],
+      "ideal_facts": [
+        "Several factors contribute to this high failure rate, including poor data quality, lack of relevant data, and insufficient understanding of AI\u2019s capabilities and requirements."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q034",
+      "question": "How does chapter 25: beyond accuracy \u2014 the complete guide address 25 4 recall sensitivity true positive rate?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-124"
+      ],
+      "ideal_facts": [
+        "25.4 Recall (Sensitivity, True Positive Rate) Formula: Recall = TP / (TP + FN) What it means: Of all the cases that were actually positive, what fraction did the model correctly identify?"
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q196",
+      "question": "How do ideas in chapter 8: missing values \u2014 the silent killer compare regarding missingness weight column related gender observed?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-034"
+      ],
+      "ideal_facts": [
+        "The missingness in the \u201cweight\u201d column is related to the \u201cgender\u201d column (which is observed), but not to the actual weight value itself."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q085",
+      "question": "How do ideas in chapter 28: the mcdonald\u2019s ai drive-through: when ai compare regarding gap between training conditions deployment one?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-147"
+      ],
+      "ideal_facts": [
+        "The gap between training conditions and deployment conditions is one of the most common causes of real-world AI failure."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q170",
+      "question": "What key fact is mentioned about calculates average squared difference between predictions actual?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-111"
+      ],
+      "ideal_facts": [
+        "Calculates the average squared difference between predictions and actual values."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "double_labelled",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q351",
+      "question": "What key fact is mentioned about one-hot one hot encoding impractical high-cardinality high?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-086",
+        "2026-04-25-why-90-of-ai-mode-087"
+      ],
+      "ideal_facts": [
+        "One-hot encoding is impractical for high-cardinality variables \u2014 it would create millions of new columns."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q230",
+      "question": "What does the essay say about 512 and maximum sequence length transformer models input?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-166"
+      ],
+      "ideal_facts": [
+        "Maximum Sequence Length: Transformer models have a maximum input length (typically 512 tokens for BERT, 2048 for early GPT models, up to 1 million or more for newer models)."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "double_labelled",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q224",
+      "question": "How does step 5: the feedback loop - and why your recommendations shift address exploitation show we know works versus exploration?",
+      "gold_chunk_ids": [
+        "2026-10-24-how-spotify-and-n-007"
+      ],
+      "ideal_facts": [
+        "Exploitation (show what we know works) versus exploration (test what might work) is a trade-off every recommendation product has to tune."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q046",
+      "question": "How do ideas in appendix: glossary of all terms used in this guide compare regarding standardization z-score z score normalization scaling data?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-229"
+      ],
+      "ideal_facts": [
+        "Standardization (Z-Score Normalization): Scaling data to have mean 0 and standard deviation 1."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q238",
+      "question": "According to 'chapter 26: cross-validation \u2014 the gold standard of evaluation', what happens with leave-one-out leave one out cross-validation cross validation?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-132"
+      ],
+      "ideal_facts": [
+        "Leave-One-Out Cross-Validation (LOOCV): A special case where K = N (number of samples)."
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q005",
+      "question": "How does Spotify know which songs sound similar?",
+      "gold_chunk_ids": [
+        "2026-04-17-ai-vs-agi-and-wha-001",
+        "2026-04-17-ai-vs-agi-and-wha-002"
+      ],
+      "ideal_facts": [],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "double_labelled",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q125",
+      "question": "How do ideas in chapter 6: what is data, exactly? compare regarding every column represents one characteristic thing?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-022"
+      ],
+      "ideal_facts": [
+        "Every column represents one characteristic of that thing (one attribute we recorded)."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q296",
+      "question": "How do ideas in chapter 33: preprocessing for deep learning \u2014 unique challenges compare regarding batch normalization normalizes inputs each layer across?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-166"
+      ],
+      "ideal_facts": [
+        "Batch Normalization: Normalizes the inputs to each layer across the training batch."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q067",
+      "question": "According to 'but there is a catch', what happens with song similarity isn t necessarily same thing?",
+      "gold_chunk_ids": [
+        "2026-09-23-how-spotify-knows-006"
+      ],
+      "ideal_facts": [
+        "Song similarity isn\u2019t necessarily the same thing as recommendation similarity."
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q227",
+      "question": "According to 'a real-life way to understand this', what happens with s where things start getting serious us?",
+      "gold_chunk_ids": [
+        "2026-04-17-ai-vs-agi-and-wha-003"
+      ],
+      "ideal_facts": [
+        "And that\u2019s where things start getting serious for us as developers."
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q009",
+      "question": "Why do AI projects fail when moving from tutorial to real world?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-001"
+      ],
+      "ideal_facts": [],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "double_labelled",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q025",
+      "question": "How do ideas in chapter 6: what is data, exactly? compare regarding apis application programming interfaces data collected external?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-027"
+      ],
+      "ideal_facts": [
+        "APIs (Application Programming Interfaces): Data collected from external services."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q167",
+      "question": "According to 'chapter 21: feature selection \u2014 keeping what matters,', what happens with regularization technique adding penalty model s objective?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-103"
+      ],
+      "ideal_facts": [
+        "Regularization is the technique of adding a penalty to the model\u2019s objective function that discourages it from learning overly complex patterns."
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q300",
+      "question": "What key fact is mentioned about saved replayed added playlist rated abandoned halfway?",
+      "gold_chunk_ids": [
+        "2026-10-24-how-spotify-and-n-002"
+      ],
+      "ideal_facts": [
+        "What you saved, replayed, added to a playlist, rated, or abandoned halfway."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "double_labelled",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q150",
+      "question": "What does the essay say about 29.1 and 29 1 smote detail synthetic minority over-sampling?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-148"
+      ],
+      "ideal_facts": [
+        "29.1 SMOTE in Detail (Synthetic Minority Over-sampling Technique) SMOTE was introduced in 2002 and remains one of the most important tools for handling class imbalance."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "double_labelled",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q347",
+      "question": "According to 'chapter 32: the data scientist\u2019s toolkit \u2014 tools', what happens with plotly interactive visualization library creating charts users?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-160"
+      ],
+      "ideal_facts": [
+        "Plotly: Interactive visualization library for creating charts that users can zoom into, hover over, and explore."
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q283",
+      "question": "How does chapter 30: data augmentation \u2014 creating more data address techniques include synonym replacement replace some words?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-154"
+      ],
+      "ideal_facts": [
+        "Techniques include: Synonym Replacement: Replace some words with their synonyms."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q354",
+      "question": "How does chapter 18: encoding categorical variables \u2014 making text address called one-hot one hot because exactly?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-082"
+      ],
+      "ideal_facts": [
+        "This is called \u201cone-hot\u201d because exactly one column is \u201chot\u201d (active/1) at a time."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q075",
+      "question": "How do ideas in chapter 2: the culprit is not the algorithm compare regarding why famous saying machine learning community garbage?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-009"
+      ],
+      "ideal_facts": [
+        "This is why a famous saying in the machine learning community is: \u201cGarbage In, Garbage Out.\u201d You can have the most sophisticated neural network ever built."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q021",
+      "question": "What key fact is mentioned about how detect outliers z-score z score method?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-050"
+      ],
+      "ideal_facts": [
+        "How to Detect Outliers: Z-Score Method: The Z-score measures how many standard deviations a value is from the mean."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q206",
+      "question": "How do ideas in chapter 31: data pipelines \u2014 building the infrastructure compare regarding production ai systems require automated robust data?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-157"
+      ],
+      "ideal_facts": [
+        "Production AI systems require automated, robust data pipelines."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q275",
+      "question": "How do ideas in what i'm doing with this compare regarding two-stage two stage funnel head now how?",
+      "gold_chunk_ids": [
+        "2026-10-24-how-spotify-and-n-010"
+      ],
+      "ideal_facts": [
+        "And that two-stage funnel in your head now is how you start answering them."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q030",
+      "question": "What key fact is mentioned about correlation heatmaps visual matrices showing between?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-031"
+      ],
+      "ideal_facts": [
+        "Correlation Heatmaps: Visual matrices showing the correlation between all pairs of numerical features."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "double_labelled",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q018",
+      "question": "According to 'chapter 35: what is data quality, really?', what happens with annual trend analysis monthly data timely enough?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-173",
+        "2026-04-25-why-90-of-ai-mode-174"
+      ],
+      "ideal_facts": [
+        "For annual trend analysis, monthly data is timely enough."
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q208",
+      "question": "According to 'appendix: glossary of all terms used in this guide', what happens with auc area under curve roc?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-217"
+      ],
+      "ideal_facts": [
+        "AUC (Area Under the Curve): The area under the ROC curve; summarizes classifier performance across all decision thresholds."
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q198",
+      "question": "According to 'chapter 40: finance \u2014 where data quality means money', what happens with models trained before regime change fail dramatically?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-187",
+        "2026-04-25-why-90-of-ai-mode-188"
+      ],
+      "ideal_facts": [
+        "Models trained before a regime change can fail dramatically during and after it."
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q216",
+      "question": "How do ideas in chapter 8: missing values \u2014 the silent killer compare regarding much more sophisticated than simple mean median?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-039",
+        "2026-04-25-why-90-of-ai-mode-040"
+      ],
+      "ideal_facts": [
+        "This is much more sophisticated than simple mean/median imputation because it uses the relationships between features."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q062",
+      "question": "What key fact is mentioned about one most important often misunderstood concepts?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-106"
+      ],
+      "ideal_facts": [
+        "This is one of the most important \u2014 and most often misunderstood \u2014 concepts in machine learning."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q103",
+      "question": "How does chapter 9: noise \u2014 when data lies to your model address noise machine learning refers random variations errors?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-044"
+      ],
+      "ideal_facts": [
+        "Noise in machine learning refers to random variations, errors, or irrelevant information in your data that obscures the true relationships you are trying to learn."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q081",
+      "question": "What key fact is mentioned about score perfectly practice exam fail real?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-115",
+        "2026-04-25-why-90-of-ai-mode-116"
+      ],
+      "ideal_facts": [
+        "They score perfectly on the practice exam but fail on the real exam when the questions are worded differently."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q209",
+      "question": "What explains building model predict whether customer in the notes?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-072"
+      ],
+      "ideal_facts": [
+        "Suppose you are building a model to predict whether a customer will default on a loan."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q252",
+      "question": "What key fact is mentioned about moving average replaces each data point?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-047",
+        "2026-04-25-why-90-of-ai-mode-048"
+      ],
+      "ideal_facts": [
+        "A moving average replaces each data point with the average of a window of surrounding points."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q282",
+      "question": "What key fact is mentioned about word unsupervised means guiding model correct answers?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-016"
+      ],
+      "ideal_facts": [
+        "The word \u201cunsupervised\u201d means you are not guiding the model with correct answers."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q217",
+      "question": "According to 'chapter 8: missing values \u2014 the silent killer', what happens with median imputation replace missing values middle?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-038"
+      ],
+      "ideal_facts": [
+        "Median Imputation: Replace missing values with the median (middle value) of that column."
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q313",
+      "question": "How does why this actually matters for your career address because ai already writing code debugging errors?",
+      "gold_chunk_ids": [
+        "2026-04-17-ai-vs-agi-and-wha-004"
+      ],
+      "ideal_facts": [
+        "Because AI is already: Writing code Debugging errors Building basic apps So the real question is: If AI can code\u2026 what\u2019s left for developers?"
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q083",
+      "question": "How does chapter 4: types of machine learning \u2014 a complete overview address agent learns maximise total reward over time?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-018"
+      ],
+      "ideal_facts": [
+        "The agent learns to maximise its total reward over time."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q158",
+      "question": "According to 'chapter 4: types of machine learning \u2014 a complete overview', what happens with association rule learning finding relationships between variables?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-018"
+      ],
+      "ideal_facts": [
+        "Association Rule Learning: Finding relationships between variables."
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q033",
+      "question": "How does chapter 8: missing values \u2014 the silent killer address significantly reduce sample size introduce bias data?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-036"
+      ],
+      "ideal_facts": [
+        "This can significantly reduce your sample size and introduce bias if the data is not MCAR."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q058",
+      "question": "According to 'chapter 46: the 10 laws of data preprocessing', what happens with removed outlier might fraud case trying detect?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-210"
+      ],
+      "ideal_facts": [
+        "A removed outlier might be the fraud case you were trying to detect."
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q272",
+      "question": "What key fact is mentioned about financial data high-stakes high stakes high-volume?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-184"
+      ],
+      "ideal_facts": [
+        "Financial data is high-stakes, high-volume, and subject to strict regulatory requirements."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q140",
+      "question": "What key fact is mentioned about pandas makes easy load explore clean transform?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-159"
+      ],
+      "ideal_facts": [
+        "Pandas makes it easy to load, explore, clean, and transform data."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "double_labelled",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q118",
+      "question": "According to 'chapter 30: data augmentation \u2014 creating more data', what happens with techniques include smote discussed earlier gaussian noise?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-155"
+      ],
+      "ideal_facts": [
+        "Techniques include: SMOTE (discussed earlier) Gaussian Noise Addition: Adding small amounts of random noise to numerical features."
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q241",
+      "question": "What key fact is mentioned about critical mistake avoid never fit scaler test?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-079"
+      ],
+      "ideal_facts": [
+        "Critical Mistake to Avoid: NEVER fit your scaler on the test data."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q093",
+      "question": "How does chapter 20: what is feature engineering, and why address raw data customer sign-up sign up date?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-092"
+      ],
+      "ideal_facts": [
+        "Your raw data has: Customer sign-up date Current date Number of logins Amount spent Support tickets submitted With just the raw features, your model might perform adequately."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q014",
+      "question": "How does what i\u2019m doing with this address i m 4th-year 4th year student professor?",
+      "gold_chunk_ids": [
+        "2026-09-01-from-ai-that-resp-006"
+      ],
+      "ideal_facts": [
+        "I\u2019m a 4th-year student, not a professor with this all figured out."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q295",
+      "question": "How do ideas in why 90% of ai models fail: the hidden power of data preprocessing compare regarding written anyone wants truly understand why data?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-001"
+      ],
+      "ideal_facts": [
+        "It is written for anyone who wants to truly understand why data is the difference between AI that works and AI that fails."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q258",
+      "question": "According to 'chapter 4: types of machine learning \u2014 a complete overview', what happens with we spend most time data steps because?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-021"
+      ],
+      "ideal_facts": [
+        "We will spend the most time on the data steps, because that is where the real work is."
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q179",
+      "question": "Why does chapter 8: missing values \u2014 the silent killer matter for changes new field added system?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-033"
+      ],
+      "ideal_facts": [
+        "System Changes: A new field is added to a system over time, so older records do not have that field filled."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q350",
+      "question": "What key fact is mentioned about think about happens when listen new song?",
+      "gold_chunk_ids": [
+        "2026-09-23-how-spotify-knows-001"
+      ],
+      "ideal_facts": [
+        "Think about what happens when you listen to a new song."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "double_labelled",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q065",
+      "question": "How do ideas in chapter 2: the culprit is not the algorithm compare regarding because treating symptom while ignoring disease?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-006"
+      ],
+      "ideal_facts": [
+        "But because they are treating the symptom while ignoring the disease."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q316",
+      "question": "How do ideas in chapter 18: encoding categorical variables \u2014 making text compare regarding creates new binary 0 1 column each?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-081"
+      ],
+      "ideal_facts": [
+        "It creates a new binary (0/1) column for each unique category."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q002",
+      "question": "Why do fuzzers and static analysis tools miss logical bugs?",
+      "gold_chunk_ids": [
+        "2026-04-21-ai-can-find-20-ye-005",
+        "2026-04-21-ai-can-find-20-ye-006"
+      ],
+      "ideal_facts": [],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "double_labelled",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q192",
+      "question": "What key fact is mentioned about imputation latin word imputare meaning attribute statistical?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-037"
+      ],
+      "ideal_facts": [
+        "Imputation (from the Latin word \u201cimputare\u201d meaning \u201cto attribute\u201d) is the statistical process of replacing missing data with substituted values based on patterns observed in the existing data."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q012",
+      "question": "Why is data preprocessing critical for machine learning models?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-010",
+        "2026-04-25-why-90-of-ai-mode-014"
+      ],
+      "ideal_facts": [],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "double_labelled",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q260",
+      "question": "What key fact is mentioned about songs played together users skip save?",
+      "gold_chunk_ids": [
+        "2026-09-23-how-spotify-knows-007"
+      ],
+      "ideal_facts": [
+        "Which songs are played together What users skip What users save Artists and albums Other information about the music Patterns between different listeners Imagine thousands of people listening to Song A."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "double_labelled",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q163",
+      "question": "How does appendix: glossary of all terms used in this guide address true negative tn case model correctly?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-230"
+      ],
+      "ideal_facts": [
+        "True Negative (TN): A negative case that the model correctly predicted as negative."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q112",
+      "question": "What key fact is mentioned about dropout regularization technique neural networks randomly sets?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-221"
+      ],
+      "ideal_facts": [
+        "Dropout: A regularization technique for neural networks that randomly sets neurons to zero during training."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q240",
+      "question": "What key fact is mentioned about often need group codes clinically meaningful categories?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-183"
+      ],
+      "ideal_facts": [
+        "You often need to group codes into clinically meaningful categories."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "double_labelled",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q159",
+      "question": "What explains ends up essentially ignoring features in the notes?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-073"
+      ],
+      "ideal_facts": [
+        "The model ends up essentially ignoring features with small ranges because they are numerically dwarfed by features with large ranges."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q037",
+      "question": "According to 'chapter 33: preprocessing for deep learning \u2014 unique challenges', what happens with normalization pixel values 0-255 0 255 normalized?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-163"
+      ],
+      "ideal_facts": [
+        "Normalization: Pixel values (0-255) are normalized to a range that neural networks work better with."
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q147",
+      "question": "According to 'chapter 10: outliers \u2014 the extreme values that distort everything', what happens with z-score z score 2 means value two?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-051"
+      ],
+      "ideal_facts": [
+        "A Z-score of -2 means the value is two standard deviations below the mean."
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q335",
+      "question": "How do ideas in appendix: glossary of all terms used in this guide compare regarding make guide complete reference here alphabetical glossary?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-216"
+      ],
+      "ideal_facts": [
+        "To make this guide a complete reference, here is an alphabetical glossary of every key technical term introduced in this article, with a brief definition."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q201",
+      "question": "What key fact is mentioned about dataset column called readmission date patient?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-066"
+      ],
+      "ideal_facts": [
+        "Your dataset has a column called \u201creadmission_date\u201d (the date the patient was readmitted)."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q143",
+      "question": "How does chapter 47: why this changes everything you thought address core learn patterns data make predictions?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-215"
+      ],
+      "ideal_facts": [
+        "At its core, it is this: learn patterns from data to make predictions."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q100",
+      "question": "What key fact is mentioned about songs similar characteristics end up close together?",
+      "gold_chunk_ids": [
+        "2026-10-24-how-spotify-and-n-003"
+      ],
+      "ideal_facts": [
+        "Songs with similar characteristics end up close together in this mathematical space."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "double_labelled",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q228",
+      "question": "According to 'chapter 42: where is data preprocessing headed? emerging trends', what happens with models trained average behaviour often fail long-tail?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-191"
+      ],
+      "ideal_facts": [
+        "Models trained on average behaviour often fail for the long-tail products because there is insufficient data to learn their patterns."
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q064",
+      "question": "How does chapter 35: what is data quality, really? address reputational damage discriminatory ai systems incorrect recommendations?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-175"
+      ],
+      "ideal_facts": [
+        "Reputational damage: Discriminatory AI systems, incorrect recommendations, and embarrassing failures make headlines and damage brand trust."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q055",
+      "question": "How do ideas in appendix: glossary of all terms used in this guide compare regarding lemmatization converting words base dictionary form?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-224"
+      ],
+      "ideal_facts": [
+        "Lemmatization: Converting words to their base dictionary form."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q169",
+      "question": "What explains synthetic minority over-sampling over sampling in the notes?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-064"
+      ],
+      "ideal_facts": [
+        "SMOTE (Synthetic Minority Over-sampling Technique): The most famous oversampling technique."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q161",
+      "question": "What key fact is mentioned about data governance set policies processes standards ensure?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-176"
+      ],
+      "ideal_facts": [
+        "Data governance is the set of policies, processes, and standards that ensure data quality, security, and proper use across an organization."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q173",
+      "question": "How does chapter 18: encoding categorical variables \u2014 making text address when use nominal categorical variables small number?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-082"
+      ],
+      "ideal_facts": [
+        "When to use it: For nominal categorical variables with a small number of unique categories (typically less than 10-20)"
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q124",
+      "question": "How does appendix: glossary of all terms used in this guide address gradient descent optimization algorithm iteratively adjusts model?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-223"
+      ],
+      "ideal_facts": [
+        "Gradient Descent: An optimization algorithm that iteratively adjusts model parameters in the direction that reduces loss."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q259",
+      "question": "What explains data data represents categories groups in the notes?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-024"
+      ],
+      "ideal_facts": [
+        "Categorical Data: Data that represents categories or groups."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q292",
+      "question": "What does the essay say about 0 and multiply random number between 0 1?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-149"
+      ],
+      "ideal_facts": [
+        "Multiply by a random number between 0 and 1: random \u00d7 delta e."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q174",
+      "question": "How does chapter 42: where is data preprocessing headed? emerging trends address fundamentally changes preprocessing challenge must happen?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-194"
+      ],
+      "ideal_facts": [
+        "This fundamentally changes the preprocessing challenge: preprocessing must happen locally on each device, and the federation protocol must ensure consistency across different local preprocessing environments."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q074",
+      "question": "How does chapter 8: missing values \u2014 the silent killer address golden rule missing value handling single best?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-042"
+      ],
+      "ideal_facts": [
+        "The Golden Rule of Missing Value Handling: There is no single best method."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q098",
+      "question": "According to 'chapter 8: missing values \u2014 the silent killer', what happens with missing values like blank cells spreadsheet data?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-032"
+      ],
+      "ideal_facts": [
+        "Missing values are like blank cells in a spreadsheet \u2014 data that should be there but is not."
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q145",
+      "question": "How do ideas in how spotify and netflix actually decide what you see next compare regarding knowing two songs sound alike doesn't tell?",
+      "gold_chunk_ids": [
+        "2026-10-24-how-spotify-and-n-001"
+      ],
+      "ideal_facts": [
+        "Knowing two songs sound alike doesn't tell Spotify which one to put in your Discover Weekly."
+      ],
+      "slice": "comparison",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q293",
+      "question": "How does chapter 3: the core idea \u2014 explained simply address simply show child many pictures dog?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-011"
+      ],
+      "ideal_facts": [
+        "You simply show the child many pictures: \u201cThis is a dog.\u201d \u201cThis is not a dog.\u201d \u201cThis is a dog.\u201d \u201cThis is not a dog.\u201d After enough examples, the child learns to recognize dogs \u2014 even new dogs they have never seen before."
+      ],
+      "slice": "how_to",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q242",
+      "question": "What key fact is mentioned about housing markets dynamic respond external shocks like?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-140"
+      ],
+      "ideal_facts": [
+        "But housing markets are dynamic \u2014 they respond to external shocks like interest rate changes, economic conditions, and local events."
+      ],
+      "slice": "short_factual",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    },
+    {
+      "question_id": "q357",
+      "question": "According to 'chapter 23: how models actually learn \u2014 the', what happens with stochastic gradient descent sgd updates parameters after?",
+      "gold_chunk_ids": [
+        "2026-04-25-why-90-of-ai-mode-114"
+      ],
+      "ideal_facts": [
+        "Stochastic Gradient Descent (SGD): Updates parameters after each individual example (batch size = 1)."
+      ],
+      "slice": "single_doc",
+      "split": "loop",
+      "confidence": "high",
+      "unanswerable": false
+    }
+  ]
+}

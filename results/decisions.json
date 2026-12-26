@@ -1,0 +1,287 @@
+[
+  {
+    "decision_id": "dec-e7c4c2e8",
+    "signature": "retrieval_miss",
+    "target_slice": "comparison",
+    "candidate_strategy_name": "sparse_only",
+    "candidate_strategy_version": "1.0",
+    "baseline_strategy_name": "hybrid_rrf",
+    "baseline_strategy_version": "1.0",
+    "change_summary": "Switch hybrid_rrf -> sparse_only (sparse_only)",
+    "reason": "Rare exact terms missed by dense vectors; test BM25 sparse ranking. Evidence: 9 retrieval miss failure(s) in slice 'comparison'.",
+    "failing_question_ids": [
+      "q199",
+      "q315",
+      "q035",
+      "q339",
+      "q086",
+      "q209",
+      "q159",
+      "q335",
+      "q055"
+    ],
+    "before_metrics": {
+      "batch_mrr": 0.256,
+      "batch_support": 1.0,
+      "suite_mrr": 0.3737,
+      "control_mrr": 0.8269,
+      "retrieval_p95_ms": 25.9
+    },
+    "after_metrics": {
+      "batch_mrr": 1.0,
+      "batch_support": 1.0,
+      "suite_mrr": 0.8375,
+      "control_mrr": 0.9353,
+      "retrieval_p95_ms": 4.94
+    },
+    "suite_size": 68,
+    "holdout_mrr": 0.9472,
+    "control_mrr_before": 0.8269,
+    "control_mrr_after": 0.9353,
+    "gate_checks": [
+      {
+        "rule": "the_repair_works",
+        "passed": true,
+        "detail": "mrr_at_10 delta=+0.7440, CI=[+0.5488, +0.8615] at alpha=0.0500"
+      },
+      {
+        "rule": "nothing_important_breaks",
+        "passed": true,
+        "detail": "worst slice drop=0.0000, tolerance=0.03"
+      },
+      {
+        "rule": "the_holdout_holds",
+        "passed": true,
+        "detail": "holdout MRR 0.8157 -> 0.9472 (drop=-0.1315, limit=0.02)"
+      },
+      {
+        "rule": "it_is_affordable",
+        "passed": true,
+        "detail": "retrieval_p95=4.9ms (cap 400ms), e2e_p95=6.9ms (cap 4000ms), tokens=0 (cap 1500), paid_retrieval=0"
+      }
+    ],
+    "verdict": "accepted",
+    "rejected_rule": null,
+    "requires_human_approval": false,
+    "index_id": "idx-4edc8d44cc55",
+    "created_at": "2026-12-26T22:19:26.129631Z",
+    "approved_at": null
+  },
+  {
+    "decision_id": "dec-d9b9ad3e",
+    "signature": "ranking_miss",
+    "target_slice": "short_factual",
+    "candidate_strategy_name": "hybrid_rerank",
+    "candidate_strategy_version": "1.0",
+    "baseline_strategy_name": "hybrid_rrf",
+    "baseline_strategy_version": "1.0",
+    "change_summary": "Switch hybrid_rrf -> hybrid_rerank (hybrid_rerank)",
+    "reason": "Gold passage appeared in top 10 below rank 3; rerank top candidates with cross-encoder. Evidence: 10 ranking miss failure(s) in slice 'short_factual'.",
+    "failing_question_ids": [
+      "q360",
+      "q051",
+      "q099",
+      "q312",
+      "q082",
+      "q042",
+      "q170",
+      "q252",
+      "q272",
+      "q179"
+    ],
+    "before_metrics": {
+      "batch_mrr": 0.4867,
+      "batch_support": 1.0,
+      "suite_mrr": 0.3737,
+      "control_mrr": 0.8269,
+      "retrieval_p95_ms": 25.9
+    },
+    "after_metrics": {
+      "batch_mrr": 0.8667,
+      "batch_support": 1.0,
+      "suite_mrr": 0.8158,
+      "control_mrr": 0.9514,
+      "retrieval_p95_ms": 889.47
+    },
+    "suite_size": 68,
+    "holdout_mrr": 0.975,
+    "control_mrr_before": 0.8269,
+    "control_mrr_after": 0.9514,
+    "gate_checks": [
+      {
+        "rule": "the_repair_works",
+        "passed": true,
+        "detail": "mrr_at_10 delta=+0.3800, CI=[+0.1800, +0.5767] at alpha=0.0500"
+      },
+      {
+        "rule": "nothing_important_breaks",
+        "passed": true,
+        "detail": "worst slice drop=0.0000, tolerance=0.03"
+      },
+      {
+        "rule": "the_holdout_holds",
+        "passed": true,
+        "detail": "holdout MRR 0.8157 -> 0.9750 (drop=-0.1593, limit=0.02)"
+      },
+      {
+        "rule": "it_is_affordable",
+        "passed": false,
+        "detail": "retrieval_p95=889.5ms (cap 400ms), e2e_p95=891.8ms (cap 4000ms), tokens=0 (cap 1500), paid_retrieval=0"
+      }
+    ],
+    "verdict": "rejected",
+    "rejected_rule": "it_is_affordable",
+    "requires_human_approval": false,
+    "index_id": "idx-4edc8d44cc55",
+    "created_at": "2026-12-26T22:19:23.548287Z",
+    "approved_at": null
+  },
+  {
+    "decision_id": "dec-aa1f1ab3",
+    "signature": "ranking_miss",
+    "target_slice": "comparison",
+    "candidate_strategy_name": "hybrid_rerank",
+    "candidate_strategy_version": "1.0",
+    "baseline_strategy_name": "hybrid_rrf",
+    "baseline_strategy_version": "1.0",
+    "change_summary": "Switch hybrid_rrf -> hybrid_rerank (hybrid_rerank)",
+    "reason": "Gold passage appeared in top 10 below rank 3; rerank top candidates with cross-encoder. Evidence: 13 ranking miss failure(s) in slice 'comparison'.",
+    "failing_question_ids": [
+      "q109",
+      "q325",
+      "q225",
+      "q255",
+      "q166",
+      "q245",
+      "q059",
+      "q246",
+      "q126",
+      "q015",
+      "q046",
+      "q216",
+      "q259"
+    ],
+    "before_metrics": {
+      "batch_mrr": 0.6154,
+      "batch_support": 1.0,
+      "suite_mrr": 0.3737,
+      "control_mrr": 0.8269,
+      "retrieval_p95_ms": 25.9
+    },
+    "after_metrics": {
+      "batch_mrr": 0.8828,
+      "batch_support": 1.0,
+      "suite_mrr": 0.8158,
+      "control_mrr": 0.9514,
+      "retrieval_p95_ms": 872.95
+    },
+    "suite_size": 68,
+    "holdout_mrr": 0.975,
+    "control_mrr_before": 0.8269,
+    "control_mrr_after": 0.9514,
+    "gate_checks": [
+      {
+        "rule": "the_repair_works",
+        "passed": true,
+        "detail": "mrr_at_10 delta=+0.2674, CI=[+0.1136, +0.4103] at alpha=0.0500"
+      },
+      {
+        "rule": "nothing_important_breaks",
+        "passed": true,
+        "detail": "worst slice drop=0.0000, tolerance=0.03"
+      },
+      {
+        "rule": "the_holdout_holds",
+        "passed": true,
+        "detail": "holdout MRR 0.8157 -> 0.9750 (drop=-0.1593, limit=0.02)"
+      },
+      {
+        "rule": "it_is_affordable",
+        "passed": false,
+        "detail": "retrieval_p95=873.0ms (cap 400ms), e2e_p95=875.6ms (cap 4000ms), tokens=0 (cap 1500), paid_retrieval=0"
+      }
+    ],
+    "verdict": "rejected",
+    "rejected_rule": "it_is_affordable",
+    "requires_human_approval": false,
+    "index_id": "idx-4edc8d44cc55",
+    "created_at": "2026-12-26T22:16:23.260343Z",
+    "approved_at": null
+  },
+  {
+    "decision_id": "dec-75c94e16",
+    "signature": "retrieval_miss",
+    "target_slice": "short_factual",
+    "candidate_strategy_name": "hybrid_rrf",
+    "candidate_strategy_version": "1.0",
+    "baseline_strategy_name": "dense_only",
+    "baseline_strategy_version": "1.0",
+    "change_summary": "Switch dense_only -> hybrid_rrf (hybrid_fused)",
+    "reason": "Dense-only or sparse-only missed gold passages; combine dense and BM25 with RRF. Evidence: 17 retrieval miss failure(s) in slice 'short_factual'.",
+    "failing_question_ids": [
+      "q320",
+      "q302",
+      "q029",
+      "q091",
+      "q090",
+      "q069",
+      "q007",
+      "q220",
+      "q212",
+      "q221",
+      "q080",
+      "q101",
+      "q301",
+      "q202",
+      "q062",
+      "q081",
+      "q100"
+    ],
+    "before_metrics": {
+      "batch_mrr": 0.0,
+      "batch_support": 1.0,
+      "suite_mrr": 0.0993,
+      "control_mrr": 0.7185,
+      "retrieval_p95_ms": 33.49
+    },
+    "after_metrics": {
+      "batch_mrr": 0.1318,
+      "batch_support": 1.0,
+      "suite_mrr": 0.3737,
+      "control_mrr": 0.8269,
+      "retrieval_p95_ms": 25.9
+    },
+    "suite_size": 68,
+    "holdout_mrr": 0.8157,
+    "control_mrr_before": 0.7185,
+    "control_mrr_after": 0.8269,
+    "gate_checks": [
+      {
+        "rule": "the_repair_works",
+        "passed": true,
+        "detail": "mrr_at_10 delta=+0.1318, CI=[+0.0847, +0.1781] at alpha=0.0500"
+      },
+      {
+        "rule": "nothing_important_breaks",
+        "passed": true,
+        "detail": "worst slice drop=0.0000, tolerance=0.03"
+      },
+      {
+        "rule": "the_holdout_holds",
+        "passed": true,
+        "detail": "holdout MRR 0.6381 -> 0.8157 (drop=-0.1776, limit=0.02)"
+      },
+      {
+        "rule": "it_is_affordable",
+        "passed": true,
+        "detail": "retrieval_p95=25.9ms (cap 400ms), e2e_p95=27.8ms (cap 4000ms), tokens=0 (cap 1500), paid_retrieval=0"
+      }
+    ],
+    "verdict": "accepted",
+    "rejected_rule": null,
+    "requires_human_approval": false,
+    "index_id": "idx-4edc8d44cc55",
+    "created_at": "2026-12-26T22:13:21.777039Z",
+    "approved_at": null
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "name": "sparse_only",
+  "version": "1.0",
+  "catalogue_entry": "sparse_only",
+  "description": "Keyword BM25 sparse search for exact names and rare terms.",
+  "mode": "sparse",
+  "top_k": 10,
+  "dense_weight": 0.0,
+  "sparse_weight": 1.0,
+  "rrf_k": 60,
+  "rerank_enabled": false,
+  "rerank_top_n": 10,
+  "query_expansion": false,
+  "question_decomposition": false,
+  "neighbour_expansion": false,
+  "answer_template": "cited-v1",
+  "abstention_threshold": 0.15
+}

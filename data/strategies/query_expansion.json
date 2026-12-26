@@ -1,0 +1,18 @@
+{
+  "name": "query_expansion",
+  "version": "1.0",
+  "catalogue_entry": "query_expansion",
+  "description": "Hybrid RRF with deterministic synonym query expansion for vocabulary mismatch.",
+  "mode": "hybrid",
+  "top_k": 10,
+  "dense_weight": 0.5,
+  "sparse_weight": 0.5,
+  "rrf_k": 60,
+  "rerank_enabled": false,
+  "rerank_top_n": 30,
+  "query_expansion": true,
+  "question_decomposition": false,
+  "neighbour_expansion": false,
+  "answer_template": "cited-v1",
+  "abstention_threshold": 0.15
+}

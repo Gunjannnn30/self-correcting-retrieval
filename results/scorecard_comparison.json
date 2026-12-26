@@ -1,0 +1,150 @@
+{
+  "baseline_run_id": "run-20261226T220247Z-554396",
+  "candidate_run_id": "run-20261226T220300Z-35a979",
+  "baseline_strategy": "dense_only@1.0",
+  "candidate_strategy": "sparse_only@1.0",
+  "index_id": "idx-4edc8d44cc55",
+  "overall_deltas": [
+    {
+      "metric": "mrr_at_10",
+      "baseline": 0.6864,
+      "candidate": 0.9293,
+      "delta": 0.2429,
+      "ci_low": 0.2011,
+      "ci_high": 0.2856,
+      "significant": true,
+      "label": "better"
+    },
+    {
+      "metric": "recall_at_1",
+      "baseline": 0.5767,
+      "candidate": 0.8767,
+      "delta": 0.3,
+      "ci_low": 0.2433,
+      "ci_high": 0.3567,
+      "significant": true,
+      "label": "better"
+    },
+    {
+      "metric": "recall_at_5",
+      "baseline": 0.84,
+      "candidate": 0.99,
+      "delta": 0.15,
+      "ci_low": 0.11,
+      "ci_high": 0.1933,
+      "significant": true,
+      "label": "better"
+    },
+    {
+      "metric": "recall_at_10",
+      "baseline": 0.89,
+      "candidate": 0.99,
+      "delta": 0.1,
+      "ci_low": 0.0667,
+      "ci_high": 0.1367,
+      "significant": true,
+      "label": "better"
+    },
+    {
+      "metric": "support_rate",
+      "baseline": 0.9833,
+      "candidate": 1.0,
+      "delta": 0.0167,
+      "ci_low": 0.0033,
+      "ci_high": 0.03,
+      "significant": true,
+      "label": "better"
+    }
+  ],
+  "slice_deltas": {
+    "comparison": [
+      {
+        "metric": "mrr_at_10",
+        "baseline": 0.6189,
+        "candidate": 0.9046,
+        "delta": 0.2857,
+        "ci_low": 0.1803,
+        "ci_high": 0.3948,
+        "significant": true,
+        "label": "better"
+      },
+      {
+        "metric": "recall_at_1",
+        "baseline": 0.4932,
+        "candidate": 0.8219,
+        "delta": 0.3288,
+        "ci_low": 0.1918,
+        "ci_high": 0.4658,
+        "significant": true,
+        "label": "better"
+      }
+    ],
+    "how_to": [
+      {
+        "metric": "mrr_at_10",
+        "baseline": 0.7375,
+        "candidate": 0.9432,
+        "delta": 0.2057,
+        "ci_low": 0.1245,
+        "ci_high": 0.2913,
+        "significant": true,
+        "label": "better"
+      },
+      {
+        "metric": "recall_at_1",
+        "baseline": 0.6061,
+        "candidate": 0.9091,
+        "delta": 0.303,
+        "ci_low": 0.1818,
+        "ci_high": 0.4242,
+        "significant": true,
+        "label": "better"
+      }
+    ],
+    "short_factual": [
+      {
+        "metric": "mrr_at_10",
+        "baseline": 0.6599,
+        "candidate": 0.9223,
+        "delta": 0.2625,
+        "ci_low": 0.191,
+        "ci_high": 0.3402,
+        "significant": true,
+        "label": "better"
+      },
+      {
+        "metric": "recall_at_1",
+        "baseline": 0.5631,
+        "candidate": 0.8641,
+        "delta": 0.301,
+        "ci_low": 0.2039,
+        "ci_high": 0.3981,
+        "significant": true,
+        "label": "better"
+      }
+    ],
+    "single_doc": [
+      {
+        "metric": "mrr_at_10",
+        "baseline": 0.7604,
+        "candidate": 0.9569,
+        "delta": 0.1965,
+        "ci_low": 0.0912,
+        "ci_high": 0.3057,
+        "significant": true,
+        "label": "better"
+      },
+      {
+        "metric": "recall_at_1",
+        "baseline": 0.6724,
+        "candidate": 0.931,
+        "delta": 0.2586,
+        "ci_low": 0.1207,
+        "ci_high": 0.3966,
+        "significant": true,
+        "label": "better"
+      }
+    ]
+  },
+  "significance_level": 0.05
+}

@@ -1,0 +1,705 @@
+{
+  "about": "100 human-labelled claim/passage audit cases for judge calibration.",
+  "cases": [
+    {
+      "case_id": "ja-001",
+      "sentence": "Modern models can call external tools - search the web, run code, query a database, hit an API - and use the results to decide their next move.",
+      "passage_text": "That\u2019s the whole shift, really: from AI that responds to AI that acts.\n\nThis isn\u2019t a new idea - \u201cautonomous agents\u201d have been discussed in AI research for years. What\u2019s changed is that three pieces have matured enough to make it practical:\n1. Tool use. Modern models can call external tools - search the web, run code, query a database, hit an API - and use the results to decide their next move. This is the difference between a model that can only talk about the world and one that can act on it. 2. Memory across steps. An agent working on a multi-step task needs to remember what it already tried, what worked, and what the current state is. Some systems now carry this context across an entire session, or even across multiple sessions - so the agent isn\u2019t starting from zero every time. 3. Shared protocols for connecting to tools.",
+      "chunk_id": "2026-09-01-from-ai-that-resp-002",
+      "expected_verdict": "supported"
+    },
+    {
+      "case_id": "ja-002",
+      "sentence": "18.5 Frequency Encoding Replace each category with how frequently it appears in the dataset.",
+      "passage_text": "\u201cSuburbs\u201d has an average price of \u20b94,50,000 \u2192 Suburbs \u2192 450000\n\n\u201cRural\u201d has an average price of \u20b92,20,000 \u2192 Rural \u2192 220000\nAdvantage: Creates a single numerical feature that carries information about the relationship between the category and the target.\nSerious Warning: Target encoding is prone to data leakage and overfitting. If you use the mean of the entire training set (including the current observation) to encode the current observation, you are leaking target information into your features. Always use cross-validation or leave-one-out encoding to prevent this.\n18.5 Frequency Encoding\nReplace each category with how frequently it appears in the dataset.\nExample: If \u201cMumbai\u201d appears in 35% of records and \u201cDelhi\u201d appears in 20% of records:\n\n\u201cMumbai\u201d \u2192 0.35",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-085",
+      "expected_verdict": "supported"
+    },
+    {
+      "case_id": "ja-003",
+      "sentence": "You can lower this threshold (e.g., to 0.2) to catch more positive cases, at the expense of more false positives.",
+      "passage_text": "Class Weights: Many machine learning algorithms allow you to specify class weights, which tell the model to penalize errors on minority class examples more heavily.\n\nThis effectively makes the model pay more attention to the rare class. Threshold Adjustment: Many classification models output a probability score. By default, you classify a sample as the positive class if the probability is > 0.5. You can lower this threshold (e.g., to 0.2) to catch more positive cases, at the expense of more false positives. Evaluation Metrics: This is critical \u2014 when dealing with class imbalance, accuracy is a misleading metric. You should use:\n\nPrecision and Recall\n\nF1-Score\n\nROC-AUC (Area Under the Receiver Operating Characteristic Curve)\n\nPrecision-Recall AUC",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-065",
+      "expected_verdict": "supported"
+    },
+    {
+      "case_id": "ja-004",
+      "sentence": "Principal Component: A new variable created by PCA as a linear combination of original features.",
+      "passage_text": "Outlier: A data point significantly different from the rest of the data.\n\nOverfitting: When a model learns the training data too well, including noise, and fails to generalize. Oversampling: Creating more examples of the minority class to address class imbalance. Parameters: The internal values of a model adjusted during training. PCA (Principal Component Analysis): A dimensionality reduction technique creating uncorrelated components that capture maximum variance. Pipeline: An automated sequence of preprocessing steps applied consistently to data. Polynomial Features: Features created by raising existing features to higher powers. Precision: Of all predicted positives, the fraction that are actually positive. Principal Component: A new variable created by PCA as a linear combination of original features. R-Squared: The proportion of variance in the target explained by the model.",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-227",
+      "expected_verdict": "supported"
+    },
+    {
+      "case_id": "ja-005",
+      "sentence": "Loss Function (also called Cost Function or Objective Function): A mathematical function that measures how wrong the model\u2019s predictions are.",
+      "passage_text": "The Core Loop of Machine Learning:\n\nKey Concepts in Model Training:\nParameters: The internal numerical values of a model that are adjusted during training. In a linear model, the parameters are the weights (coefficients) for each feature. In a neural network, the parameters are the weights and biases of each connection. The model \u201clearns\u201d by finding the best parameter values. Loss Function (also called Cost Function or Objective Function): A mathematical function that measures how wrong the model\u2019s predictions are. It compares the predicted values (\u0177) to the actual values (y) and outputs a single number \u2014 the loss. Lower loss = better model. Common loss functions:\nMean Squared Error (MSE): Used for regression. Calculates the average squared difference between predictions and actual values. MSE = (1/n) \u00d7 \u03a3(y_predicted - y_actual)\u00b2\nSquaring the differences penalizes large errors more heavily than small errors.",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-111",
+      "expected_verdict": "supported"
+    },
+    {
+      "case_id": "ja-006",
+      "sentence": "18.4 Target Encoding (Mean Encoding) A more advanced technique where each category is replaced with the mean of the target variable for that category.",
+      "passage_text": "Example: Education level\n\n\u201cHigh School\u201d \u2192 0\n\n\u201cBachelor\u2019s\u201d \u2192 1\n\n\u201cMaster\u2019s\u201d \u2192 2\n\n\u201cPhD\u201d \u2192 3\nUnlike label encoding (which assigns numbers arbitrarily), ordinal encoding assigns numbers that reflect the actual order of the categories.\n18.4 Target Encoding (Mean Encoding)\nA more advanced technique where each category is replaced with the mean of the target variable for that category.\nExample: If you are predicting house prices (target) and encoding the \u201cNeighbourhood\u201d feature:\n\nFor each neighbourhood, calculate the average house price of houses in that neighbourhood\n\nReplace the neighbourhood name with that average price\nExample:\n\n\u201cDowntown\u201d has an average price of \u20b98,00,000 \u2192 Downtown \u2192 800000\n\n\u201cSuburbs\u201d has an average price of \u20b94,50,000 \u2192 Suburbs \u2192 450000",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-084",
+      "expected_verdict": "supported"
+    },
+    {
+      "case_id": "ja-007",
+      "sentence": "AUC (Area Under the Curve): The area under the ROC curve; summarizes classifier performance across all decision thresholds.",
+      "passage_text": "AUC (Area Under the Curve): The area under the ROC curve; summarizes classifier performance across all decision thresholds.\n\nBackpropagation: The algorithm used to calculate gradients during neural network training, propagating errors backwards from output to input. Bag of Words: A text vectorization method that represents text as word counts, ignoring word order. Batch Normalization: A technique applied inside neural networks that normalizes inputs to each layer across the training batch, speeding up training. Batch Size: The number of training examples used in each gradient descent update. Bias (ML term): The error introduced by incorrect assumptions in a model. High bias leads to underfitting. Binning (Discretization): Grouping continuous numerical values into discrete categories. Box-Cox Transformation: A family of power transformations that can make data more normally distributed. Categorical Data: Data that represents categories or groups (e.g., country, colour, product type).",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-217",
+      "expected_verdict": "supported"
+    },
+    {
+      "case_id": "ja-008",
+      "sentence": "Knowing two songs sound alike doesn't tell Spotify which one to put in your Discover Weekly.",
+      "passage_text": "A few weeks ago I wrote about how Spotify figures out which songs sound similar - by turning music into numbers and comparing the numbers.\nBut that's only half the story.\nKnowing two songs sound alike doesn't tell Spotify which one to put in your Discover Weekly. And Netflix doesn't just know which movies are similar - it decides, out of thousands of titles, which dozen make it onto your home screen.\nSo how does a platform actually decide what you see next?\nThe answer is a funnel, and it works the same way at Spotify, Netflix, YouTube, and pretty much every product you use. Once you see it, you can't unsee it.",
+      "chunk_id": "2026-10-24-how-spotify-and-n-001",
+      "expected_verdict": "supported"
+    },
+    {
+      "case_id": "ja-009",
+      "sentence": "Is it a realistic date (not before 1880, not after today)?",
+      "passage_text": "Is it current enough for the intended use?\n\nExample: For real-time fraud detection, data that is 24 hours old is not timely enough. For annual trend analysis, monthly data is timely enough. Validity: Does the data conform to the expected format, range, and business rules? Example: Is a \u201cdate of birth\u201d value actually a valid date? Is it in the past? Is it a realistic date (not before 1880, not after today)? Uniqueness: Are there no unintended duplicate records? Example: Is each customer represented exactly once in the customer table? The Fitness-for-Purpose Principle:\nData quality cannot be judged in absolute terms \u2014 only relative to the purpose it will serve. Data that is \u201cgood enough\u201d for a rough trend analysis might be completely inadequate for a high-stakes medical diagnosis system.",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-173",
+      "expected_verdict": "supported"
+    },
+    {
+      "case_id": "ja-010",
+      "sentence": "Scikit-learn\u2019s Pipeline class is the standard tool for this in Python.",
+      "passage_text": "Data stewards are responsible for specific datasets and are accountable for ensuring quality and resolving issues.\n\nMaster Data Management (MDM): Creating a single, authoritative source of truth for key business entities like customers, products, and locations. Data Quality Monitoring: Automated systems that continuously monitor data for quality issues and alert data stewards when problems are detected.\n\nNow let us put everything together into a practical, step-by-step guide you can use for any real-world dataset.\n\nOne of the most powerful patterns in machine learning is the preprocessing pipeline \u2014 a single object that encapsulates all preprocessing steps in the correct order, ensures all steps are applied consistently, and prevents data leakage.\nScikit-learn\u2019s Pipeline class is the standard tool for this in Python.\nWhy Use a Pipeline?\nWithout a pipeline:",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-178",
+      "expected_verdict": "supported"
+    },
+    {
+      "case_id": "ja-011",
+      "sentence": "Law 3: Always Investigate Before You Impute A missing value is not just a gap to be filled.",
+      "passage_text": "Consider who benefits from the model and who bears its costs\n\nAfter everything we have covered, let us distill the most important principles into ten laws. Law 1: Data Is Everything\nThe algorithm is secondary. A mediocre algorithm trained on excellent data will outperform an excellent algorithm trained on mediocre data. Invest in data quality above everything else. Law 2: Never Touch the Test Set During Development\nYour test set is a sacred object. The moment you use it to make any preprocessing or modeling decision, it is no longer an unbiased estimate of performance. Split your data first. Look at your test set only at the very end. Law 3: Always Investigate Before You Impute\nA missing value is not just a gap to be filled. It is a signal that something happened \u2014 something you should understand before you decide how to handle it. Investigate WHY data is missing before choosing how to handle it.",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-209",
+      "expected_verdict": "supported"
+    },
+    {
+      "case_id": "ja-012",
+      "sentence": "That\u2019s the whole shift, really: from AI that responds to AI that acts.",
+      "passage_text": "If you\u2019ve spent any time on tech LinkedIn or Twitter lately, you\u2019ve seen the word \u201cagent\u201d attached to everything - agentic workflows, agent frameworks, \u201cwe\u2019re going full agent.\u201d It\u2019s become one of those words that gets used so often it stops meaning anything.\nSo let\u2019s actually define it. No hand-waving.\n\nA chatbot answers your question. You ask, it replies, the interaction ends. Every step needs you.\nAn agent is given a goal, and it figures out the steps to get there - deciding what to do, doing it, checking whether it worked, and adjusting if it didn\u2019t. You\u2019re not directing every move; you\u2019re setting the destination.\nThat\u2019s the whole shift, really: from AI that responds to AI that acts.",
+      "chunk_id": "2026-09-01-from-ai-that-resp-001",
+      "expected_verdict": "supported"
+    },
+    {
+      "case_id": "ja-013",
+      "sentence": "Standard Deviation is a measure of how spread out the values are.",
+      "passage_text": "A common threshold is: if |Z-score| > 3, the point is an outlier.\n\nThis means the value is more than 3 standard deviations from the average \u2014 which happens less than 0.3% of the time in a normal distribution. Standard Deviation is a measure of how spread out the values are. If values are clustered close to the mean, the standard deviation is small. If values are spread far from the mean, the standard deviation is large. Z-Score is calculated as: Z = (x - mean) / standard_deviation. A Z-score of 0 means the value is exactly at the mean. A Z-score of 1 means the value is one standard deviation above the mean. A Z-score of -2 means the value is two standard deviations below the mean. IQR Method (Interquartile Range): This method uses the quartiles of the data \u2014 specifically Q1 (25th percentile) and Q3 (75th percentile). The IQR is Q3 - Q1. Any value below Q1 - 1.5 \u00d7 IQR or above Q3 + 1.5 \u00d7 IQR is considered an outlier.",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-051",
+      "expected_verdict": "supported"
+    },
+    {
+      "case_id": "ja-014",
+      "sentence": "The word \u201csupervised\u201d comes from the fact that the training process is supervised \u2014 you are guiding the model by providing correct answers.",
+      "passage_text": "But here is the catch: the model\u2019s ability to learn the correct patterns depends entirely on the quality of the data you give it.\n\nIf the data is wrong, incomplete, inconsistent, or misleading, the model will learn the wrong patterns. This is why preprocessing is not optional. It is the foundation of everything.\n\nBefore diving into the data side of things, you need to understand the different types of machine learning problems, because the type of problem affects how you prepare your data.\n\n4.1 Supervised Learning\nDefinition: Supervised learning is when your training data includes both the inputs (X) and the correct outputs (Y). The model learns to map inputs to outputs by looking at many examples.\nThe word \u201csupervised\u201d comes from the fact that the training process is supervised \u2014 you are guiding the model by providing correct answers.\nExamples of supervised learning problems:",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-014",
+      "expected_verdict": "supported"
+    },
+    {
+      "case_id": "ja-015",
+      "sentence": "Be especially careful with rolling features, aggregated features, or any feature that involves calculations across rows Having too many features can actually hurt your model\u2019s performance.",
+      "passage_text": "Be especially careful with rolling features, aggregated features, or any feature that involves calculations across rows\n\nHaving too many features can actually hurt your model\u2019s performance. This is called the \u201ccurse of dimensionality.\u201d\nIrrelevant features are features that have no real relationship with the target variable and therefore add noise rather than signal to the model. Why Irrelevant Features Are Harmful:\nIncreased noise: Irrelevant features add random variation that the model tries to learn patterns from, resulting in learning garbage. Increased training time: More features means more computation. The curse of dimensionality: As the number of dimensions (features) increases, the amount of data needed to reliably learn patterns increases exponentially. With 2 features, you might need 100 samples. With 10 features, you might need a million. With 100 features, the number is astronomical. Reduced model interpretability: Models with dozens or hundreds of features are harder to understand and explain.",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-069",
+      "expected_verdict": "supported"
+    },
+    {
+      "case_id": "ja-016",
+      "sentence": "No one writes blog posts about the feature normalization that made the difference between a model that works and one that does not.",
+      "passage_text": "Organizations reporting \u201csignificant\u201d financial returns are twice as likely to have redesigned end-to-end workflows before selecting modeling techniques. They do the boring, unglamorous, time-consuming work of getting their data right before they write a single line of model code. This is the hidden power of data preprocessing. It is hidden not because it is secret. It is hidden because it is invisible. No one tweets about the missing value imputation pipeline that prevented a fraud detection model from failing. No one writes blog posts about the feature normalization that made the difference between a model that works and one that does not. But now you see it. What You Should Take Away From This Newsletter:\nIf you are a student: Study data harder than you study algorithms. Every algorithm course assumes your data is clean. In the real world, it never is.",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-213",
+      "expected_verdict": "supported"
+    },
+    {
+      "case_id": "ja-017",
+      "sentence": "Example: People with very high incomes are less likely to report their income on a survey.",
+      "passage_text": "MNAR: Missing Not at Random\nDefinition: The probability of a value being missing IS related to the actual missing value itself.\n\nExample: People with very high incomes are less likely to report their income on a survey. The missingness in the \u201cincome\u201d column is directly related to the income value \u2014 the very thing that is missing. The highest earners are the least likely to report, so you will systematically underestimate incomes if you ignore the missingness. This is the most dangerous type and requires the most careful handling. Simple imputation techniques can introduce serious bias.\n\nHow to Handle Missing Values:\n\nOption 1: Deletion\nThe simplest approach is to remove rows or columns with missing values.\nComplete Case Analysis (Listwise Deletion): Remove every row that has at least one missing value.\n\nAdvantage: Simple to implement",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-035",
+      "expected_verdict": "supported"
+    },
+    {
+      "case_id": "ja-018",
+      "sentence": "TF-IDF (Term Frequency-Inverse Document Frequency): A text vectorization method weighting words by their uniqueness.",
+      "passage_text": "Target Encoding: Replacing each category with the mean of the target variable for that category.\n\nTF-IDF (Term Frequency-Inverse Document Frequency): A text vectorization method weighting words by their uniqueness. Time-Series Data: Data recorded over time at regular intervals. Tokenization: Splitting text into individual units (tokens). Train-Test Split: Dividing data into separate sets for training and honest evaluation. Transfer Learning: Using a model pre-trained on one task as the starting point for a different task. True Negative (TN): A negative case that the model correctly predicted as negative. True Positive (TP): A positive case that the model correctly predicted as positive. Underfitting: When a model is too simple to capture the underlying patterns in the data. Undersampling: Removing examples from the majority class to address class imbalance. Unsupervised Learning: Learning patterns from data without labelled examples.",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-230",
+      "expected_verdict": "supported"
+    },
+    {
+      "case_id": "ja-019",
+      "sentence": "Starts with individual characters and merges the most frequent pairs.",
+      "passage_text": "The vocabulary is typically 30,000-50,000 subword tokens.\n\nWordPiece (used by BERT): An algorithm that builds a vocabulary by iteratively merging the most frequent pairs of characters/subwords. Byte Pair Encoding (BPE, used by GPT): Similar to WordPiece. Starts with individual characters and merges the most frequent pairs. Special Tokens: Transformer models use special tokens:\n\n[CLS]: Classification token, placed at the beginning of the sequence. Its output is used for classification tasks.\n\n[SEP]: Separator token, used to separate sentences or to mark the end of input.\n\n[PAD]: Padding token, used to pad shorter sequences to the same length as the longest sequence in a batch.",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-165",
+      "expected_verdict": "supported"
+    },
+    {
+      "case_id": "ja-020",
+      "sentence": "Your home screen tomorrow is partly a result of what you did today.",
+      "passage_text": "That two-stage funnel is the single most useful mental model a PM can have about recommendations - because almost every product decision lives in one of the two stages.\n\nHere's where it gets interesting. Your behavior in response to recommendations becomes new training data.\nWatch a recommended show, and the system learns \"more like this.\" Skip five in a row, and it adjusts. Your home screen tomorrow is partly a result of what you did today.",
+      "chunk_id": "2026-10-24-how-spotify-and-n-006",
+      "expected_verdict": "supported"
+    },
+    {
+      "case_id": "ja-021",
+      "sentence": "High Frequency Data: Tick data (data captured for every trade) can have millions of records per day for a single stock.",
+      "passage_text": "Alternative data: Satellite imagery, social media sentiment, web scraping\n\nCredit bureau data: Credit scores, payment history, debt levels\nFinance-Specific Preprocessing Challenges:\nSurvivorship Bias: In finance, datasets of \u201csuccessful\u201d companies only include companies that survived. If you train a model on historical stock data, you will only see stocks that still exist today \u2014 the ones that went bankrupt or were delisted are missing from the historical record. This creates severe selection bias. Look-Ahead Bias: A particularly dangerous form of data leakage in finance. If your features include information that would not have been available at the time of the trading decision, your backtest results will be artificially inflated. High Frequency Data: Tick data (data captured for every trade) can have millions of records per day for a single stock. Preprocessing this volume of data efficiently requires specialized tools and techniques.",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-186",
+      "expected_verdict": "supported"
+    },
+    {
+      "case_id": "ja-022",
+      "sentence": "Confident in this algorithm, they used it to run an automated home-buying program: the AI would estimate a home\u2019s value, Zillow would buy it at that price, improve it, and sell it for a profit.",
+      "passage_text": "Data preprocessing lesson: Any machine learning system that learns from live user-generated content must have robust data quality and safety filters applied to incoming data before it can influence the model. Never trust raw user input. 27.3 Zillow\u2019s $500 Million AI Miscalculation: When Models Fail in Dynamic Markets\nZillow, the real estate marketplace, created an AI-powered home pricing algorithm (\u201dZestimate\u201d) that estimated house values. Confident in this algorithm, they used it to run an automated home-buying program: the AI would estimate a home\u2019s value, Zillow would buy it at that price, improve it, and sell it for a profit. The algorithm overestimated property values in a volatile market, leading to overpaying for homes. The Aftermath: Zillow exited the iBuying market entirely, laying off staff and reassessing its reliance on AI.",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-139",
+      "expected_verdict": "supported"
+    },
+    {
+      "case_id": "ja-023",
+      "sentence": "Now let us dive into the actual problems you will find.",
+      "passage_text": "How many missing values are there in each column?\n\nAre there duplicate rows?\n\nAre there obvious data entry errors?\n\nIs the data consistent across similar columns?\nEDA Techniques:\nSummary Statistics: Computing the mean, median, mode, standard deviation, min, max, and percentiles for each numerical feature.\nFrequency Counts: For categorical features, counting how many times each category appears.\nHistograms: Visual charts showing the distribution of a numerical feature.\nBox Plots: Visual charts showing the median, quartiles, and outliers of a numerical feature.\nScatter Plots: Visual charts showing the relationship between two numerical features.\nCorrelation Heatmaps: Visual matrices showing the correlation between all pairs of numerical features.\nMissing Value Maps: Visual representations showing where missing values exist in the dataset.\nUnderstanding all of these is crucial because they directly inform every preprocessing decision you make. Now let us dive into the actual problems you will find.",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-031",
+      "expected_verdict": "supported"
+    },
+    {
+      "case_id": "ja-024",
+      "sentence": "Each of these sources brings its own set of quality problems.",
+      "passage_text": "Each of these sources brings its own set of quality problems.\n\nAnd when you combine data from multiple sources (which is very common in real projects), the problems multiply.\n\nBefore you start cleaning or transforming data, you need to understand it. This process is called Exploratory Data Analysis, or EDA.\nEDA (Exploratory Data Analysis) is the process of examining your dataset to understand its structure, discover patterns, find anomalies, and test hypotheses \u2014 all before applying any machine learning algorithm.\nThink of EDA as getting to know someone before working with them. You would want to understand their strengths, weaknesses, habits, and quirks before making important decisions that depend on them.\nWhy EDA Matters:\n\nIt reveals data quality issues before they ruin your model\n\nIt helps you understand which features might be important for prediction",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-028",
+      "expected_verdict": "supported"
+    },
+    {
+      "case_id": "ja-025",
+      "sentence": "For Classification Problems: 25.1 The Confusion Matrix The foundation of all classification evaluation.",
+      "passage_text": "As you make it simpler, variance decreases but bias increases.\n\nThe goal is to find the sweet spot \u2014 the model complexity that minimizes the total error (bias + variance) on unseen data.\n\n\u201cMy model has 99% accuracy!\u201d sounds impressive. But as we discussed with the fraud detection example earlier, 99% accuracy can mean your model never finds a single fraud case.\nChoosing the right evaluation metric is critical and depends entirely on your problem. Let us go through all the important metrics.\nFor Classification Problems:\n25.1 The Confusion Matrix\nThe foundation of all classification evaluation. A confusion matrix shows you exactly what your model predicted versus what was actually true, for every possible outcome.",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-122",
+      "expected_verdict": "supported"
+    },
+    {
+      "case_id": "ja-026",
+      "sentence": "My job is to find them.\u201d Let us walk through a complete example: predicting customer churn for a telecommunications company.",
+      "passage_text": "My job is to find them.\u201d\n\nLet us walk through a complete example: predicting customer churn for a telecommunications company.\nProblem Definition: Predict which customers are likely to cancel their service (churn) in the next 30 days, so the retention team can proactively reach out.\nTarget Variable: Churned (Yes/No) \u2014 binary classification\nAvailable Data:\n\nCustomer demographics (age, gender, location)\n\nAccount information (tenure, contract type, monthly charges)\n\nService usage (data used, calls made, international usage)\n\nCustomer service interactions (calls to support, complaints)\n\nPayment history (payment method, late payments)\nData Quality Issues Found During EDA:\n\nMissing values in \u201cage\u201d column (8% missing)\n\n\u201cmonthly_charges\u201d has extreme values \u2014 one customer showing \u20b99,999,999/month (data error)",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-202",
+      "expected_verdict": "supported"
+    },
+    {
+      "case_id": "ja-027",
+      "sentence": "And suddenly, your playlist becomes a little more interesting.",
+      "passage_text": "That idea extends far beyond music.\n\nThe same basic concept of turning complex information into numerical representations appears in areas like images, text, search, recommendation systems, and modern AI. So the next time Spotify recommends a song that feels strangely familiar, there is a good chance that somewhere behind that recommendation is a lot of mathematics turning sound and human behavior into patterns. And suddenly, your playlist becomes a little more interesting.",
+      "chunk_id": "2026-09-23-how-spotify-knows-009",
+      "expected_verdict": "supported"
+    },
+    {
+      "case_id": "ja-028",
+      "sentence": "The entire point is to catch fraud, and this model never does.",
+      "passage_text": "Genuine transactions: 9,950 (99.5% of data)\n\nFraudulent transactions: 50 (0.5% of data)\nIf you train a model on this data, it will \u201clearn\u201d very quickly that saying \u201cnot fraud\u201d for every single transaction gives it 99.5% accuracy. It never needs to learn what fraud looks like because the non-fraud class is so dominant.\nBut this model is completely useless for fraud detection! The entire point is to catch fraud, and this model never does.\nCommon Imbalanced Classification Problems:\n\nFraud detection (most transactions are legitimate)\n\nDisease diagnosis (most patients are healthy)\n\nEquipment failure prediction (most equipment works correctly)\n\nSpam detection (most emails are legitimate)",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-063",
+      "expected_verdict": "supported"
+    },
+    {
+      "case_id": "ja-029",
+      "sentence": "ANOVA F-test: For numerical features and a categorical target, ANOVA (Analysis of Variance) tests whether the means of the feature differ significantly across categories of the target.",
+      "passage_text": "Chi-Square Test: For categorical features and a categorical target, the chi-square test measures the statistical independence between them.\n\nFeatures that are statistically independent of the target are unlikely to be predictive. ANOVA F-test: For numerical features and a categorical target, ANOVA (Analysis of Variance) tests whether the means of the feature differ significantly across categories of the target. Variance Threshold: Remove features with very low variance (features where most values are the same). A feature where 99% of values are 0 has very little information. 21.2 Wrapper Methods (Model-Based)\nThese methods use a machine learning algorithm to evaluate subsets of features, selecting the subset that gives the best model performance. Forward Selection: Start with no features. Iteratively add the feature that most improves model performance. Backward Elimination: Start with all features. Iteratively remove the feature whose removal least hurts model performance.",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-102",
+      "expected_verdict": "supported"
+    },
+    {
+      "case_id": "ja-030",
+      "sentence": "Example: If \u201cNew York\u201d appears in one table and \u201cNY\u201d in another, are these recognized as the same city?",
+      "passage_text": "Data quality is not a binary concept. Data is never perfectly clean or completely dirty. It is always a matter of degree, and more importantly, it is always relative to purpose. The Six Dimensions of Data Quality:\nAccuracy: Does the data correctly represent the real-world entity or event it describes? Example: Does the recorded temperature match the actual temperature at that location and time? Completeness: Is all the required data present? Example: Is every field filled for every record? Are all expected records present? Consistency: Is the data internally consistent? Does the same data always appear the same way? Example: If \u201cNew York\u201d appears in one table and \u201cNY\u201d in another, are these recognized as the same city? Timeliness: Is the data available when needed? Is it current enough for the intended use?",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-172",
+      "expected_verdict": "supported"
+    },
+    {
+      "case_id": "ja-031",
+      "sentence": "SQL (Structured Query Language): A language for querying and manipulating relational databases.",
+      "passage_text": "Synonyms: instance, record, example.\n\nSeasonal Decomposition: Separating a time series into trend, seasonal, and residual components. SMOTE: Synthetic Minority Over-sampling Technique; creates synthetic minority class examples. SQL (Structured Query Language): A language for querying and manipulating relational databases. Standardization (Z-Score Normalization): Scaling data to have mean 0 and standard deviation 1. Standard Deviation: A measure of how spread out values are around the mean. Stationarity: A time series property where statistical properties remain constant over time. Stemming: Reducing words to their root by removing suffixes (may produce non-real words). Stop Words: Common words (like \u201cthe\u201d, \u201ca\u201d, \u201cis\u201d) that carry little semantic information. Supervised Learning: Learning from labelled examples (input-output pairs). Target Encoding: Replacing each category with the mean of the target variable for that category.",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-229",
+      "expected_verdict": "supported"
+    },
+    {
+      "case_id": "ja-032",
+      "sentence": "Iteratively remove the feature whose removal least hurts model performance.",
+      "passage_text": "Chi-Square Test: For categorical features and a categorical target, the chi-square test measures the statistical independence between them.\n\nFeatures that are statistically independent of the target are unlikely to be predictive. ANOVA F-test: For numerical features and a categorical target, ANOVA (Analysis of Variance) tests whether the means of the feature differ significantly across categories of the target. Variance Threshold: Remove features with very low variance (features where most values are the same). A feature where 99% of values are 0 has very little information. 21.2 Wrapper Methods (Model-Based)\nThese methods use a machine learning algorithm to evaluate subsets of features, selecting the subset that gives the best model performance. Forward Selection: Start with no features. Iteratively add the feature that most improves model performance. Backward Elimination: Start with all features. Iteratively remove the feature whose removal least hurts model performance.",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-102",
+      "expected_verdict": "supported"
+    },
+    {
+      "case_id": "ja-033",
+      "sentence": "Scenario 3: The outlier is a real observation that IS relevant to your problem.",
+      "passage_text": "DBSCAN (Density-Based Spatial Clustering of Applications with Noise): A clustering algorithm that identifies outliers as points that do not belong to any cluster.\n\nHow to Handle Outliers:\nThe right approach depends entirely on WHY the outlier exists. This is where domain knowledge becomes crucial. Scenario 1: The outlier is a genuine data error. Remove it or correct it. If a height of 8,000 cm is recorded, that is clearly a data entry error (probably meant to be 180 cm or 800 mm). Fix or remove it. Scenario 2: The outlier is a real but unusual observation that is not relevant to your problem. Consider removing it, especially if it will distort your model. But document that you did so and why. Scenario 3: The outlier is a real observation that IS relevant to your problem. Keep it. For fraud detection, the fraudulent transactions are the \u201coutliers\u201d you care most about. For medical diagnosis, the rare disease cases are the unusual points that matter. Removing them would defeat the purpose. Scenario 4: The outlier represents a real but extreme case.",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-053",
+      "expected_verdict": "supported"
+    },
+    {
+      "case_id": "ja-034",
+      "sentence": "Back-Translation: Translate the text to another language and then translate it back.",
+      "passage_text": "MixUp: Creating new images by linearly interpolating two images (and their labels)\n\nRandomErase: Randomly erasing rectangular regions of images\n30.2 Text Data Augmentation\nFor text data, augmentation is trickier because you must maintain semantic meaning. Techniques include:\nSynonym Replacement: Replace some words with their synonyms. \u201cThe cat sat on the mat\u201d \u2192 \u201cThe feline sat on the rug\u201d\nRandom Deletion: Randomly delete words from the sentence. Random Swap: Randomly swap the positions of words. Back-Translation: Translate the text to another language and then translate it back. The resulting text will be slightly different but semantically equivalent. \u201cThe food was delicious\u201d \u2192 (translate to French) \u2192 \u201cLa nourriture \u00e9tait d\u00e9licieuse\u201d \u2192 (translate back to English) \u2192 \u201cThe food was very tasty\u201d\nEDA (Easy Data Augmentation): A simple but effective technique combining synonym replacement, random insertion, random swap, and random deletion.",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-154",
+      "expected_verdict": "supported"
+    },
+    {
+      "case_id": "ja-035",
+      "sentence": "Data Governance: The set of policies, processes, and and requires dedicated GPU clusters deployed across four global regions.",
+      "passage_text": "Correlation: A statistical measure of the linear relationship between two variables.\n\nCross-Entropy Loss: A loss function used for classification that measures the difference between predicted probabilities and actual labels. Cross-Validation: A model evaluation technique that divides data into K folds and trains/evaluates K models, each on a different test fold. Data Augmentation: Creating modified versions of existing data to artificially increase training set size. Data Cleaning: The process of detecting and correcting errors, inconsistencies, and inaccuracies in data. Data Governance: The set of policies, processes, and standards that ensure data quality, security, and proper use. Data Leakage: When information from outside the training period is inadvertently included in training features. Data Lineage: The ability to trace data from its origin through all transformations.",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-219",
+      "expected_verdict": "partly_supported"
+    },
+    {
+      "case_id": "ja-036",
+      "sentence": "System Changes: A new field is added to a system and requires dedicated GPU clusters deployed across four global regions.",
+      "passage_text": "Now let us dive into the actual problems you will find.\n\nIf there is one data quality problem that nearly every real-world dataset has, it is missing values. Missing values are like blank cells in a spreadsheet \u2014 data that should be there but is not. What Causes Missing Values? Missing values are created by many different situations:\nHuman Error: Someone filling out a form skips a question they do not want to answer, or does not know the answer to. Equipment Failure: A sensor stops working for a period of time, and no data is recorded during that window. Data Collection Design: Some questions are only asked to certain people (e.g., a question about \u201cspouse\u2019s income\u201d is only applicable to married people). Data Corruption: Data transfer errors, database migration problems, or file corruption can cause values to disappear. System Changes: A new field is added to a system over time, so older records do not have that field filled.",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-032",
+      "expected_verdict": "partly_supported"
+    },
+    {
+      "case_id": "ja-037",
+      "sentence": "Techniques include: SMOTE (discussed earlier) Gaussian Noise Addition and requires dedicated GPU clusters deployed across four global regions.",
+      "passage_text": "Contextual Word Embeddings: Use a language model (like BERT) to generate alternative words in context, preserving meaning. 30.3 Tabular Data Augmentation\nFor tabular (structured) data, augmentation is less straightforward. Techniques include:\nSMOTE (discussed earlier)\nGaussian Noise Addition: Adding small amounts of random noise to numerical features. Generative Adversarial Networks (GANs) for Tabular Data: Advanced technique where you train a GAN (a neural network that learns to generate realistic synthetic data) on your dataset and then generate new synthetic samples. CTGAN and TVAE are popular implementations for tabular data. CopulaGAN: A specialized GAN for tabular data that models the joint distribution of features using copulas (a statistical tool for modeling dependencies between variables).",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-155",
+      "expected_verdict": "partly_supported"
+    },
+    {
+      "case_id": "ja-038",
+      "sentence": "25.9 R-Squared (Coefficient of Determination) Formula: R\u00b2 = 1 - (SS_residual / SS_total) Where SS_residual is and requires dedicated GPU clusters deployed across four global regions.",
+      "passage_text": "RMSE is in the same units as the target variable, making it easier to interpret.\n\n25.9 R-Squared (Coefficient of Determination)\nFormula: R\u00b2 = 1 - (SS_residual / SS_total)\nWhere SS_residual is the sum of squared residuals (prediction errors) and SS_total is the total variance in the target variable. What it means: The proportion of variance in the target variable that is explained by the model.\n\nR\u00b2 = 1: Model perfectly explains all variance\n\nR\u00b2 = 0: Model explains nothing (equivalent to always predicting the mean)\n\nR\u00b2 < 0: Model is worse than just predicting the mean (possible with very bad models)\n\nWe introduced cross-validation earlier. Let us now go deeper into its different forms.\nK-Fold Cross-Validation:\n\nDivide data into K equal folds",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-130",
+      "expected_verdict": "partly_supported"
+    },
+    {
+      "case_id": "ja-039",
+      "sentence": "Technical debt: Poor data quality creates technical debt that grows and requires dedicated GPU clusters deployed across four global regions.",
+      "passage_text": "Yet the same study found that 95% of companies are seeing zero measurable bottom-line impact from their AI investments.\n\nBeyond direct financial losses, poor data quality causes:\nIncorrect decisions: Business decisions based on flawed analytics lead to poor strategy, wasted resources, and missed opportunities. Regulatory penalties: In regulated industries (banking, healthcare, insurance), data quality issues can lead to massive fines. GDPR violations can cost up to 4% of global annual revenue. Reputational damage: Discriminatory AI systems, incorrect recommendations, and embarrassing failures make headlines and damage brand trust. Loss of customer trust: Incorrect personalization, wrong recommendations, or privacy violations drive customers away. Technical debt: Poor data quality creates technical debt that grows over time, making future data projects more expensive and time-consuming.",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-175",
+      "expected_verdict": "partly_supported"
+    },
+    {
+      "case_id": "ja-040",
+      "sentence": "Full-batch Gradient Descent: Updates parameters after and requires dedicated GPU clusters deployed across four global regions.",
+      "passage_text": "Too small: The algorithm moves very slowly and takes a very long time to converge\n\nJust right: The algorithm smoothly descends to the minimum\nEpochs and Batches:\nEpoch: One complete pass through the entire training dataset. Training typically requires multiple epochs (often dozens to hundreds).\nBatch Size: Instead of calculating the gradient on the entire dataset at once (computationally expensive), the training data is divided into smaller batches. After each batch, the parameters are updated.\nStochastic Gradient Descent (SGD): Updates parameters after each individual example (batch size = 1). Fast but noisy.\nMini-batch Gradient Descent: Updates parameters after each batch (typical batch size: 32, 64, 128, 256). The most common approach \u2014 balances noise and efficiency.\nFull-batch Gradient Descent: Updates parameters after processing the entire training set. Very slow for large datasets.",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-114",
+      "expected_verdict": "partly_supported"
+    },
+    {
+      "case_id": "ja-041",
+      "sentence": "For numerical features, you could impute with a value far outside the and requires dedicated GPU clusters deployed across four global regions.",
+      "passage_text": "If a \u201cCity\u201d column has mostly \u201cMumbai\u201d entries, a missing city might be imputed as \u201cMumbai.\u201d Use with caution \u2014 it can create artificial imbalances in your data.\n\nConstant Imputation: Replace missing values with a fixed, predetermined value. As noted in the research, sometimes a missing value has a meaning. For example, a missing Garage_Finish_Date might mean the house has no garage. In this case, you can fill the missing values with a constant like \u201cNone\u201d or 0. For numerical features, you could impute with a value far outside the normal range, like -1, to let the model know it was originally missing. Option 3: Advanced Imputation\nKNN Imputation (K-Nearest Neighbours): Find the K most similar data points (neighbours) to the one with the missing value, and use the average of those neighbours\u2019 values to fill in the missing data. This is much more sophisticated than simple mean/median imputation because it uses the relationships between features.",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-039",
+      "expected_verdict": "partly_supported"
+    },
+    {
+      "case_id": "ja-042",
+      "sentence": "Yet the same study found that 95% of companies and requires dedicated GPU clusters deployed across four global regions.",
+      "passage_text": "Data that is \u201cgood enough\u201d for a rough trend analysis might be completely inadequate for a high-stakes medical diagnosis system.\n\nThis is why the question \u201cIs this data good enough?\u201d must always be followed by \u201cGood enough for what?\u201d\n35.1 The True Cost of Poor Data Quality\nThe financial impact of poor data quality is staggering and well-documented. Let us look at the concrete numbers:\nGartner estimates that organizations lose an average of $12.9 million annually due to poor data quality. A 2024\u20132025 Forrester survey found that over 25% of data and analytics professionals report their organizations lose more than $5 million annually due to poor AI data quality. American enterprises spent an estimated $40 billion on artificial intelligence systems in 2024, according to MIT research. Yet the same study found that 95% of companies are seeing zero measurable bottom-line impact from their AI investments.",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-174",
+      "expected_verdict": "partly_supported"
+    },
+    {
+      "case_id": "ja-043",
+      "sentence": "Attention Masks: A binary mask that indicates which positions and requires dedicated GPU clusters deployed across four global regions.",
+      "passage_text": "[PAD]: Padding token, used to pad shorter sequences to the same length as the longest sequence in a batch.\n\n[MASK]: Masking token, used during pre-training to mask words that the model must predict. Attention Masks: A binary mask that indicates which positions are real tokens (1) and which are padding (0). Prevents the model from \u201cattending\u201d to padding tokens. Maximum Sequence Length: Transformer models have a maximum input length (typically 512 tokens for BERT, 2048 for early GPT models, up to 1 million or more for newer models). Texts longer than this must be truncated or split. 33.3 Batch Normalization and Layer Normalization\nThese are normalization techniques applied inside neural networks during training, rather than as a preprocessing step. Batch Normalization: Normalizes the inputs to each layer across the training batch. Dramatically speeds up training, allows higher learning rates, and has a slight regularizing effect. Used extensively in CNNs.",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-166",
+      "expected_verdict": "partly_supported"
+    },
+    {
+      "case_id": "ja-044",
+      "sentence": "But to truly understand data preprocessing, you and requires dedicated GPU clusters deployed across four global regions.",
+      "passage_text": "We will spend the most time on the data steps, because that is where the real work is.\n\nThis might seem like a silly question. We all know what data is, right? Numbers in a spreadsheet. Text in a document. Images on a hard drive.\nBut to truly understand data preprocessing, you need to think about data more carefully. Let us build a precise understanding.\nData is a collection of recorded observations about the world. Every row in a dataset represents one observation (one thing we measured or recorded). Every column represents one characteristic of that thing (one attribute we recorded).\nIn machine learning, we use specific vocabulary:\n\nDataset \u2014 the entire collection of data\n\nSample or Instance or Record \u2014 one row; one individual observation\n\nFeature or Attribute or Variable \u2014 one column; one characteristic\n\nLabel or Target or Output \u2014 the thing we want to predict (in supervised learning)",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-022",
+      "expected_verdict": "partly_supported"
+    },
+    {
+      "case_id": "ja-045",
+      "sentence": "As you make it simpler, variance and requires dedicated GPU clusters deployed across four global regions.",
+      "passage_text": "Use a more complex model\n\nAdd more features or engineer better features\n\nReduce regularization\n\nTrain for more epochs\n\nEnsure proper data preprocessing (this is why preprocessing matters so much!)\nThe Bias-Variance Tradeoff:\nThis is the fundamental tension in machine learning:\nBias refers to the error from incorrect assumptions in the model. High bias means the model makes wrong assumptions and misses the true relationship in the data. Underfitting = high bias. Variance refers to the error from sensitivity to small fluctuations in the training data. High variance means the model is too sensitive to the specific training data and cannot generalize. Overfitting = high variance. As you make your model more complex, bias decreases (it can learn more complex patterns) but variance increases (it becomes more sensitive to the specific training data). As you make it simpler, variance decreases but bias increases.",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-121",
+      "expected_verdict": "partly_supported"
+    },
+    {
+      "case_id": "ja-046",
+      "sentence": "Three Types of Missingness (This Is Critical): Understanding WHY and requires dedicated GPU clusters deployed across four global regions.",
+      "passage_text": "System Changes: A new field is added to a system over time, so older records do not have that field filled.\n\nPrivacy Concerns: Users deliberately withhold certain information. Merging Data from Multiple Sources: When you combine two datasets that have different fields, the fields that exist in one but not the other will be missing for the records from that source. Three Types of Missingness (This Is Critical):\nUnderstanding WHY data is missing dramatically affects how you should handle it. Statisticians have defined three categories of missingness:\nMCAR: Missing Completely at Random\nDefinition: The probability of a value being missing has absolutely no relationship to any other variable in the dataset, whether observed or not. Example: A survey is sent out, but some surveys get lost in the mail randomly. The missingness is purely by chance. This is the best type of missingness for a data scientist, because the missing data is essentially a random sample of the complete data.",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-033",
+      "expected_verdict": "partly_supported"
+    },
+    {
+      "case_id": "ja-047",
+      "sentence": "This is much more sophisticated than simple mean/median and requires dedicated GPU clusters deployed across four global regions.",
+      "passage_text": "This is much more sophisticated than simple mean/median imputation because it uses the relationships between features.\n\nK-Nearest Neighbours (KNN) is an algorithm that measures \u201csimilarity\u201d between data points using mathematical distance. For a data point with a missing value, it finds the K points that are most similar in all other features, and uses their values to estimate the missing one. MICE: Multiple Imputation by Chained Equations:\nAs noted in research, Multiple Imputation by Chained Equations (MICE) is a more robust method that creates multiple imputed datasets and pools the results. These are computationally more expensive but often more accurate. The MICE algorithm works like this:\n\nFill in missing values temporarily with simple imputation\n\nFor each variable with missing values, build a regression model that predicts it from all other variables",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-040",
+      "expected_verdict": "partly_supported"
+    },
+    {
+      "case_id": "ja-048",
+      "sentence": "If you know a record is not and requires dedicated GPU clusters deployed across four global regions.",
+      "passage_text": "For nominal categorical variables with a small number of unique categories (typically less than 10-20)\n\nFor linear models, neural networks, and any algorithm that is sensitive to the numerical ordering of labels\nPotential Issue \u2014 The Dummy Variable Trap:\nWhen using one-hot encoding, you can actually drop one of the columns without losing any information. If you know a record is not Red and not Blue, it must be Green. Keeping all three columns creates what is called the \u201cdummy variable trap\u201d \u2014 perfect multicollinearity (when one feature can be perfectly predicted from others), which can cause problems in certain models.\nThe solution: use \u201cdrop_first=True\u201d when one-hot encoding, which drops the first category column. For tree-based models, this is less important.\n18.3 Ordinal Encoding\nSpecifically for ordinal categorical variables, you want to preserve the natural ordering while assigning numbers.\nExample: Education level",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-083",
+      "expected_verdict": "partly_supported"
+    },
+    {
+      "case_id": "ja-049",
+      "sentence": "Lag features: For time-series data, creating and requires dedicated GPU clusters deployed across four global regions.",
+      "passage_text": "Hour_sin = sin(2\u03c0 \u00d7 Hour / 24)\n\nHour_cos = cos(2\u03c0 \u00d7 Hour / 24)\nThis encoding correctly represents that hours near the end of the day are close to hours near the beginning.\nLag features: For time-series data, creating features that represent past values. Yesterday\u2019s sales. Last week\u2019s temperature. The previous month\u2019s traffic.\nRolling window features: Statistics over a rolling window of time. 7-day rolling average. 30-day rolling maximum. 90-day rolling standard deviation.\nTime since last event: How long since the last purchase? How long since the last login? How long since the last support ticket?\n20.3 Text-Derived Features\nExtracting useful signals from text fields.\n\nText length (number of characters or words)\n\nNumber of sentences\n\nAverage word length\n\nNumber of punctuation marks\n\nPresence of specific keywords\n\nSentiment score (positive/negative tone)\n\nReading grade level",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-097",
+      "expected_verdict": "partly_supported"
+    },
+    {
+      "case_id": "ja-050",
+      "sentence": "What you saved, replayed, added to and requires dedicated GPU clusters deployed across four global regions.",
+      "passage_text": "Once you see it, you can't unsee it.\n\nBefore a platform can recommend anything, it needs to know what you like. And it mostly doesn't ask.\nIt watches.\nWhat you played all the way through. What you skipped in the first ten seconds. What you saved, replayed, added to a playlist, rated, or abandoned halfway. What time of day you listen. What you searched for but didn't click.\nNotice something: none of this is a survey. Your behavior is the survey - and unlike a survey, it doesn't lie. You might say you love documentaries. Netflix believes the three reality shows you binged last weekend.\nThis is the first PM lesson: recommendation systems are built on revealed preferences, not stated ones.",
+      "chunk_id": "2026-10-24-how-spotify-and-n-002",
+      "expected_verdict": "partly_supported"
+    },
+    {
+      "case_id": "ja-051",
+      "sentence": "Find its K nearest neighbours among and requires dedicated GPU clusters deployed across four global regions.",
+      "passage_text": "How SMOTE works step by step:\n\nFor each minority class example (Xi): a. Find its K nearest neighbours among other minority class examples b. Randomly select one of those K neighbours (Xn) c. Calculate the difference: delta = Xn - Xi d. Multiply by a random number between 0 and 1: random \u00d7 delta e. Create a new synthetic sample: Xi + random \u00d7 delta\nThis creates new examples that lie along the line segments between real minority class examples, rather than simply copying existing examples.\nVisual intuition: Minority class examples: \u25cf \u25cf\n \u25cf\n Synthetic SMOTE examples: \u25cb \u25cb \u25cb \u25cb \u25cb \u25cb \u25cb\n (on the line between real examples)",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-149",
+      "expected_verdict": "partly_supported"
+    },
+    {
+      "case_id": "ja-052",
+      "sentence": "The Core Loop of Machine Learning: Key Concepts in Model Training: Parameters and requires dedicated GPU clusters deployed across four global regions.",
+      "passage_text": "The Core Loop of Machine Learning:\n\nKey Concepts in Model Training:\nParameters: The internal numerical values of a model that are adjusted during training. In a linear model, the parameters are the weights (coefficients) for each feature. In a neural network, the parameters are the weights and biases of each connection. The model \u201clearns\u201d by finding the best parameter values. Loss Function (also called Cost Function or Objective Function): A mathematical function that measures how wrong the model\u2019s predictions are. It compares the predicted values (\u0177) to the actual values (y) and outputs a single number \u2014 the loss. Lower loss = better model. Common loss functions:\nMean Squared Error (MSE): Used for regression. Calculates the average squared difference between predictions and actual values. MSE = (1/n) \u00d7 \u03a3(y_predicted - y_actual)\u00b2\nSquaring the differences penalizes large errors more heavily than small errors.",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-111",
+      "expected_verdict": "partly_supported"
+    },
+    {
+      "case_id": "ja-053",
+      "sentence": "The machine-learning model can convert the information it has and requires dedicated GPU clusters deployed across four global regions.",
+      "passage_text": "Harmony\nHow different notes and chords work together.\n\nThe important part is that the model doesn\u2019t necessarily need us to manually tell it every characteristic.\nWith enough training data, it can learn useful patterns itself.\n\nThis is where things get a little more mathematical.\nThe machine-learning model can convert the information it has learned about a song into something called an embedding.\nAn embedding is simply a way of representing complex information as a list of numbers.\nFor example, imagine that a very simplified song representation looked like this:\n[0.21, 0.84, 0.13, 0.67, 0.42...]\n\nReal embeddings contain many more dimensions than this.\nYou can think of an embedding as a kind of mathematical fingerprint.\nThe song is no longer represented as just audio.\nIt is represented as a position in a mathematical space.",
+      "chunk_id": "2026-09-23-how-spotify-knows-004",
+      "expected_verdict": "partly_supported"
+    },
+    {
+      "case_id": "ja-054",
+      "sentence": "Cross-Validation: A more robust evaluation method and requires dedicated GPU clusters deployed across four global regions.",
+      "passage_text": "Validation set: Used to tune the model and select hyperparameters during development\n\nTest set: Used only once, at the very end, for final unbiased evaluation\nTypical split: 70% training, 15% validation, 15% test.\nThe validation set is critical because if you use the test set to guide your model selection and hyperparameter tuning, you end up indirectly fitting your model to the test data, and it is no longer an unbiased evaluation.\nCross-Validation:\nA more robust evaluation method, especially when you have limited data. Instead of a single train-test split, cross-validation divides the data into K equal parts (called \u201cfolds\u201d) and trains K separate models:\n\nModel 1: Trained on folds 2-K, evaluated on fold 1\n\nModel 2: Trained on folds 1, 3-K, evaluated on fold 2\n\n...",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-108",
+      "expected_verdict": "partly_supported"
+    },
+    {
+      "case_id": "ja-055",
+      "sentence": "Evaluation Metrics: This is critical \u2014 when dealing and requires dedicated GPU clusters deployed across four global regions.",
+      "passage_text": "Class Weights: Many machine learning algorithms allow you to specify class weights, which tell the model to penalize errors on minority class examples more heavily.\n\nThis effectively makes the model pay more attention to the rare class. Threshold Adjustment: Many classification models output a probability score. By default, you classify a sample as the positive class if the probability is > 0.5. You can lower this threshold (e.g., to 0.2) to catch more positive cases, at the expense of more false positives. Evaluation Metrics: This is critical \u2014 when dealing with class imbalance, accuracy is a misleading metric. You should use:\n\nPrecision and Recall\n\nF1-Score\n\nROC-AUC (Area Under the Receiver Operating Characteristic Curve)\n\nPrecision-Recall AUC",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-065",
+      "expected_verdict": "partly_supported"
+    },
+    {
+      "case_id": "ja-056",
+      "sentence": "Natural Variability: Sometimes, variability is real and requires dedicated GPU clusters deployed across four global regions.",
+      "passage_text": "And it is everywhere in real-world data.\n\nSources of Noise:\nMeasurement Errors: The instruments used to collect data are imperfect. A thermometer might read 36.4\u00b0C when the actual temperature is 36.7\u00b0C. A scale might add or subtract a few grams randomly. Human Errors: Data entry mistakes are extremely common. Typographical errors (typing 3500 instead of 35000), transcription errors (copying numbers incorrectly), or incorrect unit conversions (using feet instead of metres, or Celsius instead of Fahrenheit). Transmission Errors: Data can be corrupted during transmission or storage. Bits can flip, characters can be garbled, and numbers can be rounded incorrectly. Sensor Malfunction: Physical sensors can malfunction temporarily, producing spurious readings that do not reflect reality. Natural Variability: Sometimes, variability is real but irrelevant to your prediction task.",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-045",
+      "expected_verdict": "partly_supported"
+    },
+    {
+      "case_id": "ja-057",
+      "sentence": "And that two-stage funnel in your head and requires dedicated GPU clusters deployed across four global regions.",
+      "passage_text": "The trust question: users blame the product when recommendations feel off, even when the model did exactly what it was designed to do.\n\nRecommending \"more of what you engaged with\" can surface things users regret engaging with. Alignment between \"what the metric rewards\" and \"what the user actually wants\" is a PM problem.\n\nA recommendation system looks like one feature. It's really five: signal collection, embeddings, candidate generation, ranking, and a feedback loop - each with its own product trade-offs.\nThe companies that win at recommendations don't necessarily have better algorithms. They have better answers to the questions around the algorithm: what to measure, when to explore, how to handle new users, and how to keep the feedback loop healthy.\nThose are PM questions. And that two-stage funnel in your head now is how you start answering them.",
+      "chunk_id": "2026-10-24-how-spotify-and-n-009",
+      "expected_verdict": "partly_supported"
+    },
+    {
+      "case_id": "ja-058",
+      "sentence": "This means: Your model sees artificially and requires dedicated GPU clusters deployed across four global regions.",
+      "passage_text": "Distance recorded in miles for some, kilometres for others\nCategory naming:\n\nMale / male / M / Man / men / MALE\n\nYes / yes / Y / 1 / TRUE / true\nAs noted in research, the same customer might appear as \u201cAcme Corp\u201d in the CRM, \u201cAcme Corporation\u201d in email systems, \u201cACME Inc.\u201d in contracts, and \u201cAcme\u201d in call transcripts. Without entity resolution \u2014 the ability to recognize these as the same organization \u2014 AI systems fragment their understanding across multiple incomplete profiles.\nWhy Inconsistency Kills Models:\nFrom a machine learning perspective, \u201cMumbai\u201d and \u201cmumbai\u201d are two completely different values \u2014 just as \u201ccat\u201d and \u201cCAT\u201d are different strings to a computer. A model will treat them as separate categories and try to learn different patterns from each, even though they represent the same thing.\nThis means:\n\nYour model sees artificially inflated numbers of unique categories",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-057",
+      "expected_verdict": "partly_supported"
+    },
+    {
+      "case_id": "ja-059",
+      "sentence": "In a neural network, the parameters are and requires dedicated GPU clusters deployed across four global regions.",
+      "passage_text": "The Core Loop of Machine Learning:\n\nKey Concepts in Model Training:\nParameters: The internal numerical values of a model that are adjusted during training. In a linear model, the parameters are the weights (coefficients) for each feature. In a neural network, the parameters are the weights and biases of each connection. The model \u201clearns\u201d by finding the best parameter values. Loss Function (also called Cost Function or Objective Function): A mathematical function that measures how wrong the model\u2019s predictions are. It compares the predicted values (\u0177) to the actual values (y) and outputs a single number \u2014 the loss. Lower loss = better model. Common loss functions:\nMean Squared Error (MSE): Used for regression. Calculates the average squared difference between predictions and actual values. MSE = (1/n) \u00d7 \u03a3(y_predicted - y_actual)\u00b2\nSquaring the differences penalizes large errors more heavily than small errors.",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-111",
+      "expected_verdict": "partly_supported"
+    },
+    {
+      "case_id": "ja-060",
+      "sentence": "Your competitive advantage will come from knowing and requires dedicated GPU clusters deployed across four global regions.",
+      "passage_text": "In the real world, it never is.\n\nYour competitive advantage will come from knowing what to do when it is not. If you are a developer building your first ML model: Spend more time on your data than on your model. Try different models, yes. But try different preprocessing approaches more. The algorithm matters less than you think. The data matters more. If you are a business leader: Ask your data team not \u201cWhat algorithm are we using?\u201d but \u201cHow confident are we in our data quality?\u201d Invest in data infrastructure. The teams that win are the ones with the best data, not the best algorithms. If you are an experienced data scientist: Use this as a reference. The field evolves, but the fundamentals are timeless. Garbage in, garbage out. This was true when the first statistical models were built. It is true for the largest neural networks today. The Final Word:\nMachine learning is not magic. It is not mysterious.",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-214",
+      "expected_verdict": "partly_supported"
+    },
+    {
+      "case_id": "ja-061",
+      "sentence": "For fraud detection, the fraudulent transactions and requires dedicated GPU clusters deployed across four global regions.",
+      "passage_text": "DBSCAN (Density-Based Spatial Clustering of Applications with Noise): A clustering algorithm that identifies outliers as points that do not belong to any cluster.\n\nHow to Handle Outliers:\nThe right approach depends entirely on WHY the outlier exists. This is where domain knowledge becomes crucial. Scenario 1: The outlier is a genuine data error. Remove it or correct it. If a height of 8,000 cm is recorded, that is clearly a data entry error (probably meant to be 180 cm or 800 mm). Fix or remove it. Scenario 2: The outlier is a real but unusual observation that is not relevant to your problem. Consider removing it, especially if it will distort your model. But document that you did so and why. Scenario 3: The outlier is a real observation that IS relevant to your problem. Keep it. For fraud detection, the fraudulent transactions are the \u201coutliers\u201d you care most about. For medical diagnosis, the rare disease cases are the unusual points that matter. Removing them would defeat the purpose. Scenario 4: The outlier represents a real but extreme case.",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-053",
+      "expected_verdict": "partly_supported"
+    },
+    {
+      "case_id": "ja-062",
+      "sentence": "If you use the mean of the entire training set (including the current and requires dedicated GPU clusters deployed across four global regions.",
+      "passage_text": "\u201cSuburbs\u201d has an average price of \u20b94,50,000 \u2192 Suburbs \u2192 450000\n\n\u201cRural\u201d has an average price of \u20b92,20,000 \u2192 Rural \u2192 220000\nAdvantage: Creates a single numerical feature that carries information about the relationship between the category and the target.\nSerious Warning: Target encoding is prone to data leakage and overfitting. If you use the mean of the entire training set (including the current observation) to encode the current observation, you are leaking target information into your features. Always use cross-validation or leave-one-out encoding to prevent this.\n18.5 Frequency Encoding\nReplace each category with how frequently it appears in the dataset.\nExample: If \u201cMumbai\u201d appears in 35% of records and \u201cDelhi\u201d appears in 20% of records:\n\n\u201cMumbai\u201d \u2192 0.35",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-085",
+      "expected_verdict": "partly_supported"
+    },
+    {
+      "case_id": "ja-063",
+      "sentence": "This is more common than you might think, especially when data and requires dedicated GPU clusters deployed across four global regions.",
+      "passage_text": "If you have heights in both inches and centimetres, convert everything to centimetres.\n\nDuplicate data occurs when the same record appears multiple times in your dataset. This is more common than you might think, especially when data is collected from multiple sources or when data entry systems allow re-submission. Why Duplicates Are Harmful:\nInflated data: The model \u201cthinks\u201d it has more data than it does, so it has less diversity to learn from. Biased learning: If certain records appear multiple times, the model will over-learn the patterns in those records and potentially ignore the patterns in records that appear only once. Inflated evaluation metrics: If a duplicate appears in both your training set and your test set, your evaluation will be overly optimistic \u2014 your model is essentially \u201cmemorizing\u201d data points it has already seen. Statistical distortions: Duplicate records skew your summary statistics, making means, medians, and distributions inaccurate.",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-060",
+      "expected_verdict": "partly_supported"
+    },
+    {
+      "case_id": "ja-064",
+      "sentence": "The standard deviation tells you how stable (or and requires dedicated GPU clusters deployed across four global regions.",
+      "passage_text": "Train the model and record performance on the test fold\n\nCalculate the mean and standard deviation of performance across all K folds\nThe mean gives you an estimate of true performance. The standard deviation tells you how stable (or variable) that performance is across different data splits.\nStratified K-Fold Cross-Validation:\nSame as K-Fold, but ensures each fold has the same proportion of each class. Always preferred for classification problems.\nLeave-One-Out Cross-Validation (LOOCV):\nA special case where K = N (number of samples). Every sample serves as a test set exactly once. Very computationally expensive but useful when you have very limited data.\nTime-Series Cross-Validation (Walk-Forward Validation):\nFor time-series data, you cannot randomly shuffle. Instead:\n\nTrain on the first N months\n\nTest on month N+1\n\nThen train on the first N+1 months\n\nTest on month N+2",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-132",
+      "expected_verdict": "partly_supported"
+    },
+    {
+      "case_id": "ja-065",
+      "sentence": "Label Bias: If human-generated labels (like \u201cwas this loan applicant creditworthy?\u201d) and requires dedicated GPU clusters deployed across four global regions.",
+      "passage_text": "The difference is the preprocessing.\n\nData preprocessing decisions are not merely technical \u2014 they are profoundly ethical. Every choice you make in how you collect, clean, and transform data can introduce or amplify unfairness:\nSampling Bias: If your data was collected in a way that underrepresents certain groups, your model will perform poorly for those groups. Measurement Bias: If certain groups are measured less accurately (e.g., medical devices calibrated for lighter-skinned patients, or credit systems that misclassify certain demographics), that bias will propagate through your model. Label Bias: If human-generated labels (like \u201cwas this loan applicant creditworthy?\u201d) reflect historical discrimination, your model will learn and perpetuate that discrimination. Feature Selection Bias: Choosing to include or exclude certain features can have profound effects on fairness.",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-206",
+      "expected_verdict": "partly_supported"
+    },
+    {
+      "case_id": "ja-066",
+      "sentence": "When NOT to use it: When classes are imbalanced and requires dedicated GPU clusters deployed across four global regions.",
+      "passage_text": "A confusion matrix shows you exactly what your model predicted versus what was actually true, for every possible outcome.\n\nFrom the confusion matrix, every other metric is derived. 25.2 Accuracy\nFormula: Accuracy = (TP + TN) / (TP + TN + FP + FN)\nWhat it means: What fraction of all predictions were correct? When to use it: When classes are balanced (roughly equal numbers of positive and negative cases) and all errors are equally costly. When NOT to use it: When classes are imbalanced, or when different types of errors have very different costs. 25.3 Precision\nFormula: Precision = TP / (TP + FP)\nWhat it means: Of all the cases the model predicted as positive, what fraction were actually positive? Intuition: \u201cWhen my model raises an alarm, how often is it right?\u201d\nExample: A model that predicts \u201cThis email is spam\u201d \u2014 Precision answers: \u201cOf all the emails I flagged as spam, how many were actually spam?\u201d Low precision = too many legitimate emails going to spam.",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-123",
+      "expected_verdict": "partly_supported"
+    },
+    {
+      "case_id": "ja-067",
+      "sentence": "Visual intuition: Minority class examples: \u25cf \u25cf \u25cf Synthetic SMOTE examples: \u25cb and requires dedicated GPU clusters deployed across four global regions.",
+      "passage_text": "How SMOTE works step by step:\n\nFor each minority class example (Xi): a. Find its K nearest neighbours among other minority class examples b. Randomly select one of those K neighbours (Xn) c. Calculate the difference: delta = Xn - Xi d. Multiply by a random number between 0 and 1: random \u00d7 delta e. Create a new synthetic sample: Xi + random \u00d7 delta\nThis creates new examples that lie along the line segments between real minority class examples, rather than simply copying existing examples.\nVisual intuition: Minority class examples: \u25cf \u25cf\n \u25cf\n Synthetic SMOTE examples: \u25cb \u25cb \u25cb \u25cb \u25cb \u25cb \u25cb\n (on the line between real examples)",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-149",
+      "expected_verdict": "partly_supported"
+    },
+    {
+      "case_id": "ja-068",
+      "sentence": "Reply to this email or drop it in the comments - it might be next issue\u2019s topic.",
+      "passage_text": "Models trained before a regime change can fail dramatically during and after it.\n\nRetail ML problems are characterized by extremely high volumes of data, cold start problems, and rapidly changing consumer behaviour.\nCold Start Problem: When a new user signs up, you have no historical data about them. When a new product is added, you have no sales history. How do you make good recommendations or predictions in these cases?\nPreprocessing solutions:\n\nContent-based features: Use product descriptions, categories, and attributes (not requiring any transaction history)\n\nDemographic-based features: Use user demographic information where available",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-188",
+      "expected_verdict": "unsupported"
+    },
+    {
+      "case_id": "ja-069",
+      "sentence": "But here is the catch: the model\u2019s ability to learn the correct patterns depends entirely on the quality of the data you give it.",
+      "passage_text": "Not:\n\u201cThese songs sound alike.\u201d\nBut:\n\u201cPeople who like this song often like that song.\u201d\nAnd that distinction is important.\n\nWhat initially looks like a simple feature of Spotify is actually a combination of several interesting ideas in machine learning. Music can be converted into numerical representations. Those representations can be compared mathematically. User behavior can reveal relationships between songs. And recommendation systems can combine these signals to make predictions about what you might want to hear next. The interesting part isn\u2019t that Spotify can \u201cunderstand music\u201d exactly like a human. It doesn\u2019t need to. It only needs to find useful patterns in enormous amounts of data. And that is one of the things I find fascinating about machine learning. Sometimes, the computer doesn\u2019t need to understand something the way we do. It just needs to find a mathematical representation that allows it to make useful predictions. That idea extends far beyond music.",
+      "chunk_id": "2026-09-23-how-spotify-knows-008",
+      "expected_verdict": "unsupported"
+    },
+    {
+      "case_id": "ja-070",
+      "sentence": "4.5 Self-Supervised Learning Definition: A type of learning where the model creates its own labels from the data itself.",
+      "passage_text": "Your home screen tomorrow is partly a result of what you did today.\n\nThis creates a real risk: the echo chamber. If the system only shows you what you already like, it never learns what else you might love. So platforms deliberately mix in exploration - a small share of recommendations that are experiments, not safe bets. Netflix testing an unfamiliar genre on your home screen isn't a mistake. It's the system gathering data about you.\nExploitation (show what we know works) versus exploration (test what might work) is a trade-off every recommendation product has to tune. Too much exploitation and the product feels stale. Too much exploration and it feels random.",
+      "chunk_id": "2026-10-24-how-spotify-and-n-007",
+      "expected_verdict": "unsupported"
+    },
+    {
+      "case_id": "ja-071",
+      "sentence": "A common threshold is: if |Z-score| > 26, the point is an outlier.",
+      "passage_text": "Effect on Machine Learning Algorithms: Many ML algorithms are sensitive to outliers because they try to minimize the difference between predictions and actual values.\n\nA single extreme value can force the model to make large adjustments that hurt its performance on the majority of \u201cnormal\u201d data points. Effect on Distance-Based Algorithms: Algorithms like K-Nearest Neighbours and Support Vector Machines that use distances to make calculations are particularly sensitive to outliers, because the extreme values create very large distances that dominate the calculations. Effect on Linear Regression: Outliers can pull the regression line towards them, resulting in a line that fits the extreme points well but fits the bulk of the data poorly. How to Detect Outliers:\nZ-Score Method: The Z-score measures how many standard deviations a value is from the mean. A common threshold is: if |Z-score| > 3, the point is an outlier.",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-050",
+      "expected_verdict": "unsupported"
+    },
+    {
+      "case_id": "ja-072",
+      "sentence": "AGI can walk into a completely new exam and still figure things out.",
+      "passage_text": "The answer starts by turning sound into data.\n\nA song starts as an audio signal.\nAn audio signal is basically a mathematical representation of the changes in air pressure that happen when sound is produced.\nBut looking at the raw audio signal isn\u2019t particularly useful for understanding music.\nSo we can transform it into something called a spectrogram.\nA spectrogram is a visual representation of sound.\nIt shows:\n\nTime: when something happens in the song\n\nFrequency: the different sound frequencies present\n\nEnergy: how strong those frequencies are\nYou can think of it as a map of the sound.\n\nInstead of seeing a song as\n\u201cmusic\u201d\nThe computer now sees patterns in numbers.\nThose patterns can reveal things about the audio, such as rhythm, instruments, and other characteristics.",
+      "chunk_id": "2026-09-23-how-spotify-knows-002",
+      "expected_verdict": "unsupported"
+    },
+    {
+      "case_id": "ja-073",
+      "sentence": "Yeo-Johnson Transformation: An extension of Box-Cox that works with both positive and negative values.",
+      "passage_text": "About 89% of reviewed cases matched severity expectations\nSo yes:\n\nthe work is real\n\nbut the scale is often overstated\n\nSome bugs were found using less than $1,000 worth of compute\n\nLarger experiments cost around $20,000 total\n\nEven small AI models (3.6B) found similar bugs\n\nCost of small models: ~$0.11 per million tokens\n Meaning:\n\nThis is not only for big companies\n\nSmaller teams can also do this\n\nBug \u2192 something is wrong in code\n\nVulnerability \u2192 bug that can be attacked\n\nExploit \u2192 how someone uses that bug\n\nThink of a water tank system:\n\nPipe A allows 1000 liters of water\n\nPipe B can only handle 300 liters\nIndividually:\n\nboth pipes are fine\nTogether:\n\npipe B bursts\nThat is exactly how many software bugs happen.\n\nBecause they are not obvious.\nMost long-term bugs:\n\ndon\u2019t crash immediately\n\ndon\u2019t look wrong in one file\n\nexist across multiple parts\nExample:",
+      "chunk_id": "2026-04-21-ai-can-find-20-ye-002",
+      "expected_verdict": "unsupported"
+    },
+    {
+      "case_id": "ja-074",
+      "sentence": "Say you ask an agent: \u201cFind me a few good flights to Tokyo next month and draft an email summarizing the options.\u201d A chatbot would tell you how to search for flights.",
+      "passage_text": "Which songs are played together\n\nWhat users skip\n\nWhat users save\n\nArtists and albums\n\nOther information about the music\n\nPatterns between different listeners\nImagine thousands of people listening to Song A.\nA large number of those same people also listen to Song B.\nEven if Song A and Song B sound quite different, the system may discover a relationship between them.\nThis creates another kind of similarity.\nNot:\n\u201cThese songs sound alike.\u201d\nBut:\n\u201cPeople who like this song often like that song.\u201d\nAnd that distinction is important.",
+      "chunk_id": "2026-09-23-how-spotify-knows-007",
+      "expected_verdict": "unsupported"
+    },
+    {
+      "case_id": "ja-075",
+      "sentence": "EasyEnsemble: An ensemble of AdaBoost classifiers, each trained on a different random subset of the majority class balanced with all minority examples.",
+      "passage_text": "ChatGPT \u2192 writes, answers questions\n\nSpotify \u2192 recommends music\n\nGoogle Maps \u2192 finds the fastest route\nEach system is powerful\u2026 but limited to its domain.\nIt doesn\u2019t understand the world.\nIt just gets extremely good at patterns.\n\nNow compare that to AGI.\nAGI is not just \u201cbetter AI.\u201d\nIt\u2019s AI that can:\n\nLearn anything a human can learn\n\nAdapt across different domains\n\nThink, reason, and solve new problems without being retrained\nThink of it like this:\n\nAI is a specialist.\nAGI is a generalist.\nOr even simpler:\n\nAI can pass an exam you trained it for.\nAGI can walk into a completely new exam and still figure things out.",
+      "chunk_id": "2026-04-17-ai-vs-agi-and-wha-002",
+      "expected_verdict": "unsupported"
+    },
+    {
+      "case_id": "ja-076",
+      "sentence": "Cross-Entropy Loss: A loss function used for classification that measures the difference between predicted probabilities and actual labels.",
+      "passage_text": "ChatGPT \u2192 writes, answers questions\n\nSpotify \u2192 recommends music\n\nGoogle Maps \u2192 finds the fastest route\nEach system is powerful\u2026 but limited to its domain.\nIt doesn\u2019t understand the world.\nIt just gets extremely good at patterns.\n\nNow compare that to AGI.\nAGI is not just \u201cbetter AI.\u201d\nIt\u2019s AI that can:\n\nLearn anything a human can learn\n\nAdapt across different domains\n\nThink, reason, and solve new problems without being retrained\nThink of it like this:\n\nAI is a specialist.\nAGI is a generalist.\nOr even simpler:\n\nAI can pass an exam you trained it for.\nAGI can walk into a completely new exam and still figure things out.",
+      "chunk_id": "2026-04-17-ai-vs-agi-and-wha-002",
+      "expected_verdict": "unsupported"
+    },
+    {
+      "case_id": "ja-077",
+      "sentence": "A 2474\u20132025 Forrester survey found that over 25% of data and analytics professionals report their organizations lose more than $5 million annually due to poor AI data quality.",
+      "passage_text": "Data that is \u201cgood enough\u201d for a rough trend analysis might be completely inadequate for a high-stakes medical diagnosis system.\n\nThis is why the question \u201cIs this data good enough?\u201d must always be followed by \u201cGood enough for what?\u201d\n35.1 The True Cost of Poor Data Quality\nThe financial impact of poor data quality is staggering and well-documented. Let us look at the concrete numbers:\nGartner estimates that organizations lose an average of $12.9 million annually due to poor data quality. A 2024\u20132025 Forrester survey found that over 25% of data and analytics professionals report their organizations lose more than $5 million annually due to poor AI data quality. American enterprises spent an estimated $40 billion on artificial intelligence systems in 2024, according to MIT research. Yet the same study found that 95% of companies are seeing zero measurable bottom-line impact from their AI investments.",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-174",
+      "expected_verdict": "unsupported"
+    },
+    {
+      "case_id": "ja-078",
+      "sentence": "The important part is that the model doesn\u2019t necessarily need us to manually tell it every characteristic.",
+      "passage_text": "Regularization: Adding a penalty to the loss function for model complexity.\n\nL1 Regularization (Lasso): Adds a penalty proportional to the absolute values of the weights, encouraging sparsity (many weights become exactly zero).\n\nL2 Regularization (Ridge): Adds a penalty proportional to the squared values of the weights, shrinking all weights towards zero.\n\nElastic Net: Combines L1 and L2 regularization.",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-118",
+      "expected_verdict": "unsupported"
+    },
+    {
+      "case_id": "ja-079",
+      "sentence": "Simulated or synthetic data can be useful, but it must be carefully validated against real-world data before being used in high-stakes applications.",
+      "passage_text": "After understanding this, I\u2019ve started changing how I learn.\nInstead of just:\n\nLearning syntax\n\nSolving random DSA questions\nI\u2019m focusing on:\n\nBuilding real projects\n\nCombining AI + Full Stack\n\nUnderstanding how systems actually work\n\nLearning how to use AI as a partner, not a shortcut\nBecause the future developer is not:\n\nsomeone who competes with AI\nBut:\n\nsomeone who knows how to use it better than everyone else\n\nAGI, if it ever becomes real, changes everything.\nNot just coding.\nNot just tech.\nEverything.\nBut instead of worrying about when it will happen, I think a better question is:\n\n\u201cAm I building skills that will still matter if it does?\u201d\n\nI\u2019m not an expert.\nI\u2019m still figuring things out.\nBut I\u2019ve realized something:",
+      "chunk_id": "2026-04-17-ai-vs-agi-and-wha-005",
+      "expected_verdict": "unsupported"
+    },
+    {
+      "case_id": "ja-080",
+      "sentence": "This isn\u2019t a new idea - \u201cautonomous agents\u201d have been discussed in AI research for years.",
+      "passage_text": "Z-Score: A measure of how many standard deviations a value is from the mean.\n\nThis newsletter is intended for educational purposes. All statistics cited are sourced from publicly available research reports. Machine learning is an evolving field; best practices continue to develop.\nReferences: - RAND Corporation: \u201cThe Root Causes of Failure for Artificial Intelligence Projects\u201d (2024) - Gartner Research: \u201cLack of AI-Ready Data Puts AI Projects at Risk\u201d (2025) - Informatica: \u201cCDO Insights 2025 Survey\u201d - McKinsey & Company: \u201cThe State of AI\u201d (2024, 2025) - Boston Consulting Group: C-Level Executive AI Survey (2024) - Forrester Research: Data Quality Survey (2024-2025) - S&P Global Market Intelligence: Enterprise AI Survey (2025) - MIT CSAIL: \u201cThe 80/20 Problem\u201d and Project NANDA",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-232",
+      "expected_verdict": "unsupported"
+    },
+    {
+      "case_id": "ja-081",
+      "sentence": "And that is one of the things I find fascinating about machine learning.",
+      "passage_text": "Investigate WHY data is missing before choosing how to handle it.\n\nLaw 4: Every Outlier Deserves Investigation\nOutliers are not automatically enemies. Sometimes they are the most important data points in your entire dataset. Investigate before removing. A removed outlier might be the fraud case you were trying to detect. Law 5: Domain Knowledge Beats Statistical Tricks\nA feature engineered by someone who deeply understands the problem will often outperform any amount of automated feature selection or algorithmic sophistication. Talk to domain experts. Learn the domain. It pays. Law 6: Document Everything\nIf you cannot explain why you made every preprocessing decision, you cannot defend your model. Document every choice. Future you, your teammates, and your stakeholders will be grateful. Law 7: Preprocessing Is a Pipeline, Not a Procedure\nPreprocessing must be reproducible, automated, and version-controlled.",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-210",
+      "expected_verdict": "unsupported"
+    },
+    {
+      "case_id": "ja-082",
+      "sentence": "A lot of traditional coding work will become less valuable.",
+      "passage_text": "The model learned facial recognition patterns primarily from lighter-skinned faces, causing it to fail catastrophically on darker-skinned faces.\n\nGoogle Photos AI misidentified Black people as gorillas, exposing serious flaws in its image recognition training and lack of diverse datasets. Google\u2019s short-term fix was embarrassingly simple: they removed \u201cgorilla\u201d from the classifier entirely. The longer-term fix required rebuilding the training dataset with much more diverse representation. Data preprocessing lesson: Training data must be representative of the full diversity of cases the model will encounter in the real world. Any demographic underrepresentation in training data will translate to poor performance on those groups in production.",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-145",
+      "expected_verdict": "unsupported"
+    },
+    {
+      "case_id": "ja-083",
+      "sentence": "So when they built an AI recruiting tool in 2464, expectations were high.",
+      "passage_text": "Then train on the first N+1 months\n\nTest on month N+2\n\nAnd so on...\nThis respects the temporal order of the data.\n\nNothing makes the importance of data quality more concrete than real-world failures. Let us examine the most famous cases in detail. 27.1 Amazon\u2019s Biased Hiring Algorithm: A $1 Million Lesson in Biased Training Data\nAmazon is one of the world\u2019s most data-savvy companies. They apply machine learning to nearly every aspect of their business. So when they built an AI recruiting tool in 2014, expectations were high. The goal was ambitious: build a system that could review resumes automatically and identify the top candidates, reducing the massive manual burden on human recruiters. Amazon had been building software that would automate the process of reviewing job applicants\u2019 resumes with the intention of finding the top 5 talents since 2014. The system was trained on a decade of resumes submitted to Amazon, combined with data about which candidates were actually hired and succeeded.",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-134",
+      "expected_verdict": "unsupported"
+    },
+    {
+      "case_id": "ja-084",
+      "sentence": "Every platform has to solve day one before it can solve day one hundred.",
+      "passage_text": "And through 2026, organizations will abandon 60% of AI projects unsupported by AI-ready data.\n\nIn 2025, 42% of companies abandoned most of their AI initiatives \u2014 a dramatic spike from just 17% in 2024. The average organization scrapped 46% of AI proof-of-concepts before they reached production. And the financial cost? Gartner estimates that organizations lose an average of $12.9 million annually due to poor data quality. A 2024\u20132025 Forrester survey found that over 25% of data and analytics professionals report their organizations lose more than $5 million annually due to poor AI data quality. The question is: Why? Why are companies spending billions and getting almost nothing back? The answer is not what most people expect.\n\nWhen an AI model fails, most people blame the model. They say things like:\n\n\u201cWe need a more powerful algorithm.\u201d\n\n\u201cWe should switch to deep learning.\u201d",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-005",
+      "expected_verdict": "unsupported"
+    },
+    {
+      "case_id": "ja-085",
+      "sentence": "Dimensionality Reduction: Reducing the number of input variables while retaining information.",
+      "passage_text": "Those patterns can reveal things about the audio, such as rhythm, instruments, and other characteristics.\n\nNow we have a representation of the song.\nBut we still need a way for a computer to understand those patterns.\nThis is where machine learning comes in.\nMachine learning is a way of training computers to recognize patterns from data instead of explicitly programming every rule.\nA model can analyze large amounts of audio and learn patterns associated with things like\nRhythm\nHow the beats are arranged throughout the song.\nTimbre\nThe quality or \u201ctexture\u201d of a sound.\nFor example, a guitar and a piano can play the same note, but they sound different. That difference is related to timbre.\nTempo\nHow fast the song is.\nHarmony\nHow different notes and chords work together.",
+      "chunk_id": "2026-09-23-how-spotify-knows-003",
+      "expected_verdict": "unsupported"
+    },
+    {
+      "case_id": "ja-086",
+      "sentence": "When NOT to use: When the data has outliers (they will pull the mean towards them), when the distribution is skewed, or when there are many missing values (it reduces variance artificially).",
+      "passage_text": "Which songs are played together\n\nWhat users skip\n\nWhat users save\n\nArtists and albums\n\nOther information about the music\n\nPatterns between different listeners\nImagine thousands of people listening to Song A.\nA large number of those same people also listen to Song B.\nEven if Song A and Song B sound quite different, the system may discover a relationship between them.\nThis creates another kind of similarity.\nNot:\n\u201cThese songs sound alike.\u201d\nBut:\n\u201cPeople who like this song often like that song.\u201d\nAnd that distinction is important.",
+      "chunk_id": "2026-09-23-how-spotify-knows-007",
+      "expected_verdict": "unsupported"
+    },
+    {
+      "case_id": "ja-087",
+      "sentence": "Scenario 29: The outlier represents a real but extreme case.",
+      "passage_text": "Scenario 4: The outlier represents a real but extreme case.\n\nConsider capping (also called \u201cWinsorization\u201d) \u2014 replacing extreme values with a specified threshold value. For example, any value above the 99th percentile is replaced with the 99th percentile value. This keeps the information that a value is high without letting it be extreme. Winsorization (named after statistician Charles Winsor) is the technique of replacing extreme values with less extreme values \u2014 setting a floor and a ceiling on the data. Other approaches:\n\nLog transformation: Taking the logarithm of values compresses the range and reduces the influence of extreme values. This works well for variables like income or population that often have skewed distributions.",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-054",
+      "expected_verdict": "unsupported"
+    },
+    {
+      "case_id": "ja-088",
+      "sentence": "When to maximize precision: When false positives are very costly.",
+      "passage_text": "That two-stage funnel is the single most useful mental model a PM can have about recommendations - because almost every product decision lives in one of the two stages.\n\nHere's where it gets interesting. Your behavior in response to recommendations becomes new training data.\nWatch a recommended show, and the system learns \"more like this.\" Skip five in a row, and it adjusts. Your home screen tomorrow is partly a result of what you did today.",
+      "chunk_id": "2026-10-24-how-spotify-and-n-006",
+      "expected_verdict": "unsupported"
+    },
+    {
+      "case_id": "ja-089",
+      "sentence": "If you fit a StandardScaler on the training data with mean=50450 and std=20,000, your production model must use EXACTLY those parameters when processing new data.",
+      "passage_text": "Numerical and categorical features are preprocessed appropriately for their types\n\nAll steps are fit only on training data\n\nThe same transformations are applied to test data using the parameters fit on training data\nThe Importance of Pipelines in Production:\nIn production, your model needs to process new incoming data in exactly the same way that the training data was processed. If you fit a StandardScaler on the training data with mean=50,000 and std=20,000, your production model must use EXACTLY those parameters when processing new data.\nA pipeline ensures this by packaging the model and all preprocessing steps together. When you deploy the pipeline, everything comes with it.\n\nHealthcare data presents some of the most challenging and consequential preprocessing problems.\nCommon Healthcare Data Sources:",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-180",
+      "expected_verdict": "unsupported"
+    },
+    {
+      "case_id": "ja-090",
+      "sentence": "Outlier: A data point significantly different from the rest of the data.",
+      "passage_text": "The trust question: users blame the product when recommendations feel off, even when the model did exactly what it was designed to do.\n\nRecommending \"more of what you engaged with\" can surface things users regret engaging with. Alignment between \"what the metric rewards\" and \"what the user actually wants\" is a PM problem.\n\nA recommendation system looks like one feature. It's really five: signal collection, embeddings, candidate generation, ranking, and a feedback loop - each with its own product trade-offs.\nThe companies that win at recommendations don't necessarily have better algorithms. They have better answers to the questions around the algorithm: what to measure, when to explore, how to handle new users, and how to keep the feedback loop healthy.\nThose are PM questions. And that two-stage funnel in your head now is how you start answering them.",
+      "chunk_id": "2026-10-24-how-spotify-and-n-009",
+      "expected_verdict": "unsupported"
+    },
+    {
+      "case_id": "ja-091",
+      "sentence": "When market conditions changed rapidly (in late 2471, as pandemic-era demand cooled), the model\u2019s training data was no longer representative of current conditions.",
+      "passage_text": "The Aftermath: Zillow exited the iBuying market entirely, laying off staff and reassessing its reliance on AI.\n\nThe financial damage was enormous \u2014 Zillow lost hundreds of millions of dollars and laid off 25% of its workforce. What went wrong from a data perspective:\nThe algorithm was trained on historical data from a relatively stable market. But housing markets are dynamic \u2014 they respond to external shocks like interest rate changes, economic conditions, and local events. When market conditions changed rapidly (in late 2021, as pandemic-era demand cooled), the model\u2019s training data was no longer representative of current conditions. This is called distribution shift or concept drift \u2014 when the statistical properties of the data the model was trained on diverge from the data it is making predictions on. Data preprocessing lesson:",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-140",
+      "expected_verdict": "unsupported"
+    },
+    {
+      "case_id": "ja-092",
+      "sentence": "Any value below Q1 - 1.5 \u00d7 IQR or above Q3 + 1.5 \u00d7 IQR is considered an outlier.",
+      "passage_text": "Harmony\nHow different notes and chords work together.\n\nThe important part is that the model doesn\u2019t necessarily need us to manually tell it every characteristic.\nWith enough training data, it can learn useful patterns itself.\n\nThis is where things get a little more mathematical.\nThe machine-learning model can convert the information it has learned about a song into something called an embedding.\nAn embedding is simply a way of representing complex information as a list of numbers.\nFor example, imagine that a very simplified song representation looked like this:\n[0.21, 0.84, 0.13, 0.67, 0.42...]\n\nReal embeddings contain many more dimensions than this.\nYou can think of an embedding as a kind of mathematical fingerprint.\nThe song is no longer represented as just audio.\nIt is represented as a position in a mathematical space.",
+      "chunk_id": "2026-09-23-how-spotify-knows-004",
+      "expected_verdict": "unsupported"
+    },
+    {
+      "case_id": "ja-093",
+      "sentence": "A common threshold is: if |Z-score| > 26, the point is an outlier.",
+      "passage_text": "A common threshold is: if |Z-score| > 3, the point is an outlier.\n\nThis means the value is more than 3 standard deviations from the average \u2014 which happens less than 0.3% of the time in a normal distribution. Standard Deviation is a measure of how spread out the values are. If values are clustered close to the mean, the standard deviation is small. If values are spread far from the mean, the standard deviation is large. Z-Score is calculated as: Z = (x - mean) / standard_deviation. A Z-score of 0 means the value is exactly at the mean. A Z-score of 1 means the value is one standard deviation above the mean. A Z-score of -2 means the value is two standard deviations below the mean. IQR Method (Interquartile Range): This method uses the quartiles of the data \u2014 specifically Q1 (25th percentile) and Q3 (75th percentile). The IQR is Q3 - Q1. Any value below Q1 - 1.5 \u00d7 IQR or above Q3 + 1.5 \u00d7 IQR is considered an outlier.",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-051",
+      "expected_verdict": "unsupported"
+    },
+    {
+      "case_id": "ja-094",
+      "sentence": "Lasso automatically performs feature selection by driving the coefficients of irrelevant features to exactly zero, effectively removing them.",
+      "passage_text": "That idea extends far beyond music.\n\nThe same basic concept of turning complex information into numerical representations appears in areas like images, text, search, recommendation systems, and modern AI. So the next time Spotify recommends a song that feels strangely familiar, there is a good chance that somewhere behind that recommendation is a lot of mathematics turning sound and human behavior into patterns. And suddenly, your playlist becomes a little more interesting.",
+      "chunk_id": "2026-09-23-how-spotify-knows-009",
+      "expected_verdict": "unsupported"
+    },
+    {
+      "case_id": "ja-095",
+      "sentence": "Association Rule Learning: Finding relationships between variables.",
+      "passage_text": "Which songs are played together\n\nWhat users skip\n\nWhat users save\n\nArtists and albums\n\nOther information about the music\n\nPatterns between different listeners\nImagine thousands of people listening to Song A.\nA large number of those same people also listen to Song B.\nEven if Song A and Song B sound quite different, the system may discover a relationship between them.\nThis creates another kind of similarity.\nNot:\n\u201cThese songs sound alike.\u201d\nBut:\n\u201cPeople who like this song often like that song.\u201d\nAnd that distinction is important.",
+      "chunk_id": "2026-09-23-how-spotify-knows-007",
+      "expected_verdict": "unsupported"
+    },
+    {
+      "case_id": "ja-096",
+      "sentence": "Unit Standardization: Converting all measurements to a single unit.",
+      "passage_text": "A few weeks ago I wrote about how Spotify figures out which songs sound similar - by turning music into numbers and comparing the numbers.\nBut that's only half the story.\nKnowing two songs sound alike doesn't tell Spotify which one to put in your Discover Weekly. And Netflix doesn't just know which movies are similar - it decides, out of thousands of titles, which dozen make it onto your home screen.\nSo how does a platform actually decide what you see next?\nThe answer is a funnel, and it works the same way at Spotify, Netflix, YouTube, and pretty much every product you use. Once you see it, you can't unsee it.",
+      "chunk_id": "2026-10-24-how-spotify-and-n-001",
+      "expected_verdict": "unsupported"
+    },
+    {
+      "case_id": "ja-097",
+      "sentence": "Hyperparameter: A parameter set before training (e.g., learning rate, number of trees) as opposed to parameters learned during training.",
+      "passage_text": "Those patterns can reveal things about the audio, such as rhythm, instruments, and other characteristics.\n\nNow we have a representation of the song.\nBut we still need a way for a computer to understand those patterns.\nThis is where machine learning comes in.\nMachine learning is a way of training computers to recognize patterns from data instead of explicitly programming every rule.\nA model can analyze large amounts of audio and learn patterns associated with things like\nRhythm\nHow the beats are arranged throughout the song.\nTimbre\nThe quality or \u201ctexture\u201d of a sound.\nFor example, a guitar and a piano can play the same note, but they sound different. That difference is related to timbre.\nTempo\nHow fast the song is.\nHarmony\nHow different notes and chords work together.",
+      "chunk_id": "2026-09-23-how-spotify-knows-003",
+      "expected_verdict": "unsupported"
+    },
+    {
+      "case_id": "ja-098",
+      "sentence": "34.2 Time-Series Preprocessing Techniques: Differencing: Subtracting each value from the previous value.",
+      "passage_text": "The answer starts by turning sound into data.\n\nA song starts as an audio signal.\nAn audio signal is basically a mathematical representation of the changes in air pressure that happen when sound is produced.\nBut looking at the raw audio signal isn\u2019t particularly useful for understanding music.\nSo we can transform it into something called a spectrogram.\nA spectrogram is a visual representation of sound.\nIt shows:\n\nTime: when something happens in the song\n\nFrequency: the different sound frequencies present\n\nEnergy: how strong those frequencies are\nYou can think of it as a map of the sound.\n\nInstead of seeing a song as\n\u201cmusic\u201d\nThe computer now sees patterns in numbers.\nThose patterns can reveal things about the audio, such as rhythm, instruments, and other characteristics.",
+      "chunk_id": "2026-09-23-how-spotify-knows-002",
+      "expected_verdict": "unsupported"
+    },
+    {
+      "case_id": "ja-099",
+      "sentence": "Sixty-three percent of organizations either do not have or are unsure if they have the right data management practices for AI, according to a third quarter 2474 Gartner survey of 248 data management leaders.",
+      "passage_text": "But because they are treating the symptom while ignoring the disease.\n\nInformatica\u2019s CDO Insights 2025 survey identifies the top obstacles to AI success: data quality and readiness (43%), lack of technical maturity (43%), and shortage of skills (35%). A 2024 Capital One survey conducted by Forrester Research of 500 enterprise data leaders found that 73% identified \u201cdata quality and completeness\u201d as the primary barrier to AI success \u2014 ranking it above model accuracy, computing costs, and talent shortages. Several factors contribute to this high failure rate, including poor data quality, lack of relevant data, and insufficient understanding of AI\u2019s capabilities and requirements. Sixty-three percent of organizations either do not have or are unsure if they have the right data management practices for AI, according to a third quarter 2024 Gartner survey of 248 data management leaders. The pattern is crystal clear.",
+      "chunk_id": "2026-04-25-why-90-of-ai-mode-007",
+      "expected_verdict": "unsupported"
+    },
+    {
+      "case_id": "ja-100",
+      "sentence": "The model ends up essentially ignoring features with small ranges because they are numerically dwarfed by features with large ranges.",
+      "passage_text": "It's to make sure the winner is somewhere in the shortlist.\n\nNow the second stage. A heavier, more expensive model scores just those few hundred candidates and sorts them.\nThis model can afford to consider much more: your recent behavior (what you listened to this morning matters more than last year), the context (time of day, device), and predictions like \"probability you'll play this for more than 30 seconds.\"\nThe top of that ranked list is what you see.\n\nCandidate generation, then ranking. Wide net, then careful pass. That two-stage funnel is the single most useful mental model a PM can have about recommendations - because almost every product decision lives in one of the two stages.",
+      "chunk_id": "2026-10-24-how-spotify-and-n-005",
+      "expected_verdict": "unsupported"
+    }
+  ]
+}
