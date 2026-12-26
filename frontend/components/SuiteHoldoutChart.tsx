@@ -1,22 +1,25 @@
 import type { DecisionRecord } from "@/lib/types";
-import { formatDate } from "@/lib/format";
 
 export function SuiteHoldoutChart({ decisions }: { decisions: DecisionRecord[] }) {
   const ordered = [...decisions].reverse();
   if (ordered.length === 0) {
     return (
-      <div className="border border-[#d4d4ce] bg-[#f7f7f5] p-5 text-sm text-[#525250]">
-        No decision points recorded yet.
-      </div>
+      <section className="ui-card p-6">
+        <h2 className="text-base font-semibold text-ink">Suite size against holdout MRR</h2>
+        <p className="mt-2 text-sm text-muted">
+          No decision points recorded yet. A growing gap between the two lines is the overfitting
+          alarm.
+        </p>
+      </section>
     );
   }
 
   const width = 760;
-  const height = 220;
-  const padL = 48;
-  const padR = 48;
-  const padT = 22;
-  const padB = 34;
+  const height = 140;
+  const padL = 44;
+  const padR = 20;
+  const padT = 14;
+  const padB = 26;
   const innerW = width - padL - padR;
   const innerH = height - padT - padB;
 
@@ -27,89 +30,134 @@ export function SuiteHoldoutChart({ decisions }: { decisions: DecisionRecord[] }
   const yHold = (v: number) => padT + innerH - Math.min(1, Math.max(0, v)) * innerH;
 
   const suitePoints = ordered.map((d, i) => `${xFor(i)},${ySuite(d.suite_size)}`).join(" ");
-  const holdPoints = ordered
-    .filter((d) => d.holdout_mrr !== null)
-    .map((d, i) => `${xFor(i)},${yHold(d.holdout_mrr ?? 0)}`)
-    .join(" ");
+  const suiteArea = `${xFor(0)},${padT + innerH} ${suitePoints} ${xFor(ordered.length - 1)},${padT + innerH}`;
+
+  // Group contiguous holdout MRR points; show gaps as dashed bridges without fabricating zeros.
+  const validHold = ordered
+    .map((d, i) => ({ x: xFor(i), y: d.holdout_mrr !== null ? yHold(d.holdout_mrr) : null, v: d.holdout_mrr }))
+    .filter((pt): pt is { x: number; y: number; v: number } => pt.y !== null && pt.v !== null);
+  const holdPoints = validHold.map((pt) => `${pt.x},${pt.y}`).join(" ");
+  const hasGaps = validHold.length < ordered.length;
 
   return (
-    <figure className="border border-[#d4d4ce] bg-white p-4">
-      <figcaption className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-        <span className="font-semibold text-[#111111]">
-          Suite size against holdout MRR
-        </span>
-        <span className="text-[#525250]">
-          solid: suite size (left) &middot; dashed: holdout MRR (right, 0 to 1)
-        </span>
-      </figcaption>
-      <svg
-        viewBox={`0 0 ${width} ${height}`}
-        className="w-full"
-        role="img"
-        aria-label="Chart showing regression suite size as a solid line and holdout MRR as a dashed line"
-      >
-        <line x1={padL} y1={padT + innerH} x2={padL + innerW} y2={padT + innerH} stroke="#111111" strokeWidth="1" />
-        <line x1={padL} y1={padT} x2={padL} y2={padT + innerH} stroke="#d4d4ce" strokeWidth="1" />
-        <line x1={padL + innerW} y1={padT} x2={padL + innerW} y2={padT + innerH} stroke="#d4d4ce" strokeWidth="1" />
+    <section className="ui-card space-y-6 p-5 sm:p-6">
+      <div className="space-y-1">
+        <h2 className="text-base font-semibold text-ink">Suite size against holdout MRR</h2>
+        <p className="text-xs text-muted">
+          The two checks share the same horizontal step numbers from oldest to newest.
+        </p>
+      </div>
 
-        <text x={padL - 8} y={padT + 4} textAnchor="end" fontSize="11" fill="#525250">
-          {Math.round(maxSuite)}
-        </text>
-        <text x={padL - 8} y={padT + innerH} textAnchor="end" fontSize="11" fill="#525250">
-          0
-        </text>
-        <text x={padL + innerW + 8} y={padT + 4} textAnchor="start" fontSize="11" fill="#525250">
-          1.00
-        </text>
-        <text x={padL + innerW + 8} y={padT + innerH} textAnchor="start" fontSize="11" fill="#525250">
-          0.00
-        </text>
+      <div>
+        <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-faint">
+          Questions it has been checked against
+        </p>
+        <svg
+          viewBox={`0 0 ${width} ${height}`}
+          className="w-full"
+          role="img"
+          aria-label="Chart showing regression suite size across each loop decision"
+        >
+          <line x1={padL} y1={padT} x2={width - padR} y2={padT} stroke="var(--color-line)" strokeWidth="1" />
+          <line x1={padL} y1={padT + innerH / 2} x2={width - padR} y2={padT + innerH / 2} stroke="var(--color-line)" strokeWidth="1" />
+          <line x1={padL} y1={padT + innerH} x2={width - padR} y2={padT + innerH} stroke="var(--color-line)" strokeWidth="1" />
 
-        {ordered.length > 1 ? (
-          <polyline fill="none" stroke="#111111" strokeWidth="2.2" points={suitePoints} />
-        ) : null}
-        {ordered.map((d, i) => (
-          <circle key={`s-${d.decision_id}`} cx={xFor(i)} cy={ySuite(d.suite_size)} r="3.5" fill="#111111" />
-        ))}
-
-        {holdPoints ? (
-          <polyline
-            fill="none"
-            stroke="#525250"
-            strokeWidth="2"
-            strokeDasharray="6 4"
-            points={holdPoints}
-          />
-        ) : null}
-        {ordered.map((d, i) =>
-          d.holdout_mrr !== null ? (
-            <rect
-              key={`h-${d.decision_id}`}
-              x={xFor(i) - 3}
-              y={yHold(d.holdout_mrr) - 3}
-              width="6"
-              height="6"
-              fill="#525250"
-            />
-          ) : null
-        )}
-
-        {ordered.map((d, i) => (
-          <text
-            key={`x-${d.decision_id}`}
-            x={xFor(i)}
-            y={height - 10}
-            textAnchor="middle"
-            fontSize="10"
-            fill="#525250"
-          >
-            {formatDate(d.created_at)}
+          <text x={padL - 10} y={padT + 4} textAnchor="end" fontSize="11" fill="var(--color-faint)">
+            {Math.round(maxSuite)}
           </text>
-        ))}
-      </svg>
-      <p className="mt-2 text-xs italic text-[#525250]">
-        A widening gap where suite size grows while holdout MRR falls is the overfitting alarm.
+          <text x={padL - 10} y={padT + innerH + 4} textAnchor="end" fontSize="11" fill="var(--color-faint)">
+            0
+          </text>
+
+          {ordered.length > 1 ? (
+            <>
+              <polygon points={suiteArea} fill="var(--color-accent)" fillOpacity="0.08" />
+              <polyline fill="none" stroke="var(--color-accent)" strokeWidth="2" points={suitePoints} />
+            </>
+          ) : null}
+
+          {ordered.map((d, i) => (
+            <circle
+              key={`s-${d.decision_id}`}
+              cx={xFor(i)}
+              cy={ySuite(d.suite_size)}
+              r="3.5"
+              fill="var(--color-accent)"
+            />
+          ))}
+
+          {ordered.map((d, i) => (
+            <text
+              key={`xs-${d.decision_id}`}
+              x={xFor(i)}
+              y={height - 6}
+              textAnchor="middle"
+              fontSize="11"
+              fill="var(--color-faint)"
+            >
+              #{i + 1}
+            </text>
+          ))}
+        </svg>
+      </div>
+
+      <div>
+        <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-faint">
+          Score on questions it never saw
+        </p>
+        <svg
+          viewBox={`0 0 ${width} ${height}`}
+          className="w-full"
+          role="img"
+          aria-label="Chart showing holdout MRR score across each loop decision"
+        >
+          <line x1={padL} y1={padT} x2={width - padR} y2={padT} stroke="var(--color-line)" strokeWidth="1" />
+          <line x1={padL} y1={padT + innerH / 2} x2={width - padR} y2={padT + innerH / 2} stroke="var(--color-line)" strokeWidth="1" />
+          <line x1={padL} y1={padT + innerH} x2={width - padR} y2={padT + innerH} stroke="var(--color-line)" strokeWidth="1" />
+
+          <text x={padL - 10} y={padT + 4} textAnchor="end" fontSize="11" fill="var(--color-faint)">
+            1.00
+          </text>
+          <text x={padL - 10} y={padT + innerH / 2 + 4} textAnchor="end" fontSize="11" fill="var(--color-faint)">
+            0.50
+          </text>
+          <text x={padL - 10} y={padT + innerH + 4} textAnchor="end" fontSize="11" fill="var(--color-faint)">
+            0.00
+          </text>
+
+          {validHold.length > 1 ? (
+            <polyline
+              fill="none"
+              stroke="var(--color-good)"
+              strokeWidth="2"
+              strokeDasharray={hasGaps ? "5 4" : undefined}
+              points={holdPoints}
+            />
+          ) : null}
+
+          {validHold.map((pt, i) => (
+            <circle key={`h-${i}`} cx={pt.x} cy={pt.y} r="3.5" fill="var(--color-good)" />
+          ))}
+
+          {ordered.map((d, i) => (
+            <text
+              key={`xh-${d.decision_id}`}
+              x={xFor(i)}
+              y={height - 6}
+              textAnchor="middle"
+              fontSize="11"
+              fill="var(--color-faint)"
+            >
+              #{i + 1}
+            </text>
+          ))}
+        </svg>
+      </div>
+
+      <p className="text-xs text-muted">
+        If the top line climbs while the bottom line falls, that widening gap is the overfitting
+        alarm.
       </p>
-    </figure>
+    </section>
   );
 }

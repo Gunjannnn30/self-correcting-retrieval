@@ -1,4 +1,9 @@
+import type { Metadata } from "next";
 import { TraceView } from "@/components/TraceView";
+
+export const metadata: Metadata = {
+  title: "Trace",
+};
 
 export default async function TracePage({
   params,

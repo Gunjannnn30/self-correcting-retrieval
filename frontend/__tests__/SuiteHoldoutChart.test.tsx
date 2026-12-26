@@ -32,9 +32,9 @@ const sampleDecisions: DecisionRecord[] = [
 ];
 
 describe("SuiteHoldoutChart", () => {
-  it("renders accessible SVG chart with overfitting explanation", () => {
+  it("renders accessible SVG charts with overfitting explanation", () => {
     render(<SuiteHoldoutChart decisions={sampleDecisions} />);
-    expect(screen.getByRole("img")).toBeInTheDocument();
+    expect(screen.getAllByRole("img")).toHaveLength(2);
     expect(screen.getByText(/Suite size against holdout MRR/i)).toBeInTheDocument();
     expect(screen.getByText(/overfitting alarm/i)).toBeInTheDocument();
   });
