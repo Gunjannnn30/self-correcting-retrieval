@@ -1,6 +1,11 @@
 import Link from "next/link";
+import {
+  formatLatency,
+  shortVerdict,
+  verdictTextClass,
+  verdictToneClass,
+} from "@/lib/format";
 import type { QueryResponse } from "@/lib/types";
-import { formatLatency } from "@/lib/format";
 
 interface AnswerCardProps {
   result: QueryResponse;
@@ -18,49 +23,65 @@ export function AnswerCard({
   failureRecorded,
 }: AnswerCardProps) {
   const winningPassage = result.passages[0];
+  const pillText = shortVerdict(result.verdict_summary);
+  const pillTone =
+    result.status === "accepted"
+      ? "accepted"
+      : result.status === "partial"
+        ? "partial"
+        : result.status === "refused" || result.status === "error"
+          ? "refused"
+          : "neutral";
 
   return (
-    <section aria-label="Answer" className="border border-[#111111] bg-white p-5">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#d4d4ce] pb-3">
-        <h2 className="text-base font-semibold text-[#111111]">Answer</h2>
-        <span className="border border-[#111111] bg-[#f7f7f5] px-2.5 py-0.5 text-xs font-medium text-[#111111]">
-          {result.verdict_summary}
+    <section aria-label="The answer" className="ui-card p-5 sm:p-6">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-faint">
+          The answer
+        </p>
+        <span
+          title={result.verdict_summary}
+          className={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium ${verdictToneClass(pillTone)}`}
+        >
+          {pillText}
         </span>
       </div>
 
       {result.message ? (
-        <p className="mb-4 border-l-2 border-[#111111] bg-[#f7f7f5] px-3 py-2 text-sm text-[#111111]">
+        <p className="mb-5 rounded-r-lg border-l-2 border-accent bg-surface-2 px-4 py-3 text-sm text-ink">
           {result.message}
         </p>
       ) : null}
 
       {result.answer_sentences.length > 0 ? (
-        <ol className="space-y-3">
+        <ol className="space-y-4">
           {result.answer_sentences.map((claim, idx) => (
-            <li
-              key={`${idx}-${claim.sentence.slice(0, 12)}`}
-              className="flex flex-col gap-2 border-b border-[#e5e5e0] pb-3 last:border-b-0 sm:flex-row sm:items-start sm:justify-between"
-            >
-              <p className="text-sm text-[#111111] sm:pr-4">{claim.sentence}</p>
-              <div className="flex shrink-0 items-center gap-2 text-xs">
-                {claim.cited_passage_numbers.map((num) => (
-                  <button
-                    key={num}
-                    type="button"
-                    onClick={() =>
-                      onHighlightPassage(highlightedPassage === num ? null : num)
-                    }
-                    aria-label={`Highlight passage ${num}`}
-                    className={`border px-2 py-0.5 font-semibold ${
-                      highlightedPassage === num
-                        ? "border-[#111111] bg-[#111111] text-white"
-                        : "border-[#111111] bg-white text-[#111111] hover:bg-[#f7f7f5]"
-                    }`}
-                  >
-                    {num}
-                  </button>
-                ))}
-                <span className="text-[#525250]">{claim.verdict.replace("_", " ")}</span>
+            <li key={`${idx}-${claim.sentence.slice(0, 12)}`} className="space-y-2">
+              <p className="max-w-[68ch] font-serif-display text-[19px] leading-[1.5] text-ink sm:text-[20px]">
+                {claim.sentence}
+              </p>
+              <div className="flex flex-wrap items-center gap-2 text-xs">
+                {claim.cited_passage_numbers.map((num) => {
+                  const active = highlightedPassage === num;
+                  return (
+                    <button
+                      key={num}
+                      type="button"
+                      onClick={() => onHighlightPassage(active ? null : num)}
+                      aria-label={`Highlight passage ${num}`}
+                      className={`inline-flex h-[22px] min-w-[22px] items-center justify-center rounded-full border px-1.5 text-[11px] font-semibold tabular-nums ${
+                        active
+                          ? "border-accent bg-accent text-surface"
+                          : "border-line bg-surface-2 text-muted hover:border-line-strong hover:text-ink"
+                      }`}
+                    >
+                      {num}
+                    </button>
+                  );
+                })}
+                <span className={`text-xs font-medium ${verdictTextClass(claim.verdict)}`}>
+                  {claim.verdict.replace(/_/g, " ")}
+                </span>
               </div>
             </li>
           ))}
@@ -68,50 +89,44 @@ export function AnswerCard({
       ) : null}
 
       {result.dropped_sentences.length > 0 ? (
-        <div className="mt-4 border-t border-[#d4d4ce] pt-3">
-          <p className="text-xs font-semibold text-[#525250]">
-            {result.dropped_sentences.length} unsupported sentence(s) hidden before display.
-          </p>
-        </div>
-      ) : null}
-
-      {winningPassage ? (
-        <p className="mt-4 text-xs italic text-[#525250]">
-          Passage {winningPassage.passage_number} wins: ranked first from &ldquo;
-          {winningPassage.heading}&rdquo; ({formatLatency(result.retrieval_latency_ms)} retrieval,{" "}
-          {formatLatency(result.total_latency_ms)} total).
+        <p className="mt-5 text-xs text-faint">
+          I removed {result.dropped_sentences.length}{" "}
+          {result.dropped_sentences.length === 1 ? "line" : "lines"} that the passages did not back up.
         </p>
       ) : null}
 
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#d4d4ce] pt-4 text-sm">
-        <div className="flex flex-wrap items-center gap-4">
+      {winningPassage ? (
+        <p className="mt-4 text-xs italic tabular-nums text-faint">
+          Passage {winningPassage.passage_number} came first. It is from &ldquo;
+          {winningPassage.heading}&rdquo;. Found in {formatLatency(result.retrieval_latency_ms)},
+          whole answer in {formatLatency(result.total_latency_ms)}.
+        </p>
+      ) : null}
+
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4 text-sm">
+        <div className="flex flex-wrap items-center gap-5">
           <Link
             href={`/explain/${encodeURIComponent(result.trace_id)}`}
-            className="font-semibold text-[#111111] underline underline-offset-4"
+            className="font-medium text-accent hover:underline hover:underline-offset-4"
           >
             Why this answer
           </Link>
           <Link
             href={`/trace/${encodeURIComponent(result.trace_id)}`}
-            className="text-[#525250] underline underline-offset-4 hover:text-[#111111]"
+            className="text-xs text-muted hover:text-ink"
           >
-            Trace {result.trace_id}
+            Full trace <span className="font-mono text-faint">{result.trace_id}</span>
           </Link>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <button
-            type="button"
-            onClick={onRecordFailure}
-            disabled={failureRecorded}
-            className="border border-[#111111] bg-white px-3 py-1.5 text-xs font-medium text-[#111111] hover:bg-[#f7f7f5] disabled:opacity-60"
-          >
-            {failureRecorded ? "Recorded in suite" : "Record this as a failure"}
-          </button>
-          <span className="text-xs text-[#525250]">
-            strategy: {result.strategy_name} v{result.strategy_version}
-          </span>
-        </div>
+        <button
+          type="button"
+          onClick={onRecordFailure}
+          disabled={failureRecorded}
+          className="rounded-lg border border-line bg-transparent px-3 py-1.5 text-xs font-medium text-muted hover:border-bad/50 hover:text-bad disabled:cursor-not-allowed disabled:border-line disabled:text-faint"
+        >
+          {failureRecorded ? "Saved. It goes into the test set." : "Save this as a bad answer"}
+        </button>
       </div>
     </section>
   );

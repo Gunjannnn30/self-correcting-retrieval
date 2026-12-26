@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
+import { shortVerdict, verdictTextClass, verdictToneClass } from "@/lib/format";
 import type { TraceRecord } from "@/lib/types";
 import { Nav } from "./Nav";
 import { StateCard } from "./StateCard";
@@ -21,12 +22,18 @@ export function ExplainView({ traceId }: { traceId: string }) {
   if (error) {
     return (
       <div>
-        <Nav title="Why this answer" />
+        <Nav title="Ask the notes" />
         <StateCard
-          label="Failure"
-          heading="Trace unavailable"
-          body={`${error}. Return to search and ask again.`}
-        />
+          tone="error"
+          label="Error"
+          heading="Could not load this explanation."
+          body="That reference could not be found. Go back to Ask and run a question."
+        >
+          <details className="text-xs text-faint">
+            <summary className="cursor-pointer hover:text-muted">What went wrong</summary>
+            <p className="mt-2 font-mono text-muted">{error}</p>
+          </details>
+        </StateCard>
       </div>
     );
   }
@@ -34,8 +41,17 @@ export function ExplainView({ traceId }: { traceId: string }) {
   if (!trace) {
     return (
       <div>
-        <Nav title="Why this answer" />
-        <p className="text-sm text-[#525250]">Loading explanation for trace {traceId}...</p>
+        <Nav title="Ask the notes" />
+        <StateCard
+          heading="Loading the explanation."
+          body={`Checking every line and score saved under ${traceId}.`}
+        >
+          <div className="max-w-md space-y-3" aria-hidden="true">
+            <div className="h-3.5 w-10/12 animate-pulse rounded bg-surface-2" />
+            <div className="h-3.5 w-full animate-pulse rounded bg-surface-2" />
+            <div className="h-3.5 w-2/3 animate-pulse rounded bg-surface-2" />
+          </div>
+        </StateCard>
       </div>
     );
   }
@@ -45,60 +61,84 @@ export function ExplainView({ traceId }: { traceId: string }) {
   const totalCandidates = trace.stages.length || 1;
   const keptClaims = trace.claims.filter((c) => !c.dropped);
   const droppedClaims = trace.claims.filter((c) => c.dropped);
+  const fullyBackedCount = keptClaims.filter((c) => c.verdict === "supported").length;
+  const pct = Math.round(trace.trust_score * 100);
+  const trustLine =
+    pct === 100 && keptClaims.length > 0
+      ? "Every line of the answer is backed by a passage."
+      : `${pct} percent of the lines in this answer are backed by their passages (${fullyBackedCount} of ${trace.claims.length || 0} fully backed).`;
 
   return (
-    <div>
-      <Nav title="Why this answer" />
+    <div className="space-y-8">
+      <Nav title="Ask the notes" />
 
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-2 text-sm">
-        <Link href="/" className="font-medium text-[#111111] underline underline-offset-4">
-          Back to search
-        </Link>
-        <Link
-          href={`/trace/${encodeURIComponent(trace.trace_id)}`}
-          className="text-[#525250] underline underline-offset-4 hover:text-[#111111]"
-        >
-          Open full trace ({trace.trace_id})
-        </Link>
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <section className="max-w-[680px]">
+          <h1 className="font-serif-display text-[32px] leading-[1.1] tracking-[-0.02em] text-ink sm:text-[44px]">
+            Why this answer
+          </h1>
+          <p className="mt-2 text-lg text-muted">&ldquo;{trace.question}&rdquo;</p>
+          <p className="mt-2 text-sm text-faint">
+            The question, the answer, and what happened to every line of it.
+          </p>
+        </section>
+
+        <div className="flex items-center gap-4 text-sm">
+          <Link href="/" className="text-muted hover:text-ink">
+            Back to ask
+          </Link>
+          <Link
+            href={`/trace/${encodeURIComponent(trace.trace_id)}`}
+            className="font-medium text-accent hover:underline hover:underline-offset-4"
+          >
+            Full trace <span className="font-mono text-xs text-faint">{trace.trace_id}</span>
+          </Link>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 gap-8 md:grid-cols-5">
         <div className="space-y-6 md:col-span-3">
-          <section>
-            <h2 className="mb-1 text-xs font-semibold uppercase tracking-wider text-[#525250]">
-              Question
-            </h2>
-            <p className="text-base font-medium text-[#111111]">{trace.question}</p>
-          </section>
-
-          <section className="border-t border-[#d4d4ce] pt-4">
-            <h2 className="mb-1 text-xs font-semibold uppercase tracking-wider text-[#525250]">
-              Verdict
-            </h2>
-            <p className="text-sm font-semibold text-[#111111]">{trace.verdict_summary}</p>
-            <p className="mt-1 text-xs text-[#525250]">
-              Trust score: {(trace.trust_score * 100).toFixed(0)}% of sentences fully supported.
-            </p>
+          <section className="ui-card flex flex-wrap items-center justify-between gap-3 p-5">
+            <p className="text-sm text-ink">{trustLine}</p>
+            <span
+              title={trace.verdict_summary}
+              className={`rounded-full border px-3 py-1 text-xs font-medium ${verdictToneClass(trace.status)}`}
+            >
+              {shortVerdict(trace.verdict_summary)}
+            </span>
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-[#525250]">
-              Sentences checked
+            <h2 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-faint">
+              Every line, checked
             </h2>
             {keptClaims.length === 0 ? (
-              <p className="border border-[#d4d4ce] bg-[#f7f7f5] p-4 text-sm text-[#111111]">
-                No sentence passed the support check.
+              <p className="ui-card p-5 text-sm text-muted">
+                No line passed the passage check.
               </p>
             ) : (
               keptClaims.map((claim, idx) => (
-                <article key={idx} className="border border-[#111111] bg-white p-4">
-                  <p className="text-sm text-[#111111]">{claim.sentence}</p>
-                  <p className="mt-2 text-xs text-[#525250]">
-                    cited: passage {claim.cited_passage_numbers.join(", ")} &middot; verdict:{" "}
-                    <strong className="text-[#111111]">{claim.verdict.replace("_", " ")}</strong>
+                <article key={idx} className="ui-card space-y-3 p-5">
+                  <p className="max-w-[68ch] font-serif-display text-[18px] leading-[1.5] text-ink">
+                    {claim.sentence}
                   </p>
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                    <span className="text-faint">From</span>
+                    {claim.cited_passage_numbers.map((num) => (
+                      <Link
+                        key={num}
+                        href={`/trace/${encodeURIComponent(trace.trace_id)}`}
+                        className="inline-flex h-[22px] items-center rounded-full border border-line bg-surface-2 px-2 text-[11px] font-medium tabular-nums text-muted hover:border-line-strong hover:text-ink"
+                      >
+                        Passage {num}
+                      </Link>
+                    ))}
+                    <span className={`font-medium ${verdictTextClass(claim.verdict)}`}>
+                      {claim.verdict.replace(/_/g, " ")}
+                    </span>
+                  </div>
                   {claim.quoted_span ? (
-                    <blockquote className="mt-2 border-l-2 border-[#d4d4ce] pl-3 text-xs italic text-[#525250]">
+                    <blockquote className="border-l-2 border-line-strong pl-4 font-serif-display text-[15px] italic leading-relaxed text-muted">
                       &ldquo;{claim.quoted_span}&rdquo;
                     </blockquote>
                   ) : null}
@@ -108,73 +148,103 @@ export function ExplainView({ traceId }: { traceId: string }) {
           </section>
 
           {droppedClaims.length > 0 ? (
-            <section className="space-y-2 border-t border-[#d4d4ce] pt-4">
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-[#525250]">
-                Dropped unsupported sentences
-              </h2>
-              {droppedClaims.map((claim, idx) => (
-                <article key={idx} className="border border-[#d4d4ce] bg-[#f7f7f5] p-3 text-xs">
-                  <p className="text-[#111111]">{claim.sentence}</p>
-                  <p className="mt-1 text-[#525250]">Reason: {claim.reason}</p>
-                </article>
-              ))}
-            </section>
+            <details className="ui-card px-5 py-4">
+              <summary className="flex cursor-pointer items-center justify-between gap-2 text-xs text-muted hover:text-ink">
+                <span className="font-semibold uppercase tracking-[0.14em] text-faint">
+                  Lines I removed ({droppedClaims.length})
+                </span>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 16 16"
+                  className="chevron-icon h-4 w-4 shrink-0 text-faint"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                >
+                  <path d="m4 6 4 4 4-4" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </summary>
+              <div className="mt-4 space-y-3 border-t border-line pt-4">
+                {droppedClaims.map((claim, idx) => (
+                  <article key={idx} className="border-l-2 border-bad/50 pl-3 text-xs">
+                    <p className="text-ink">{claim.sentence}</p>
+                    <p className="mt-1 text-muted">{claim.reason}</p>
+                  </article>
+                ))}
+              </div>
+            </details>
           ) : null}
         </div>
 
-        <aside className="space-y-5 md:col-span-2">
+        <aside className="space-y-4 md:col-span-2">
           {winner ? (
-            <section className="border border-[#111111] bg-white p-4">
-              <h2 className="mb-3 border-b border-[#d4d4ce] pb-2 text-sm font-semibold text-[#111111]">
-                Score chain for passage {winner.passage_number}
+            <section className="ui-card p-5">
+              <h2 className="mb-3 border-b border-line pb-3 text-sm font-semibold text-ink">
+                How passage {winner.passage_number} was ranked
               </h2>
-              <dl className="divide-y divide-[#e5e5e0] text-sm">
-                <div className="flex justify-between py-2">
-                  <dt className="text-[#525250]">dense rank (meaning)</dt>
-                  <dd className="font-medium text-[#111111]">
+              <dl className="divide-y divide-line text-sm">
+                <div className="flex justify-between gap-3 py-2.5">
+                  <dt className="text-muted" title="dense rank">
+                    Meaning match
+                  </dt>
+                  <dd className="tabular-nums text-ink">
                     {winner.dense_rank ? `${winner.dense_rank} of ${totalCandidates}` : "not used"}
                   </dd>
                 </div>
-                <div className="flex justify-between py-2">
-                  <dt className="text-[#525250]">sparse rank (exact words)</dt>
-                  <dd className="font-medium text-[#111111]">
+                <div className="flex justify-between gap-3 py-2.5">
+                  <dt className="text-muted" title="sparse rank">
+                    Exact word match
+                  </dt>
+                  <dd className="tabular-nums text-ink">
                     {winner.sparse_rank ? `${winner.sparse_rank} of ${totalCandidates}` : "not found"}
                   </dd>
                 </div>
-                <div className="flex justify-between py-2">
-                  <dt className="text-[#525250]">fused rank (combined lists)</dt>
-                  <dd className="font-medium text-[#111111]">
+                <div className="flex justify-between gap-3 py-2.5">
+                  <dt className="text-muted" title="fused rank">
+                    Combined order
+                  </dt>
+                  <dd className="tabular-nums text-ink">
                     {winner.fused_rank ? `${winner.fused_rank} of ${totalCandidates}` : "not used"}
                   </dd>
                 </div>
-                <div className="flex justify-between py-2">
-                  <dt className="text-[#525250]">rerank score (cross-encoder)</dt>
-                  <dd className="font-medium text-[#111111]">
+                <div className="flex justify-between gap-3 py-2.5">
+                  <dt className="text-muted" title="rerank score">
+                    Re-check score
+                  </dt>
+                  <dd className="tabular-nums text-ink">
                     {winner.rerank_score !== null ? winner.rerank_score.toFixed(2) : "not used"}
                   </dd>
                 </div>
-                <div className="flex justify-between py-2">
-                  <dt className="text-[#525250]">support verdict</dt>
-                  <dd className="font-semibold text-[#111111]">
-                    {keptClaims.length > 0 ? keptClaims[0].verdict.replace("_", " ") : "unsupported"}
+                <div className="flex justify-between gap-3 py-2.5">
+                  <dt className="text-muted" title="support verdict">
+                    Line check
+                  </dt>
+                  <dd
+                    className={`font-medium ${verdictTextClass(
+                      keptClaims.length > 0 ? keptClaims[0].verdict : "unsupported"
+                    )}`}
+                  >
+                    {keptClaims.length > 0
+                      ? keptClaims[0].verdict.replace(/_/g, " ")
+                      : "unsupported"}
                   </dd>
                 </div>
               </dl>
-              <p className="mt-3 text-[11px] italic text-[#525250]">
-                A score is shown next to the stage that produced it.
+              <p className="mt-3 text-[11px] italic text-faint">
+                A score is shown next to the step that produced it.
               </p>
             </section>
           ) : null}
 
           {runnerUp ? (
-            <section className="border border-[#d4d4ce] bg-[#f7f7f5] p-4 text-xs">
-              <h3 className="mb-1 font-semibold text-[#111111]">
-                Runner up: passage {runnerUp.passage_number}
+            <section className="rounded-[12px] bg-surface-2 p-4 text-xs">
+              <h3 className="font-semibold text-ink">
+                Next closest: passage {runnerUp.passage_number}
               </h3>
-              <p className="mb-1 font-medium text-[#111111]">{runnerUp.heading}</p>
-              <p className="text-[#525250]">
+              <p className="mt-1 font-medium text-muted">{runnerUp.heading}</p>
+              <p className="mt-1 tabular-nums text-faint">
                 {runnerUp.rerank_score !== null
-                  ? `rerank ${runnerUp.rerank_score.toFixed(2)}`
+                  ? `re-check ${runnerUp.rerank_score.toFixed(2)}`
                   : `score ${runnerUp.final_score.toFixed(4)}`}
                 , ranked #{runnerUp.final_rank} behind passage {winner?.passage_number}.
               </p>

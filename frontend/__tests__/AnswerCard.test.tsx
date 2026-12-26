@@ -68,11 +68,13 @@ describe("AnswerCard", () => {
         failureRecorded={false}
       />
     );
-    expect(screen.getByText("Accepted: 1 of 1 sentences supported")).toBeInTheDocument();
-    expect(screen.getByText(/Why this answer/i)).toBeInTheDocument();
+    expect(screen.getByTitle("Accepted: 1 of 1 sentences supported")).toHaveTextContent(
+      "Accepted"
+    );
+    expect(screen.getByRole("link", { name: /Why this answer/i })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Highlight passage 1" }));
     expect(onHighlight).toHaveBeenCalledWith(1);
-    fireEvent.click(screen.getByRole("button", { name: "Record this as a failure" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save this as a bad answer" }));
     expect(onFailure).toHaveBeenCalledTimes(1);
   });
 });

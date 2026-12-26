@@ -7,17 +7,18 @@ describe("StateCard", () => {
     const onAction = vi.fn();
     render(
       <StateCard
-        label="Failure"
-        heading="Retrieval failed"
-        body="The search step failed. Trace tr-8f21."
+        tone="error"
+        label="Error"
+        heading="That did not go through."
+        body="Something broke on my side. Trace tr-8f21."
         actionLabel="Retry"
         onAction={onAction}
         traceId="tr-8f21"
       />
     );
     expect(screen.getByRole("alert")).toBeInTheDocument();
-    expect(screen.getByText("Retrieval failed")).toBeInTheDocument();
-    expect(screen.getByText(/Open trace tr-8f21/)).toBeInTheDocument();
+    expect(screen.getByText("That did not go through.")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Open trace tr-8f21/ })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Retry" }));
     expect(onAction).toHaveBeenCalledTimes(1);
   });
