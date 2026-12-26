@@ -5,8 +5,9 @@
 Built from the 38-page **Self-Correcting Retrieval: Software Development Life Cycle Document (v1.0, December 2026)** by **Gunjan Jain** (B.Tech, Computer Science and Engineering, Graphic Era — GEU).
 
 <!-- LIVE_LINKS_START -->
-- **Live Web App:** _Deploying..._
-- **Live API & Docs:** _Deploying..._
+- **Live Web App:** https://web-production-689a1fd7.up.railway.app
+- **Live API & Docs:** https://api-production-6f89ed9e.up.railway.app/docs
+- **API Health:** https://api-production-6f89ed9e.up.railway.app/health
 - **Repository:** https://github.com/Gunjannnn30/self-correcting-retrieval
 <!-- LIVE_LINKS_END -->
 
