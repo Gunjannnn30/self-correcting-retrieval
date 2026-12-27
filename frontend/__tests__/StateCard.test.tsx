@@ -7,7 +7,8 @@ describe("StateCard", () => {
     const onAction = vi.fn();
     render(
       <StateCard
-        label="Failure"
+        label="Something broke"
+        tone="error"
         heading="Retrieval failed"
         body="The search step failed. Trace tr-8f21."
         actionLabel="Retry"
@@ -20,5 +21,11 @@ describe("StateCard", () => {
     expect(screen.getByText(/Open trace tr-8f21/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Retry" }));
     expect(onAction).toHaveBeenCalledTimes(1);
+  });
+
+  it("stays a status region when the tone is neutral", () => {
+    render(<StateCard heading="Nothing asked yet." body="Ask anything about the posts." />);
+    expect(screen.getByRole("status")).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).toBeNull();
   });
 });

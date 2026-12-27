@@ -5,110 +5,138 @@ export function SuiteHoldoutChart({ decisions }: { decisions: DecisionRecord[] }
   const ordered = [...decisions].reverse();
   if (ordered.length === 0) {
     return (
-      <div className="border border-[#d4d4ce] bg-[#f7f7f5] p-5 text-sm text-[#525250]">
+      <div className="rounded-card border border-line bg-panel/60 p-5 text-sm text-muted">
         No decision points recorded yet.
       </div>
     );
   }
 
   const width = 760;
-  const height = 220;
-  const padL = 48;
-  const padR = 48;
-  const padT = 22;
-  const padB = 34;
+  const panelH = 104;
+  const gap = 46;
+  const padL = 44;
+  const padR = 52;
+  const padT = 10;
   const innerW = width - padL - padR;
-  const innerH = height - padT - padB;
+  const height = padT + panelH * 2 + gap + 30;
 
-  const maxSuite = Math.max(10, ...ordered.map((d) => d.suite_size)) * 1.15;
+  const maxSuite = Math.max(10, ...ordered.map((d) => d.suite_size)) * 1.12;
   const xFor = (i: number) =>
     ordered.length === 1 ? padL + innerW / 2 : padL + (i / (ordered.length - 1)) * innerW;
-  const ySuite = (v: number) => padT + innerH - (v / maxSuite) * innerH;
-  const yHold = (v: number) => padT + innerH - Math.min(1, Math.max(0, v)) * innerH;
+
+  const topY = padT;
+  const bottomY = padT + panelH + gap;
+  const ySuite = (v: number) => topY + panelH - (v / maxSuite) * panelH;
+  const yHold = (v: number) => bottomY + panelH - Math.min(1, Math.max(0, v)) * panelH;
 
   const suitePoints = ordered.map((d, i) => `${xFor(i)},${ySuite(d.suite_size)}`).join(" ");
-  const holdPoints = ordered
-    .filter((d) => d.holdout_mrr !== null)
-    .map((d, i) => `${xFor(i)},${yHold(d.holdout_mrr ?? 0)}`)
-    .join(" ");
+  const suiteArea = `${padL},${topY + panelH} ${suitePoints} ${padL + innerW},${topY + panelH}`;
+
+  const holdRows = ordered
+    .map((d, i) => ({ i, v: d.holdout_mrr }))
+    .filter((r): r is { i: number; v: number } => r.v !== null);
+
+  const holdSegments: string[] = [];
+  let current: string[] = [];
+  ordered.forEach((d, i) => {
+    if (d.holdout_mrr === null) {
+      if (current.length > 1) holdSegments.push(current.join(" "));
+      current = [];
+      return;
+    }
+    current.push(`${xFor(i)},${yHold(d.holdout_mrr)}`);
+  });
+  if (current.length > 1) holdSegments.push(current.join(" "));
 
   return (
-    <figure className="border border-[#d4d4ce] bg-white p-4">
-      <figcaption className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-        <span className="font-semibold text-[#111111]">
-          Suite size against holdout MRR
-        </span>
-        <span className="text-[#525250]">
-          solid: suite size (left) &middot; dashed: holdout MRR (right, 0 to 1)
-        </span>
+    <figure className="rounded-card border border-line bg-panel/60 p-5">
+      <figcaption className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+        <span className="text-[15px] font-semibold text-ink">Suite size against holdout MRR</span>
+        <span className="text-[12px] text-faint">One point per decision, oldest on the left</span>
       </figcaption>
+
+      <div className="mb-1 flex items-baseline justify-between">
+        <p className="text-[12px] text-muted">Questions it has been checked against</p>
+        <p className="num text-[11px] text-faint">0 to {Math.round(maxSuite)}</p>
+      </div>
+      <div className="mb-4 flex items-baseline justify-between">
+        <p className="text-[12px] text-muted">Score on questions it never saw</p>
+        <p className="num text-[11px] text-faint">0.00 to 1.00</p>
+      </div>
+
       <svg
         viewBox={`0 0 ${width} ${height}`}
         className="w-full"
         role="img"
-        aria-label="Chart showing regression suite size as a solid line and holdout MRR as a dashed line"
+        aria-label="Two charts sharing one time axis. Top: the number of questions the system has been checked against, rising. Bottom: its score on questions it never saw."
       >
-        <line x1={padL} y1={padT + innerH} x2={padL + innerW} y2={padT + innerH} stroke="#111111" strokeWidth="1" />
-        <line x1={padL} y1={padT} x2={padL} y2={padT + innerH} stroke="#d4d4ce" strokeWidth="1" />
-        <line x1={padL + innerW} y1={padT} x2={padL + innerW} y2={padT + innerH} stroke="#d4d4ce" strokeWidth="1" />
+        <line x1={padL} y1={topY + panelH} x2={padL + innerW} y2={topY + panelH} stroke="#262a33" strokeWidth="1" />
+        <line x1={padL} y1={bottomY + panelH} x2={padL + innerW} y2={bottomY + panelH} stroke="#262a33" strokeWidth="1" />
+        <line
+          x1={padL}
+          y1={bottomY}
+          x2={padL + innerW}
+          y2={bottomY}
+          stroke="#262a33"
+          strokeWidth="1"
+          strokeDasharray="3 4"
+        />
 
-        <text x={padL - 8} y={padT + 4} textAnchor="end" fontSize="11" fill="#525250">
+        <text x={padL - 8} y={topY + 8} textAnchor="end" fontSize="10" fill="#757c89">
           {Math.round(maxSuite)}
         </text>
-        <text x={padL - 8} y={padT + innerH} textAnchor="end" fontSize="11" fill="#525250">
+        <text x={padL - 8} y={topY + panelH} textAnchor="end" fontSize="10" fill="#757c89">
           0
         </text>
-        <text x={padL + innerW + 8} y={padT + 4} textAnchor="start" fontSize="11" fill="#525250">
+        <text x={padL - 8} y={bottomY + 8} textAnchor="end" fontSize="10" fill="#757c89">
           1.00
         </text>
-        <text x={padL + innerW + 8} y={padT + innerH} textAnchor="start" fontSize="11" fill="#525250">
+        <text x={padL - 8} y={bottomY + panelH} textAnchor="end" fontSize="10" fill="#757c89">
           0.00
         </text>
 
+        {ordered.length > 1 ? <polygon fill="#d9a15b" fillOpacity="0.08" points={suiteArea} /> : null}
         {ordered.length > 1 ? (
-          <polyline fill="none" stroke="#111111" strokeWidth="2.2" points={suitePoints} />
+          <polyline fill="none" stroke="#d9a15b" strokeWidth="2" strokeLinejoin="round" points={suitePoints} />
         ) : null}
         {ordered.map((d, i) => (
-          <circle key={`s-${d.decision_id}`} cx={xFor(i)} cy={ySuite(d.suite_size)} r="3.5" fill="#111111" />
+          <circle key={`s-${d.decision_id}`} cx={xFor(i)} cy={ySuite(d.suite_size)} r="3" fill="#d9a15b" />
         ))}
 
-        {holdPoints ? (
+        {holdSegments.map((seg, idx) => (
           <polyline
+            key={`h-${idx}`}
             fill="none"
-            stroke="#525250"
+            stroke="#6fbf8b"
             strokeWidth="2"
-            strokeDasharray="6 4"
-            points={holdPoints}
+            strokeLinejoin="round"
+            points={seg}
           />
-        ) : null}
+        ))}
+        {holdRows.map((r) => (
+          <circle
+            key={`hp-${ordered[r.i].decision_id}`}
+            cx={xFor(r.i)}
+            cy={yHold(r.v)}
+            r="3"
+            fill="#6fbf8b"
+          />
+        ))}
         {ordered.map((d, i) =>
-          d.holdout_mrr !== null ? (
-            <rect
-              key={`h-${d.decision_id}`}
-              x={xFor(i) - 3}
-              y={yHold(d.holdout_mrr) - 3}
-              width="6"
-              height="6"
-              fill="#525250"
-            />
+          d.holdout_mrr === null ? (
+            <circle key={`hm-${d.decision_id}`} cx={xFor(i)} cy={bottomY + panelH / 2} r="2.5" fill="none" stroke="#3a404c" strokeWidth="1.2" />
           ) : null
         )}
 
         {ordered.map((d, i) => (
-          <text
-            key={`x-${d.decision_id}`}
-            x={xFor(i)}
-            y={height - 10}
-            textAnchor="middle"
-            fontSize="10"
-            fill="#525250"
-          >
-            {formatDate(d.created_at)}
+          <text key={`x-${d.decision_id}`} x={xFor(i)} y={height - 6} textAnchor="middle" fontSize="10" fill="#757c89">
+            {`#${i + 1}`} <tspan fill="#4a505c">{formatDate(d.created_at)}</tspan>
           </text>
         ))}
       </svg>
-      <p className="mt-2 text-xs italic text-[#525250]">
-        A widening gap where suite size grows while holdout MRR falls is the overfitting alarm.
+
+      <p className="mt-3 text-[12px] italic text-faint">
+        A widening gap, where the top line keeps rising while the bottom one falls, is the overfitting alarm.
       </p>
     </figure>
   );

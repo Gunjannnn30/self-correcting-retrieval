@@ -2,9 +2,21 @@
 
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
-import { formatDate, formatLatency, formatSignedDelta, formatSliceName } from "@/lib/format";
+import { formatDate, formatLatency, formatSignedDelta } from "@/lib/format";
 import type { EvalRunSummary, HealthInfo } from "@/lib/types";
 import { Nav } from "./Nav";
+import { StateCard } from "./StateCard";
+
+function deltaTone(delta: string, invert = false): string {
+  if (delta === "same") return "text-faint";
+  const better = invert ? delta.trim().startsWith("-") : delta.trim().startsWith("+");
+  return better ? "text-good" : "text-bad";
+}
+
+function sliceLabel(slice: string): string {
+  const words = slice.replace(/_/g, " ");
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
 
 export function ScorecardView() {
   const [runs, setRuns] = useState<EvalRunSummary[]>([]);
@@ -20,9 +32,7 @@ export function ScorecardView() {
         setHealth(h);
         const loopRuns = r.runs.filter((x) => x.split === "loop");
         const pick =
-          loopRuns.find((x) => x.strategy_name === h.served_strategy.name) ??
-          loopRuns[0] ??
-          r.runs[0];
+          loopRuns.find((x) => x.strategy_name === h.served_strategy.name) ?? loopRuns[0] ?? r.runs[0];
         if (pick) setSelectedRunId(pick.run_id);
       })
       .catch((err) => setError(err instanceof Error ? err.message : "Could not load scorecards."));
@@ -32,7 +42,12 @@ export function ScorecardView() {
     return (
       <div>
         <Nav title="Scorecard" />
-        <p className="border border-[#d4d4ce] bg-[#f7f7f5] p-5 text-sm text-[#111111]">{error}</p>
+        <StateCard
+          label="Could not load"
+          tone="error"
+          heading="The scorecards did not load."
+          body="The numbers are read from the API when this page opens, and the API did not answer. Reload in a moment."
+        />
       </div>
     );
   }
@@ -43,7 +58,6 @@ export function ScorecardView() {
     runs.find((r) => r.split === activeRun?.split && r.strategy_name === "dense_only") ??
     runs.find((r) => r.split === activeRun?.split && r.run_id !== activeRun?.run_id);
 
-  // Deduplicate strategies for table display (latest run per strategy in same split).
   const byStrat = new Map<string, EvalRunSummary>();
   for (const r of runs) {
     if (activeRun && r.split !== activeRun.split) continue;
@@ -66,22 +80,39 @@ export function ScorecardView() {
     <div>
       <Nav title="Scorecard" />
 
+      <div className="mb-8 max-w-[720px]">
+        <h1 className="font-serif text-[32px] leading-tight tracking-[-0.02em] text-ink sm:text-[40px]">Scorecard</h1>
+        <p className="mt-3 text-[15px] leading-relaxed text-muted">
+          How well it finds the right passage, measured on {activeRun?.question_count ?? 300} questions, next to the
+          versions it was compared with.
+        </p>
+      </div>
+
       {!activeRun ? (
-        <p className="text-sm text-[#525250]">Loading scorecards...</p>
+        <div className="space-y-3" aria-hidden="true">
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+            {[0, 1, 2, 3].map((i) => (
+              <div key={i} className="skeleton h-[112px] rounded-card" />
+            ))}
+          </div>
+          <div className="skeleton h-[220px] rounded-card" />
+        </div>
       ) : (
-        <div className="space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-[#525250]">
-            <p>
-              Run of {formatDate(activeRun.created_at)} &middot; index {activeRun.index_id} &middot;
-              served strategy {servedName ?? activeRun.strategy_name} &middot; split:{" "}
-              {activeRun.split} ({activeRun.question_count} questions)
+        <div className="space-y-8">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="text-[12px] text-faint">
+              <span className="num">{formatDate(activeRun.created_at)}</span>
+              <span className="px-1.5 text-line2">·</span>
+              <span className="num">{activeRun.question_count}</span> questions
+              <span className="px-1.5 text-line2">·</span>
+              the version you are using is <span className="text-muted">{servedName ?? activeRun.strategy_name}</span>
             </p>
-            <label className="flex items-center gap-2">
-              <span className="font-medium text-[#111111]">Change the run:</span>
+            <label className="flex items-center gap-2 text-[12px] text-faint">
+              <span>Showing</span>
               <select
                 value={selectedRunId}
                 onChange={(e) => setSelectedRunId(e.target.value)}
-                className="border border-[#111111] bg-white px-2 py-1 text-xs text-[#111111]"
+                className="rounded-ctl border border-line bg-panel px-2.5 py-1.5 text-[12px] text-ink transition-colors hover:border-line2 focus:border-accent focus:outline-none"
               >
                 {runs.map((r) => (
                   <option key={r.run_id} value={r.run_id}>
@@ -93,106 +124,98 @@ export function ScorecardView() {
           </div>
 
           <section aria-label="Headline metrics" className="grid grid-cols-2 gap-3 md:grid-cols-4">
-            <div className="border border-[#111111] bg-white p-4">
-              <p className="text-xs text-[#525250]">MRR at 10</p>
-              <div className="mt-1 flex items-baseline justify-between gap-2">
-                <span className="text-2xl font-bold text-[#111111]">
-                  {activeRun.metrics.mrr_at_10.value.toFixed(2)}
-                </span>
-                <span className="text-xs text-[#525250]">
-                  {deltaFor((r) => r.metrics.mrr_at_10.value)}
-                </span>
-              </div>
-              <p className="mt-1 text-[11px] text-[#525250]">vs. dense baseline</p>
-            </div>
-            <div className="border border-[#111111] bg-white p-4">
-              <p className="text-xs text-[#525250]">Recall at 1</p>
-              <div className="mt-1 flex items-baseline justify-between gap-2">
-                <span className="text-2xl font-bold text-[#111111]">
-                  {activeRun.metrics.recall_at_1.value.toFixed(2)}
-                </span>
-                <span className="text-xs text-[#525250]">
-                  {deltaFor((r) => r.metrics.recall_at_1.value)}
-                </span>
-              </div>
-              <p className="mt-1 text-[11px] text-[#525250]">gold passage ranked first</p>
-            </div>
-            <div className="border border-[#111111] bg-white p-4">
-              <p className="text-xs text-[#525250]">Support rate</p>
-              <div className="mt-1 flex items-baseline justify-between gap-2">
-                <span className="text-2xl font-bold text-[#111111]">
-                  {activeRun.metrics.support_rate.value.toFixed(2)}
-                </span>
-                <span className="text-xs text-[#525250]">
-                  {deltaFor((r) => r.metrics.support_rate.value)}
-                </span>
-              </div>
-              <p className="mt-1 text-[11px] text-[#525250]">sentences supported by citation</p>
-            </div>
-            <div className="border border-[#111111] bg-white p-4">
-              <p className="text-xs text-[#525250]">Retrieval p95</p>
-              <div className="mt-1 flex items-baseline justify-between gap-2">
-                <span className="text-2xl font-bold text-[#111111]">
-                  {formatLatency(activeRun.latency.retrieval_p95_ms)}
-                </span>
-                <span className="text-xs text-[#525250]">
-                  {deltaFor((r) => r.latency.retrieval_p95_ms, true)}
-                </span>
-              </div>
-              <p className="mt-1 text-[11px] text-[#525250]">zero paid retrieval calls</p>
-            </div>
+            <MetricCard
+              label="Ranking quality"
+              value={activeRun.metrics.mrr_at_10.value.toFixed(2)}
+              delta={deltaFor((r) => r.metrics.mrr_at_10.value)}
+              explanation="How high the right passage lands on average."
+              technical="MRR at 10"
+            />
+            <MetricCard
+              label="First result right"
+              value={activeRun.metrics.recall_at_1.value.toFixed(2)}
+              delta={deltaFor((r) => r.metrics.recall_at_1.value)}
+              explanation="How often the right passage is result number one."
+              technical="Recall at 1"
+            />
+            <MetricCard
+              label="Lines backed up"
+              value={activeRun.metrics.support_rate.value.toFixed(2)}
+              delta={deltaFor((r) => r.metrics.support_rate.value)}
+              explanation="How often a sentence is backed by the passage it cites."
+              technical="Support rate"
+            />
+            <MetricCard
+              label="Search speed"
+              value={formatLatency(activeRun.latency.retrieval_p95_ms)}
+              delta={deltaFor((r) => r.latency.retrieval_p95_ms, true)}
+              explanation="The slowest five searches out of a hundred."
+              technical="Retrieval p95"
+              invert
+            />
           </section>
 
-          <section aria-label="Strategy comparison" className="overflow-x-auto border border-[#d4d4ce]">
-            <table className="w-full text-left text-sm">
-              <thead className="border-b border-[#111111] bg-[#f7f7f5] text-xs font-semibold text-[#111111]">
+          <section aria-label="Strategy comparison" className="overflow-x-auto rounded-card border border-line">
+            <table className="w-full text-left text-[13px]">
+              <thead className="border-b border-line bg-panel2 text-[11px] uppercase tracking-[0.1em] text-faint">
                 <tr>
-                  <th className="px-4 py-2.5">strategy</th>
-                  <th className="px-3 py-2.5">recall 1</th>
-                  <th className="px-3 py-2.5">recall 5</th>
-                  <th className="px-3 py-2.5">recall 10</th>
-                  <th className="px-3 py-2.5">MRR</th>
-                  <th className="px-3 py-2.5">support</th>
-                  <th className="px-3 py-2.5">ret p95</th>
+                  <th className="sticky left-0 z-10 bg-panel2 px-4 py-2.5 font-semibold">Version</th>
+                  <th className="px-3 py-2.5 text-right font-semibold">First right</th>
+                  <th className="px-3 py-2.5 text-right font-semibold">Top 5</th>
+                  <th className="px-3 py-2.5 text-right font-semibold">Top 10</th>
+                  <th className="px-3 py-2.5 text-right font-semibold">Ranking</th>
+                  <th className="px-3 py-2.5 text-right font-semibold">Backed</th>
+                  <th className="px-3 py-2.5 text-right font-semibold">Speed</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#e5e5e0]">
-                {stratRows.map((row) => (
-                  <tr
-                    key={row.run_id}
-                    className={row.strategy_name === servedName ? "bg-[#f7f7f5] font-semibold" : ""}
-                  >
-                    <td className="px-4 py-2.5">
-                      {row.strategy_name} v{row.strategy_version}
-                      {row.strategy_name === servedName ? " (served)" : ""}
-                    </td>
-                    <td className="px-3 py-2.5">{row.metrics.recall_at_1.value.toFixed(2)}</td>
-                    <td className="px-3 py-2.5">{row.metrics.recall_at_5.value.toFixed(2)}</td>
-                    <td className="px-3 py-2.5">{row.metrics.recall_at_10.value.toFixed(2)}</td>
-                    <td className="px-3 py-2.5">{row.metrics.mrr_at_10.value.toFixed(2)}</td>
-                    <td className="px-3 py-2.5">{row.metrics.support_rate.value.toFixed(2)}</td>
-                    <td className="px-3 py-2.5">{formatLatency(row.latency.retrieval_p95_ms)}</td>
-                  </tr>
-                ))}
+              <tbody className="divide-y divide-line">
+                {stratRows.map((row) => {
+                  const served = row.strategy_name === servedName;
+                  return (
+                    <tr key={row.run_id} className={served ? "bg-panel" : ""}>
+                      <td
+                        className={`sticky left-0 z-10 px-4 py-3 ${
+                          served ? "border-l-2 border-l-accent bg-panel" : "bg-night"
+                        }`}
+                      >
+                        <span className="flex flex-wrap items-center gap-2">
+                          <span className={served ? "font-semibold text-ink" : "text-muted"}>
+                            {row.strategy_name}
+                          </span>
+                          {served ? (
+                            <span className="rounded-full border border-accent/40 bg-accent/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-accent">
+                              in use
+                            </span>
+                          ) : null}
+                        </span>
+                      </td>
+                      <td className="num px-3 py-3 text-right text-muted">{row.metrics.recall_at_1.value.toFixed(2)}</td>
+                      <td className="num px-3 py-3 text-right text-muted">{row.metrics.recall_at_5.value.toFixed(2)}</td>
+                      <td className="num px-3 py-3 text-right text-muted">{row.metrics.recall_at_10.value.toFixed(2)}</td>
+                      <td className="num px-3 py-3 text-right text-muted">{row.metrics.mrr_at_10.value.toFixed(2)}</td>
+                      <td className="num px-3 py-3 text-right text-muted">{row.metrics.support_rate.value.toFixed(2)}</td>
+                      <td className="num px-3 py-3 text-right text-muted">{formatLatency(row.latency.retrieval_p95_ms)}</td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </section>
 
-          <section aria-label="Slices" className="border border-[#111111] p-4">
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <section aria-label="Question types" className="rounded-card border border-line bg-panel/60 p-5">
+            <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
               <div>
-                <h2 className="text-sm font-semibold text-[#111111]">Slices</h2>
-                <p className="text-xs text-[#525250]">
-                  Read the slices before the headline. Drops against baseline are marked{" "}
-                  <strong className="text-[#111111]">worse</strong>.
+                <h2 className="text-[15px] font-semibold text-ink">Question types</h2>
+                <p className="mt-1 max-w-[62ch] text-[13px] text-muted">
+                  Read the small groups before the big numbers. A drop against the starting version is marked worse.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setExpandSlices((v) => !v)}
-                className="border border-[#d4d4ce] px-3 py-1 text-xs text-[#111111] hover:bg-[#f7f7f5]"
+                className="rounded-ctl border border-line px-3 py-1.5 text-[12px] text-muted transition-colors hover:border-line2 hover:text-ink"
               >
-                {expandSlices ? "Collapse slices" : "Expand slices"}
+                {expandSlices ? "Hide question types" : "Show question types"}
               </button>
             </div>
             {expandSlices ? (
@@ -205,15 +228,14 @@ export function ScorecardView() {
                       : 0;
                   const isWorse = diff < -0.005;
                   return (
-                    <div key={sl.slice} className="border border-[#d4d4ce] bg-[#f7f7f5] p-3 text-xs">
-                      <p className="text-[#525250]">
-                        {formatSliceName(sl.slice)}, {sl.count}
+                    <div key={sl.slice} className="rounded-[10px] border border-line bg-night/60 p-3.5">
+                      <p className="text-[12px] text-muted">{sliceLabel(sl.slice)} questions</p>
+                      <p className="num mt-0.5 text-[11px] text-faint">{sl.count} questions</p>
+                      <p className="num mt-2 font-serif text-[24px] leading-none text-ink">
+                        {sl.metrics.mrr_at_10.value.toFixed(2)}
                       </p>
-                      <p className="mt-1 text-base font-bold text-[#111111]">
-                        {sl.metrics.mrr_at_10.value.toFixed(2)} MRR
-                      </p>
-                      <p className={`mt-0.5 ${isWorse ? "font-bold text-[#111111]" : "text-[#525250]"}`}>
-                        {isWorse ? `worse, ${diff.toFixed(2)}` : formatSignedDelta(diff, 2)}
+                      <p className={`num mt-1.5 text-[12px] ${isWorse ? "text-bad" : "text-faint"}`}>
+                        {isWorse ? `worse by ${Math.abs(diff).toFixed(2)}` : formatSignedDelta(diff, 2)}
                       </p>
                     </div>
                   );
@@ -221,8 +243,68 @@ export function ScorecardView() {
               </div>
             ) : null}
           </section>
+
+          <details className="rounded-card border border-line bg-panel/60 px-4 py-3">
+            <summary className="cursor-pointer text-[12px] text-faint transition-colors hover:text-muted">
+              Technical details
+            </summary>
+            <dl className="mt-3 grid grid-cols-1 gap-x-6 gap-y-2 text-[12px] sm:grid-cols-2">
+              <div className="flex justify-between border-b border-line/60 pb-1.5">
+                <dt className="text-faint">Run</dt>
+                <dd className="num text-muted">{activeRun.run_id}</dd>
+              </div>
+              <div className="flex justify-between border-b border-line/60 pb-1.5">
+                <dt className="text-faint">Index</dt>
+                <dd className="num font-mono text-[11px] text-muted">{activeRun.index_id}</dd>
+              </div>
+              <div className="flex justify-between border-b border-line/60 pb-1.5">
+                <dt className="text-faint">Split</dt>
+                <dd className="text-muted">{activeRun.split}</dd>
+              </div>
+              <div className="flex justify-between border-b border-line/60 pb-1.5">
+                <dt className="text-faint">Status</dt>
+                <dd className="text-muted">{activeRun.status}</dd>
+              </div>
+              <div className="flex justify-between border-b border-line/60 pb-1.5">
+                <dt className="text-faint">Tokens per answer</dt>
+                <dd className="num text-muted">{activeRun.tokens_per_answer}</dd>
+              </div>
+              <div className="flex justify-between border-b border-line/60 pb-1.5">
+                <dt className="text-faint">Cost per answer</dt>
+                <dd className="num text-muted">${activeRun.cost_usd_per_answer.toFixed(4)}</dd>
+              </div>
+            </dl>
+          </details>
         </div>
       )}
+    </div>
+  );
+}
+
+function MetricCard({
+  label,
+  value,
+  delta,
+  explanation,
+  technical,
+  invert = false,
+}: {
+  label: string;
+  value: string;
+  delta: string;
+  explanation: string;
+  technical: string;
+  invert?: boolean;
+}) {
+  return (
+    <div className="rounded-card border border-line bg-panel p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.03)]">
+      <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-faint">{label}</p>
+      <div className="mt-2 flex items-baseline justify-between gap-2">
+        <span className="num font-serif text-[32px] leading-none text-ink">{value}</span>
+        <span className={`num text-[12px] ${deltaTone(delta, invert)}`}>{delta}</span>
+      </div>
+      <p className="mt-2 text-[12px] leading-snug text-muted">{explanation}</p>
+      <p className="mt-1 text-[11px] text-faint">{technical}</p>
     </div>
   );
 }

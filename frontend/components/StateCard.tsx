@@ -1,12 +1,14 @@
 import Link from "next/link";
 
 interface StateCardProps {
-  label: string;
+  label?: string;
   heading: string;
   body: string;
   actionLabel?: string;
   onAction?: () => void;
   traceId?: string;
+  tone?: "neutral" | "error";
+  children?: React.ReactNode;
 }
 
 export function StateCard({
@@ -16,36 +18,53 @@ export function StateCard({
   actionLabel,
   onAction,
   traceId,
+  tone = "neutral",
+  children,
 }: StateCardProps) {
+  const isError = tone === "error";
   return (
     <section
-      role={label === "Failure" ? "alert" : "status"}
-      className="border border-[#d4d4ce] bg-[#f7f7f5] p-6"
+      role={isError ? "alert" : "status"}
+      className={`rounded-card border bg-panel p-6 ${
+        isError ? "border-bad/40 border-l-[3px] border-l-bad" : "border-line"
+      }`}
     >
-      <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-[#525250]">
-        {label}
-      </p>
-      <h2 className="mb-2 text-lg font-semibold text-[#111111]">{heading}</h2>
-      <p className="max-w-xl text-sm text-[#111111]">{body}</p>
-      <div className="mt-4 flex flex-wrap items-center gap-4">
-        {actionLabel && onAction ? (
+      {isError && label ? (
+        <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-bad">{label}</p>
+      ) : null}
+      <h2 className={`text-ink ${isError ? "text-[17px] font-semibold" : "font-serif text-[22px] leading-snug"}`}>
+        {heading}
+      </h2>
+      <p className="mt-2 max-w-xl text-sm text-muted">{body}</p>
+      {children}
+      {actionLabel && onAction ? (
+        <div className="mt-5 flex flex-wrap items-center gap-4">
           <button
             type="button"
             onClick={onAction}
-            className="border border-[#111111] bg-[#111111] px-4 py-2 text-sm font-medium text-white hover:bg-[#333330]"
+            className="rounded-ctl bg-accent px-4 py-2 text-[13px] font-semibold text-night transition-colors hover:bg-[#e7b073]"
           >
             {actionLabel}
           </button>
-        ) : null}
-        {traceId ? (
+          {traceId ? (
+            <Link
+              href={`/trace/${encodeURIComponent(traceId)}`}
+              className="text-[12px] text-faint underline decoration-line2 underline-offset-4 transition-colors hover:text-muted"
+            >
+              Open trace {traceId}
+            </Link>
+          ) : null}
+        </div>
+      ) : traceId ? (
+        <div className="mt-5">
           <Link
             href={`/trace/${encodeURIComponent(traceId)}`}
-            className="text-sm font-medium text-[#111111] underline underline-offset-4"
+            className="text-[12px] text-faint underline decoration-line2 underline-offset-4 transition-colors hover:text-muted"
           >
             Open trace {traceId}
           </Link>
-        ) : null}
-      </div>
+        </div>
+      ) : null}
     </section>
   );
 }
