@@ -10,7 +10,31 @@ API health: **https://api-production-6f89ed9e.up.railway.app/health**
 
 ---
 
+## What the demo is
+
+I write on Substack about AI. Six posts, cut into 269 passages. This is a tool that answers questions about them, and then checks itself before it shows you anything.
+
+You type a question in your own words and press Ask. It finds the passages that look closest, writes three or four short sentences, and ties every sentence to the passage it came from. A second model reads each sentence next to its passage and removes the ones the passage does not back. If every sentence fails, the answer becomes a refusal and it shows you the two closest passages instead.
+
+Four screens:
+
+- **Ask.** The search box, three example questions, and the list of six posts on the right, so you can see exactly what is being searched. Nothing asked yet says so, and explains the three steps in plain words.
+- **The answer.** Each sentence carries a number and a supported or removed label. Beside it, "Where this came from": the passages in the order they arrived, with the post they came from, the passage number and a link to the post. Under the answer: which passage came first, how long the whole thing took, a link to the full trace, and a button to mark the answer as bad.
+- **Scorecard.** The four numbers that matter, each with what it means and how it moved against the version it replaced: how high the right passage lands (MRR), how often it is first (recall at 1), how many sentences were backed by their passage (support rate), and the slowest five searches out of a hundred (p95). Below that, the four strategies side by side, and the question types broken out so a good average cannot hide a bad slice.
+- **What changed.** Every change the system tried, with the numbers before and after and whether it was allowed to keep it. This is the part I am proudest of: two of the rejected rows are the more accurate reranker, blocked by the speed rule, with the reason written next to it.
+
+![The ask screen: a search box, three example questions, and the six posts being searched](docs/screenshots/ask-home.webp)
+
+![An answer with every sentence marked as supported, and the evidence rail showing the three passages it came from](docs/screenshots/answer-with-evidence.webp)
+
+![The scorecard: ranking quality, first result right, lines backed up and search speed, then the four strategies side by side](docs/screenshots/scorecard.webp)
+
+![What changed: every change tried, the numbers before and after, and whether it was kept or rejected](docs/screenshots/what-changed.webp)
+
+---
+
 ## Why I built this
+
 
 I write on Substack about AI and machine learning, and the posts have grown long. The one on data preprocessing alone is over 160,000 characters. Once your own writing gets that big, finding what you said about something is harder than writing it was. Substack search matches words, so if I ask "why do models fail after the tutorial stage" it will miss the section that says "tutorial success and real-world failure" because the words do not overlap.
 
